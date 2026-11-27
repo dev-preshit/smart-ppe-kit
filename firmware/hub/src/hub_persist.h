@@ -12,6 +12,7 @@ class HubPersist {
  public:
   HubPersist();
   void note(uint8_t node_id, uint32_t counter);          // newest value per node wins
+  void reset(uint8_t node_id);                           // reset-counter (FR-43): the pending value becomes 0, even if lower
   bool next(uint8_t* node_id, uint32_t* counter);        // pending write, false when nothing to do
   void done(uint8_t node_id, uint32_t counter, bool ok); // result of the write for that pair
   // Convenience used by host tests and by tools that do not time the write: drains everything.
