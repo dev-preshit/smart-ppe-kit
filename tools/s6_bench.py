@@ -572,7 +572,7 @@ class CapLog:
 def tc43(a):
     """TC-43: the real node is re-provisioned with baseline 0 (a replaced node), the hub drops its packets and flags the
     counter anomaly until reset-counter <node> is run, then accepts the next packet and reports COUNTER_RESET."""
-    r = HubRun("TC-43", a.hub, None, ["node port=%s (ESP32-C3, node %d, release build), plan=prov baseline 0 + grace 10 + hb 60 "
+    r = HubRun("TC-43", a.hub, a.inj, ["node port=%s (ESP32-C3, node %d, release build), plan=prov baseline 0 + grace 10 + hb 60 "
                                      "-> packets 1, 2, ... every 60 s; hub last_counter of the node is high from earlier runs"
                                      % (a.node_port, a.node)])
     checks = []
@@ -582,8 +582,17 @@ def tc43(a):
     try:
         d0 = r.dump()
         last = d0["n"].get(node, {}).get("last_counter", 0)
-        if last < 100:
-            raise Fail("the hub's last_counter for node %d is %d: too low to show a replaced node" % (node, last))
+        if last < 1000:
+            # The old node's history: one valid packet of node 1 with a high counter, sent by the injector (D4)
+            old = last + 100000
+            r.cap.note("SETUP the hub's last_counter for node %d is %d: the injector sends the old node's last packet (ctr %d)" % (node, last, old))
+            m0 = r.mark()
+            r.air(r.inject.signed(node, old), copies=3, spacing_ms=300, label="old node %d ctr %d" % (node, old))
+            if r.wait(r"ACC .* node=%d ctr=%d " % (node, old), m0, 5) is None:
+                raise Fail("the old node's packet ctr %d was not accepted" % old)
+            time.sleep(1.0)
+            d0 = r.dump()
+            last = d0["n"][node]["last_counter"]
         r.cap.note("SETUP hub last_counter node %d = %d" % (node, last))
         if not port_present(a.node_port):
             nlog.note("OWNER ACTION NEEDED: the node is asleep (%s not present): tap its RESET button once" % a.node_port)
@@ -665,6 +674,7 @@ def main(argv=None):
         s.add_argument("--node", type=int, default=2)
     s = sub.add_parser("tc43")
     s.add_argument("--hub", default="COM3")
+    s.add_argument("--inj", default="COM8")
     s.add_argument("--node-port", default="COM4")
     s.add_argument("--node", type=int, default=1)
     a = p.parse_args(argv)
