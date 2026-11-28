@@ -703,6 +703,7 @@ def tc45_3(a):
             r.hook(pkt, lab)
             time.sleep(0.15)
         time.sleep(1.5)
+        m_end = r.mark()                                   # the packet window ends here; the dump below prints its own FW line
         show1 = r.cmd("prov show", r"^PROV role=hub", 4)
         d1 = r.dump()
         ok = show1 is not None and show1.split("|")[-1].strip() == show0.split("|")[-1].strip()
@@ -713,10 +714,13 @@ def tc45_3(a):
         ok = t0 == t1 and None not in t0
         checks.append(ok)
         r.cap.note("CHECK dump heartbeat_s/margin_s/timeout_s %s -> %s: %s" % (t0, t1, "ok" if ok else "FAIL"))
-        boots = [l for l in r.cap.lines[m:] if re.search(r"(^|\| )(BOOT |FW hub=|HUB running=)", l)]
-        ok = not boots
+        boots = [l for l in r.cap.lines[m:m_end] if re.search(r"(^|\| )(BOOT |FW hub=|HUB running=)", l)]
+        tms = [int(x) for x in re.findall(r"DUMP begin t_ms=(\d+)", "
+".join(r.cap.lines))]
+        ok = not boots and len(tms) >= 2 and tms[-1] > tms[-2]
         checks.append(ok)
-        r.cap.note("CHECK no restart during the packets (BOOT/FW/HUB running lines: %d): %s" % (len(boots), "ok" if ok else "FAIL"))
+        r.cap.note("CHECK no restart: boot lines in the packet window %d, hub uptime t_ms %s -> %s (must grow): %s"
+                   % (len(boots), tms[-2] if len(tms) > 1 else "?", tms[-1] if tms else "?", "ok" if ok else "FAIL"))
         acc = r.acc_lines(m)
         g = {x: d1["g"].get(x, 0) - d0["g"].get(x, 0) for x in ("rx_total", "drop_len", "drop_vest", "drop_node", "drop_state")}
         r.cap.note("INFO accepted %d (odd flags/battery are valid data), counter deltas %s" % (len(acc), g))
