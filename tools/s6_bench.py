@@ -966,6 +966,84 @@ def tc46_node(a):
     return {"PASS": 0, "FAIL": 1}.get(verdict, 3)
 
 
+def tc46_hub(a):
+    """TC-46 steps 1 and 3, hub half: 'factory-reset' without CONFIRM changes nothing; 'factory-reset CONFIRM' answers OK,
+    the hub restarts into B-04 (HUB_FAULT NO_KEY), the edge recorder on the motor pin (D8) sees the KEY_FAULT pattern, and
+    prov show / dump show the key, Wi-Fi, parameters and the registry erased."""
+    import logger
+    import s5_motor as mo
+    r = HubRun("TC-46-hub", a.hub, None, ["recorder=%s (ESP32-C3 tools/edge_recorder, D8: GPIO 4 <- hub GPIO 5 motor pin, GND common)" % a.rec,
+                                         "plan=factory-reset (refused, nothing changes), then factory-reset CONFIRM: NO_KEY, KEY_FAULT "
+                                         "pattern on the motor pin, prov show and dump erased"])
+    rec = logger.Capture(a.rec, 115200, r.path, None)
+    checks = []
+    keys = ("vest", "key", "ssid", "pass", "gw", "token", "hb_s", "margin_s")
+    try:
+        time.sleep(0.5)
+        rec.send("PING")
+        if not rec.wait_for(lambda l: l.strip() == "PONG", 3):
+            raise Fail("setup: the recorder does not answer PING")
+        show0 = pv.parse_show((r.cmd("prov show", r"^PROV role=hub", 4) or "").split(" | ")[-1])
+        d0 = r.dump()
+        if not show0 or show0.get("key") != "set":
+            raise Fail("setup: the hub must be provisioned before TC-46 (prov show: %s)" % show0)
+        lc0 = {n: d0["n"][n]["last_counter"] for n in d0["n"]}
+        if not any(lc0.values()):
+            raise Fail("setup: every last_counter is already 0, the erase could not be seen")
+        r.cap.note("STEP 1 factory-reset without CONFIRM")
+        ans = r.cmd("factory-reset", r"^(OK|ERR) ", 3)
+        show1 = pv.parse_show((r.cmd("prov show", r"^PROV role=hub", 4) or "").split(" | ")[-1])
+        d1 = r.dump()
+        lc1 = {n: d1["n"][n]["last_counter"] for n in d1["n"]}
+        same = bool(show1) and all(show0.get(k) == show1.get(k) for k in keys) and lc0 == lc1 and \
+            all(d0["hub"].get(k) == d1["hub"].get(k) for k in ("heartbeat_s", "margin_s", "timeout_s"))
+        ok = bool(ans) and ans.startswith("ERR") and same
+        checks.append(ok)
+        r.cap.note("CHECK step 1: answer '%s', prov show and dump (last_counter %s, timing) unchanged: %s"
+                   % (ans, lc1, "ok" if ok else "FAIL"))
+        r.cap.note("STEP 3 factory-reset CONFIRM")
+        rec.send("RESET")
+        if not rec.wait_for(lambda l: l.strip() == "READY", 3):
+            raise Fail("setup: the recorder did not answer RESET")
+        m = r.mark()
+        r.cap.send("factory-reset CONFIRM")
+        okline = r.wait(r"^OK factory-reset", m, 4)
+        fault = r.wait(r"MSG msg_type=HUB_FAULT vest_id=\d+ code=NO_KEY t_ms=\d+", m, 25)
+        time.sleep(16.0)                                   # >= 5 KEY_FAULT periods (2.3 s each) on the recorder
+        t_ms = int(re.search(r"t_ms=(\d+)", fault).group(1)) if fault else None
+        ok = okline is not None and fault is not None and t_ms <= 2000
+        checks.append(ok)
+        r.cap.note("CHECK step 3: %s; HUB_FAULT NO_KEY %s: %s"
+                   % (okline or "no OK answer", ("%d ms after boot (limit 2000)" % t_ms) if fault else "MISSING", "ok" if ok else "FAIL"))
+        show2 = pv.parse_show((r.cmd("prov show", r"^PROV role=hub", 4) or "").split(" | ")[-1])
+        d2 = r.dump()
+        lc2 = {n: d2["n"][n]["last_counter"] for n in d2["n"]}
+        erased = bool(show2) and show2.get("key") == "not" and show2.get("vest") == "0" and show2.get("pass") == "not" \
+            and show2.get("token") == "not" and "(default)" in show2.get("hb_s", "") and "(default)" in show2.get("margin_s", "")
+        dh = [mo.RE_DHUBF.match(l.rstrip("\r")) for l in r.cap.lines[m:]]
+        dh = [x for x in dh if x]
+        acc_off = bool(dh) and dh[-1].group(1) == "0"
+        ok = erased and not any(lc2.values()) and acc_off
+        checks.append(ok)
+        r.cap.note("CHECK step 3: prov show %s; dump last_counter %s (all 0), accept_enabled=%s (0): %s"
+                   % ({k: show2.get(k) for k in keys} if show2 else None, lc2, dh[-1].group(1) if dh else "?", "ok" if ok else "FAIL"))
+        rec.send("STAT")
+        time.sleep(0.5)
+        text = open(r.path, encoding="utf-8", errors="replace").read()
+        noise = mo.noisy(text)
+        me = mo.motor_edges(text)
+        pat_ok, pat = mo.key_pattern(me)
+        ok = pat_ok and not noise
+        checks.append(ok)
+        r.cap.note("CHECK step 3 KEY_FAULT pattern on the motor pin (recorder, %d edges): %s%s: %s"
+                   % (len(me), pat, ("; " + mo.noise_msg(noise)) if noise else "", "ok" if ok else "FAIL"))
+        rec.close()
+        return r.finish(checks, "hub factory reset: refused without CONFIRM; CONFIRM -> NO_KEY, KEY_FAULT pattern, key/Wi-Fi/params/registry erased")
+    except Fail as e:
+        rec.close()
+        return r.abort(e)
+
+
 BOOT_LOST = "NODE BOOT NOT SEEN"
 
 
@@ -994,9 +1072,12 @@ def main(argv=None):
     s = sub.add_parser("tc46-node")
     s.add_argument("--node-port", default="COM4")
     s.add_argument("--obs", default="COM8")
+    s = sub.add_parser("tc46-hub")
+    s.add_argument("--hub", default="COM3")
+    s.add_argument("--rec", default="COM8")
     a = p.parse_args(argv)
     try:
-        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43, "tc45-3": tc45_3, "tc44": tc44, "tc46-node": tc46_node}[a.cmd](a)
+        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43, "tc45-3": tc45_3, "tc44": tc44, "tc46-node": tc46_node, "tc46-hub": tc46_hub}[a.cmd](a)
     except pv.ProvError as e:
         print("s6_bench.py: ERROR %s" % e, file=sys.stderr)
         return 2
