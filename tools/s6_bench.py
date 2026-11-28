@@ -839,6 +839,128 @@ def tc44(a):
     return {"PASS": 0, "FAIL": 1}.get(verdict, 3)
 
 
+TC46N_CONFIRM_T = 140
+TC46N_PLAN = [(4, "sleep off"), (8, "prov show"), (10, "factory-reset"), (12, "factory-reset confirm"), (14, "prov show"),
+              (TC46N_CONFIRM_T, "factory-reset CONFIRM"), (TC46N_CONFIRM_T + 8, "prov show")]
+TC46N_QUIET_S = 600
+TC46N_SECONDS = TC46N_CONFIRM_T + 10 + TC46N_QUIET_S + 15
+
+
+def tc46_node_judge(path, node):
+    """Step 1: 'factory-reset' and 'factory-reset confirm' are refused, prov show identical, the node keeps transmitting.
+    Step 2: 'factory-reset CONFIRM' answers OK, prov show after the restart has no identity and no key, and the observer
+    sees 0 kit packets (21 bytes, 14ffffff) for >= 600 s after it."""
+    import observe as ob
+    out, checks = [], []
+    lines = open(path, encoding="utf-8").read().splitlines()
+
+    def ts(ln):
+        try:
+            return datetime.datetime.fromisoformat(ln.split(" | ", 1)[0]).timestamp()
+        except ValueError:
+            return None
+    shows, answers, confirm_i = [], [], None
+    for i, ln in enumerate(lines):
+        if " | NODE PROV role=node" in ln:
+            shows.append((i, pv.parse_show(ln.split(" | NODE ", 1)[1])))
+        elif " | NODE OK factory-reset" in ln or " | NODE ERR " in ln:
+            answers.append((i, ln.split(" | NODE ", 1)[1]))
+            if " | NODE OK factory-reset" in ln and confirm_i is None:
+                confirm_i = i
+    out.append("ANSWERS %s" % [x for _, x in answers])
+    refused = [x for _, x in answers if x.startswith("ERR")]
+    pre = [sh for i, sh in shows if confirm_i is None or i < confirm_i]
+    keys = ("node", "vest", "key", "settle_ms", "grace_s", "heartbeat_s", "cfg_ok", "run")
+    same_show = len(pre) >= 2 and all(pre[0].get(k) == pre[-1].get(k) for k in keys) and pre[0].get("key") == "set"
+    ok = len(refused) >= 2 and same_show
+    checks.append(ok)
+    out.append("CHECK step 1: refused without CONFIRM %d of 2, prov show before %s / after %s identical: %s"
+               % (len(refused), {k: pre[0].get(k) for k in keys} if pre else None,
+                  {k: pre[-1].get(k) for k in keys} if pre else None, "ok" if ok else "FAIL"))
+    kit = []
+    for i, ln in enumerate(lines):
+        m = ob.PKT.search(ln)
+        if m and int(m.group(3)) == 21 and m.group(6).startswith("14ffffff"):
+            kit.append((i, ts(ln), bytes.fromhex(m.group(6))))
+    t_refuse = ts(lines[answers[0][0]]) if answers else None
+    t_conf = ts(lines[confirm_i]) if confirm_i is not None else None
+    between = [k for k in kit if t_refuse and t_conf and t_refuse < k[1] < t_conf and k[2][6] == node]
+    ok = len(between) >= 1
+    checks.append(ok)
+    out.append("CHECK step 1: node %d keeps transmitting after the refused commands: %d PDUs on air before CONFIRM: %s"
+               % (node, len(between), "ok" if ok else "FAIL"))
+    post = [sh for i, sh in shows if confirm_i is not None and i > confirm_i]
+    ok = confirm_i is not None and bool(post) and post[-1].get("key") == "not" and post[-1].get("run") == "unprovisioned"
+    checks.append(ok)
+    out.append("CHECK step 2: CONFIRM answered OK %s, prov show after: %s: %s"
+               % (confirm_i is not None, {k: post[-1].get(k) for k in keys} if post else None, "ok" if ok else "FAIL"))
+    end_t = ts(lines[-1])
+    after = [k for k in kit if t_conf and k[1] > t_conf + 2]
+    window = (end_t - t_conf) if (t_conf and end_t) else 0
+    ok = t_conf is not None and not after and window >= TC46N_QUIET_S
+    checks.append(ok)
+    out.append("CHECK step 2: kit packets on air after CONFIRM %d over %.0f s (need 0 over >= %d s): %s"
+               % (len(after), window, TC46N_QUIET_S, "ok" if ok else "FAIL"))
+    return checks, out
+
+
+def tc46_node(a):
+    """TC-46 steps 1-2, node half: observer capture (observe.py) with the node commands in the plan."""
+    import tempfile
+    if tree_dirty():
+        raise pv.ProvError("tracked files have uncommitted changes: commit first, the log must name HEAD")
+    sha = git("rev-parse", "--short=7", "HEAD")
+    path = os.path.join(REPO, "test_logs", SPRINT, "TC-46-node_%s.log" % sha)
+    if os.path.exists(path):
+        raise pv.ProvError("%s exists: one run per log, the driver never appends" % path)
+    log = pv.Log(None)
+    port = pv.Port(a.node_port, log)
+    s = pv.show(port, 90, log)
+    awake = pv.command(port, "sleep off") if s is not None else None
+    port.close()
+    if s is None or s.get("key") != "set" or s.get("run") != "active":
+        raise pv.ProvError("the node must be provisioned and active before TC-46 (prov show: %s)" % s)
+    if not awake or not awake.startswith("OK sleep off"):
+        raise pv.ProvError("the node did not confirm 'sleep off' (%s)" % awake)
+    time.sleep(2.0)
+    plan = os.path.join(tempfile.mkdtemp(), "tc46n_plan.txt")
+    with open(plan, "w", newline="\n") as f:
+        f.write("".join("%g %s\n" % tc for tc in TC46N_PLAN))
+    hdr = ["sprint=S6 driver=%s tc46-node" % TOOL, "key=public Appendix A test key",
+           "setup=node %s provisioned node=%s vest=%s grace_s=%s heartbeat_s=%s (prov show before the run)"
+           % (a.node_port, s.get("node"), s.get("vest"), s.get("grace_s"), s.get("heartbeat_s")),
+           "equipment=ESP32-C3 node (hook build, foot) on %s, ESP32-C3 observer (tools/observer) on %s; hub not advertising"
+           % (a.node_port, a.obs),
+           "pass=step 1 'factory-reset' and 'factory-reset confirm' refused, prov show unchanged, node still on air; step 2 "
+           "'factory-reset CONFIRM' OK, prov show unprovisioned, 0 kit packets for >= %d s" % TC46N_QUIET_S]
+    cmd = [sys.executable, os.path.join(HERE, "observe.py"), "capture", "--port", a.obs, "--tc", "TC-46", "--log", path,
+           "--seconds", str(TC46N_SECONDS), "--node", a.node_port, "--node-plan", plan, "--node-reset", "--wake-wait", "5"]
+    for h in hdr:
+        cmd += ["--header", h]
+    print("capture %d s (~%d min), log %s" % (TC46N_SECONDS, TC46N_SECONDS // 60 + 1, path), flush=True)
+    rc = subprocess.call(cmd, cwd=REPO)
+    if rc != 0 or not os.path.exists(path):
+        print("s6_bench.py: the capture ended with rc=%d: a failed setup, not a result" % rc, file=sys.stderr)
+        return 3
+    checks, out = tc46_node_judge(path, int(s.get("node")))
+    whole = open(path, encoding="utf-8").read()
+    for bad in ("OBSERVER STALLED", "NODE RESET FAILED", "FIRMWARE MISMATCH", "NODETX FAILED", BOOT_LOST):
+        if bad in whole:
+            checks.append(False)
+            out.append("FINDING the capture reports: %s" % bad)
+    verdict = "PASS" if checks and all(checks) else "FAIL"
+    if git("rev-parse", "--short=7", "HEAD") != sha:
+        verdict = "BLOCKED"
+    detail = "node factory reset: refused without CONFIRM, CONFIRM erases and the node stays silent (hub half separate)"
+    out.append("VERDICT %s TC-46-node: %d checks, %d failed; %s" % (verdict, len(checks), checks.count(False), detail))
+    out.append("# RESULT,%s,%s,%s" % (verdict, datetime.datetime.now().isoformat(timespec="milliseconds"), detail))
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        for ln in out:
+            f.write(ln + "\n")
+            print(ln)
+    return {"PASS": 0, "FAIL": 1}.get(verdict, 3)
+
+
 BOOT_LOST = "NODE BOOT NOT SEEN"
 
 
@@ -864,9 +986,12 @@ def main(argv=None):
     s.add_argument("--node", type=int, default=1)
     s.add_argument("--grace", type=int, default=10)
     s.add_argument("--hb", type=int, default=60)
+    s = sub.add_parser("tc46-node")
+    s.add_argument("--node-port", default="COM4")
+    s.add_argument("--obs", default="COM8")
     a = p.parse_args(argv)
     try:
-        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43, "tc45-3": tc45_3, "tc44": tc44}[a.cmd](a)
+        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43, "tc45-3": tc45_3, "tc44": tc44, "tc46-node": tc46_node}[a.cmd](a)
     except pv.ProvError as e:
         print("s6_bench.py: ERROR %s" % e, file=sys.stderr)
         return 2
