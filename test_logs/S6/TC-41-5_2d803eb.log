@@ -1,0 +1,62 @@
+# tc=TC-41-5
+# sha=2d803eb
+# date=2026-11-28T09:06:22.986
+# tool=s6_bench.py (capture through tools/logger.py)
+# mode=evidence
+# equipment=ESP32-S3 hub on COM3 (CH343, bench build with hooks), spare ESP32-C3 running tools/injector as the node (EQ-06, D4); hub t_ms stamps for all timing; the real node on COM4 (node 1) may also be on air
+# fw_check=ok hub=26cb8d70 common=f17ef75b
+# key=public Appendix A test key
+# plan=over the air (injector), 3 copies each: node 0, node 6, nodes 1..5; pass = no ACC for 0 and 6 and drop_node rises, one ACC for each of 1..5
+2026-11-28T09:06:23.789 | TX dump
+2026-11-28T09:06:23.818 | FW hub=26cb8d70 common=f17ef75b dirty=0 hooks=1
+2026-11-28T09:06:23.818 | DUMP begin t_ms=162970
+2026-11-28T09:06:23.818 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=1 heartbeat_s=60 margin_s=30 offline_timeout_s=150 msg_pending=0 msg_dropped=0
+2026-11-28T09:06:23.840 | DUMP global rx_total=9643 drop_len=9628 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-28T09:06:23.840 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=9643 (=rx_total+queue_full)
+2026-11-28T09:06:23.862 | DUMP node=1 state=OFFLINE last_counter=63973 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T09:06:23.862 | DUMP node=2 state=OFFLINE last_counter=68068 last_seen_ms=1813 accepted=1 dup=14 replay=0 gap=99 hmac_fail=0 battery=90 flags=0x60
+2026-11-28T09:06:23.884 | DUMP node=3 state=OFFLINE last_counter=63974 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T09:06:23.885 | DUMP node=4 state=OFFLINE last_counter=63975 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T09:06:23.907 | DUMP node=5 state=OFFLINE last_counter=63976 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T09:06:23.907 | DUMP persist pending=0 writes=1 write_fails=0 dropped=0 last_us=2178 max_us=2178 avg_us=2178
+2026-11-28T09:06:23.907 | DUMP proc count=9643 last_us=25 max_us=282 avg_us=26 over_10ms=0
+2026-11-28T09:06:24.022 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-28T09:06:24.023 | DUMP end
+2026-11-28T09:06:24.042 | INJ node 0 ctr 50000 copies=3 spacing_ms=300 hex=14ffffff600100015a50c30000a9db331cf14eef9f
+2026-11-28T09:06:29.882 | CHECK node id 0: not accepted -> ok
+2026-11-28T09:06:29.882 | INJ node 6 ctr 50000 copies=3 spacing_ms=300 hex=14ffffff600106015a50c3000011f3431b12c918b6
+2026-11-28T09:06:35.743 | CHECK node id 6: not accepted -> ok
+2026-11-28T09:06:35.743 | INJ node 1 ctr 63983 copies=3 spacing_ms=300 hex=14ffffff600101015aeff900001603c81dc1fe9921
+2026-11-28T09:06:35.860 | ACC t_ms=174924 t_us=174924323 node=1 ctr=63983 state=1 batt=90 flags=0x60 missed=9 prev=OFFLINE now=WORN
+2026-11-28T09:06:36.562 | CHECK node id 1: accepted -> ok
+2026-11-28T09:06:36.563 | INJ node 2 ctr 68078 copies=3 spacing_ms=300 hex=14ffffff600102015aee09010060e638c333384eba
+2026-11-28T09:06:36.688 | ACC t_ms=175743 t_us=175743545 node=2 ctr=68078 state=1 batt=90 flags=0x60 missed=9 prev=OFFLINE now=WORN
+2026-11-28T09:06:37.376 | CHECK node id 2: accepted -> ok
+2026-11-28T09:06:37.376 | INJ node 3 ctr 63984 copies=3 spacing_ms=300 hex=14ffffff600103015af0f90000fdb79b91bc7b8097
+2026-11-28T09:06:37.500 | ACC t_ms=176555 t_us=176555672 node=3 ctr=63984 state=1 batt=90 flags=0x60 missed=9 prev=OFFLINE now=WORN
+2026-11-28T09:06:38.188 | CHECK node id 3: accepted -> ok
+2026-11-28T09:06:38.188 | INJ node 4 ctr 63985 copies=3 spacing_ms=300 hex=14ffffff600104015af1f900007478630cc9751c99
+2026-11-28T09:06:38.313 | ACC t_ms=177369 t_us=177369324 node=4 ctr=63985 state=1 batt=90 flags=0x60 missed=9 prev=OFFLINE now=WORN
+2026-11-28T09:06:38.998 | CHECK node id 4: accepted -> ok
+2026-11-28T09:06:38.998 | INJ node 5 ctr 63986 copies=3 spacing_ms=300 hex=14ffffff600105015af2f9000032cf2be80239251e
+2026-11-28T09:06:39.123 | ACC t_ms=178178 t_us=178178605 node=5 ctr=63986 state=1 batt=90 flags=0x60 missed=9 prev=OFFLINE now=WORN
+2026-11-28T09:06:39.123 | MSG msg_type=COMPLIANCE vest_id=1 state=COMPLIANT nodes_not_ok=[] t_ms=178178
+2026-11-28T09:06:39.807 | CHECK node id 5: accepted -> ok
+2026-11-28T09:06:40.808 | TX dump
+2026-11-28T09:06:40.837 | FW hub=26cb8d70 common=f17ef75b dirty=0 hooks=1
+2026-11-28T09:06:40.837 | DUMP begin t_ms=179990
+2026-11-28T09:06:40.837 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=COMPLIANT alert_active=0 heartbeat_s=60 margin_s=30 offline_timeout_s=150 msg_pending=0 msg_dropped=0
+2026-11-28T09:06:40.859 | DUMP global rx_total=10748 drop_len=10672 drop_ver=0 drop_vest=0 drop_node=16 drop_state=0 scan_quiet_60s=0
+2026-11-28T09:06:40.859 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=10748 (=rx_total+queue_full)
+2026-11-28T09:06:40.882 | DUMP node=1 state=WORN last_counter=63983 last_seen_ms=174924 accepted=1 dup=8 replay=0 gap=9 hmac_fail=0 battery=90 flags=0x60
+2026-11-28T09:06:40.882 | DUMP node=2 state=WORN last_counter=68078 last_seen_ms=175743 accepted=2 dup=22 replay=0 gap=108 hmac_fail=0 battery=90 flags=0x60
+2026-11-28T09:06:40.904 | DUMP node=3 state=WORN last_counter=63984 last_seen_ms=176555 accepted=1 dup=7 replay=0 gap=9 hmac_fail=0 battery=90 flags=0x60
+2026-11-28T09:06:40.904 | DUMP node=4 state=WORN last_counter=63985 last_seen_ms=177369 accepted=1 dup=9 replay=0 gap=9 hmac_fail=0 battery=90 flags=0x60
+2026-11-28T09:06:40.926 | DUMP node=5 state=WORN last_counter=63986 last_seen_ms=178178 accepted=1 dup=8 replay=0 gap=9 hmac_fail=0 battery=90 flags=0x60
+2026-11-28T09:06:40.926 | DUMP persist pending=0 writes=6 write_fails=0 dropped=0 last_us=2042 max_us=2925 avg_us=2285
+2026-11-28T09:06:40.926 | DUMP proc count=10748 last_us=23 max_us=282 avg_us=26 over_10ms=0
+2026-11-28T09:06:41.043 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-28T09:06:41.043 | DUMP end
+2026-11-28T09:06:41.060 | CHECK drop_node rose by 16 (>= 2: at least one copy of node 0 and of node 6 reached the hub): ok
+2026-11-28T09:06:41.081 | VERDICT PASS TC-41-5: 8 checks, 0 failed; node ids 0 and 6 not accepted (drop_node +16), ids 1..5 each accepted
+2026-11-28T09:06:41.081 | # RESULT,PASS,2026-11-28T09:06:41.081,node ids 0 and 6 not accepted (drop_node +16), ids 1..5 each accepted
