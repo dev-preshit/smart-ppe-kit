@@ -17,13 +17,17 @@ class FakeBoard:
         self.role, self.asleep, self.refuse = role, asleep_polls, refuse or set()
         self.store, self.sent, self.pending = {}, [], []
         self.closed = 0
+        self.sent_packets = 0
 
     def show_line(self):
         s = self.store
         if self.role == "node":
-            return ("PROV role=node node=%s vest=%s key=%s settle_ms=%s grace_s=%s heartbeat_s=%s ceil=%s cfg_ok=1 run=active"
+            # like the firmware after the restart: last used counter = baseline, the next block is reserved at once
+            b = int(s["baseline"]) if "baseline" in s else None
+            return ("PROV role=node node=%s vest=%s key=%s settle_ms=%s grace_s=%s heartbeat_s=%s ceil=%s cfg_ok=1 run=active counter=%s"
                     % (s.get("node", 0), s.get("vest", 0), "set" if "key" in s else "not set", s.get("settle", "0(default)"),
-                       s.get("grace", "25(default)"), s.get("hb", "360(default)"), s.get("baseline", "0(none)")))
+                       s.get("grace", "25(default)"), s.get("hb", "360(default)"), "0(none)" if b is None else b + 64,
+                       0 if b is None else b + self.sent_packets))
         return ("PROV role=hub vest=%s key=%s ssid=%s pass=%s gw=%s token=%s hb_s=%s margin_s=%s"
                 % (s.get("vest", 0), "set" if "key" in s else "not set", s.get("ssid", "(not set)"), "set" if "pass" in s else "not set",
                    s.get("gw", "not set"), "set" if "token" in s else "not set", s.get("hb", "360(default)"), s.get("margin", "60(default)")))
@@ -123,6 +127,20 @@ class TestProvision(unittest.TestCase):
                 b.store.pop("hb")            # the board forgets a value (not persisted)
         b.write_line = lossy
         self.assertEqual(pv.run(args(node=1, vest=1, hb=60, test_key=True), b, Quiet()), 4)
+
+    def test_baseline_is_checked_on_the_counter_not_the_moved_ceiling(self):
+        b = FakeBoard("node")
+        b.sent_packets = 3                   # a few packets went out before the read-back: still the baseline
+        self.assertEqual(pv.run(args(node=1, vest=1, baseline=1000, test_key=True), b, Quiet()), 0)
+        b2 = FakeBoard("node")
+        orig = b2.write_line
+
+        def lost(line):
+            orig(line)
+            if line.startswith("prov baseline"):
+                b2.store["baseline"] = "0"   # the board kept the old block: counter far below the baseline
+        b2.write_line = lost
+        self.assertEqual(pv.run(args(node=1, vest=1, baseline=1000, test_key=True), b2, Quiet()), 4)
 
     def test_sleeping_node_is_polled_and_owner_asked(self):
         b = FakeBoard("node", asleep_polls=2)

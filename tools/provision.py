@@ -34,6 +34,7 @@ TEST_KEY_HEX = "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
 NODE_ORDER = ("node", "vest", "settle", "grace", "hb", "baseline", "key")
 HUB_ORDER = ("vest", "ssid", "pass", "gw", "token", "hb", "margin", "key")
 SECRET = ("key", "pass", "token")
+COUNTER_BLOCK = 64                  # common/src/ppe_proto.h PPE_COUNTER_BLOCK
 # prov show names -> field
 SHOW_NAMES = {"node": "node", "vest": "vest", "settle": "settle_ms", "grace": "grace_s", "hb": "heartbeat_s", "baseline": "ceil",
               "hub:hb": "hb_s", "margin": "margin_s", "ssid": "ssid", "gw": "gw"}
@@ -114,6 +115,19 @@ def expected_show(role, fields):
 def check_show(role, show, fields):
     """Returns a list of differences between prov show and the written fields (empty = all persisted)."""
     diffs = []
+    if role == "node" and "baseline" in fields:
+        # The baseline is stored as the counter-block ceiling; the cold boot after the restart starts at that value (last used
+        # = baseline, first packet baseline + 1) and reserves the next block at once, so "ceil" moves on by PPE_COUNTER_BLOCK.
+        # The check is the counter: baseline <= counter < baseline + 64 (64 = PPE_COUNTER_BLOCK, a few packets may have gone).
+        b = int(fields["baseline"])
+        try:
+            c = int(show.get("counter", ""))
+        except ValueError:
+            c = -1
+        if not (b <= c < b + COUNTER_BLOCK):
+            diffs.append("baseline: expected counter %d..%d after the restart, show has counter=%s" % (b, b + COUNTER_BLOCK - 1,
+                                                                                                    show.get("counter")))
+        fields = {k: v for k, v in fields.items() if k != "baseline"}
     for k, v in expected_show(role, fields).items():
         got = show.get(k)
         if got is None or got.replace("(default)", "") != v:
