@@ -1,0 +1,45 @@
+# TC-14 report-11 try owner meter readings (200mA range, mA, 0.1 mA steps); t from the power-on Enter; columns: time | t_plan | t_typed | prompt | typed
+2026-11-29T03:33:02 | 0 | 0.0 | power-on | 
+2026-11-29T03:33:19 | 12 | 16.9 | Type the meter number now (node AWAKE in boot grace, bridge still IN) | 2.3
+2026-11-29T03:33:27 | 15 | 24.4 | PULL the bridge wire off now (the dial stays on 200mA for the whole test). Is the LED still on? Type y or n | y
+2026-11-29T03:33:32 | 20 | 29.4 | Type the meter number now (node AWAKE in boot grace, bridge off) | 0.6
+2026-11-29T03:34:06 | 60 | 63.5 | Type the meter number now (idle, 60 s) | 0.6
+2026-11-29T03:35:07 | 120 | 124.8 | Type the meter number now (idle, 120 s) | 0.6
+2026-11-29T03:36:06 | 180 | 183.7 | Type the meter number now (idle, 180 s) | 0.6
+2026-11-29T03:37:06 | 240 | 243.8 | Type the meter number now (idle, 240 s) | 0.6
+2026-11-29T03:38:08 | 300 | 306.2 | Type the meter number now (idle, 300 s) | 0.6
+2026-11-29T03:39:06 | 360 | 363.4 | Type the meter number now (idle, 360 s) | 0.6
+2026-11-29T03:40:07 | 420 | 425.0 | Type the meter number now (idle, 420 s) | 0.6
+2026-11-29T03:41:09 | 480 | 486.7 | Type the meter number now (idle, 480 s) | 0.6
+2026-11-29T03:42:05 | 540 | 543.3 | Type the meter number now (idle, 540 s) | 0.6
+2026-11-29T03:43:07 | 600 | 604.8 | Type the meter number now (idle, 600 s) | 0.6
+2026-11-29T03:44:08 | 660 | 665.5 | Type the meter number now (idle, 660 s) | 0.6
+2026-11-29T03:45:07 | 720 | 724.3 | Type the meter number now (idle, 720 s) | 0.6
+2026-11-29T03:46:07 | 780 | 784.5 | Type the meter number now (idle, 780 s) | 1.6
+2026-11-29T03:47:07 | 840 | 845.1 | Type the meter number now (idle, 840 s) | 1.6
+2026-11-29T03:48:07 | 900 | 905.0 | Type the meter number now (idle, 900 s) | 1.6
+2026-11-29T03:49:07 | 960 | 964.6 | Type the meter number now (idle, 960 s) | 1.6
+2026-11-29T03:50:09 | 1020 | 1027.0 | Type the meter number now (idle, 1020 s) | 1.6
+2026-11-29T03:51:07 | 1080 | 1085.1 | Type the meter number now (idle, 1080 s) | 1.6
+2026-11-29T03:52:18 | 1140 | 1155.6 | EVENT 1 of 5: PULL OUT jumper A (pin 1) and press Enter AT THE SAME MOMENT | 
+2026-11-29T03:52:23 | 1150 | 1160.7 | Type the meter number now (EVENT 1, node AWAKE) | 17.4
+2026-11-29T03:52:46 | 1158 | 1183.6 | Watch the meter: press Enter THE MOMENT it drops back to the sleep level (EVENT 1) | 
+2026-11-29T03:52:51 | 1185 | 1188.4 | Type the meter number now (EVENT 1, node asleep again) | 0.6
+2026-11-29T03:53:09 | 1200 | 1206.6 | EVENT 2 of 5: PLUG IN jumper A (pin 1) and press Enter AT THE SAME MOMENT | 
+2026-11-29T03:53:15 | 1210 | 1213.0 | Type the meter number now (EVENT 2, node AWAKE) | 17.5
+2026-11-29T03:53:36 | 1218 | 1234.0 | Watch the meter: press Enter THE MOMENT it drops back to the sleep level (EVENT 2) | 
+2026-11-29T03:53:54 | 1245 | 1251.4 | Type the meter number now (EVENT 2, node asleep again) | 0.6
+2026-11-29T03:54:08 | 1260 | 1265.4 | EVENT 3 of 5: PULL OUT jumper A (pin 1) and press Enter AT THE SAME MOMENT | 
+2026-11-29T03:54:19 | 1270 | 1276.5 | Type the meter number now (EVENT 3, node AWAKE) | 17.5
+2026-11-29T03:54:36 | 1278 | 1293.8 | Watch the meter: press Enter THE MOMENT it drops back to the sleep level (EVENT 3) | 
+2026-11-29T03:54:52 | 1305 | 1309.7 | Type the meter number now (EVENT 3, node asleep again) | 0.6
+2026-11-29T03:55:12 | 1320 | 1329.4 | EVENT 4 of 5: PLUG IN jumper A (pin 1) and press Enter AT THE SAME MOMENT | 
+2026-11-29T03:55:17 | 1330 | 1334.4 | Type the meter number now (EVENT 4, node AWAKE) | 17.5
+2026-11-29T03:55:38 | 1338 | 1355.6 | Watch the meter: press Enter THE MOMENT it drops back to the sleep level (EVENT 4) | 
+2026-11-29T03:55:51 | 1365 | 1368.9 | Type the meter number now (EVENT 4, node asleep again) | 0.6
+2026-11-29T03:56:06 | 1380 | 1383.5 | EVENT 5 of 5: PULL OUT jumper A (pin 1) and press Enter AT THE SAME MOMENT | 
+2026-11-29T03:56:17 | 1390 | 1394.3 | Type the meter number now (EVENT 5, node AWAKE) | 17.5
+2026-11-29T03:56:34 | 1398 | 1411.8 | Watch the meter: press Enter THE MOMENT it drops back to the sleep level (EVENT 5) | 
+2026-11-29T03:56:51 | 1425 | 1428.9 | Type the meter number now (EVENT 5, node asleep again) | 0.6
+2026-11-29T03:57:16 | 1440 | 1454.2 | PUT the bridge wire back IN, then PULL the OUT+ wire out of ROW X. Press Enter | 
+2026-11-29T03:57:22 | 1445 | 1459.4 | Test finished. Tell Claude 'done'. Press Enter to close | 
