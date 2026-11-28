@@ -3,6 +3,10 @@
 
   py tools/s6_bench.py tc40 --port COM4      # TC-40 node provisioning: write all, power-cycle + show, out-of-range one by one
   py tools/s6_bench.py tc41 --port COM3      # TC-41 steps 1-3 hub provisioning: the same for the hub
+  py tools/s6_bench.py tc41-4                # TC-41 step 4 (+ TC-44 step 3): OFFLINE time with prov hb 60, margin 0 and 30 (~6 min)
+  py tools/s6_bench.py tc41-5                # TC-41 step 5: node ids 0 and 6 refused, 1..5 accepted
+  py tools/s6_bench.py tc73                  # TC-73 steps 1-2: 1000 forged + 100 replays, over the air and via the hook
+  (hub runs: --hub COM3 --inj COM8 by default; the hub runs the bench build of HEAD, s5_build.py)
 
 One log per run: test_logs/S6/<TC>_<sha7>.log (refuses an existing file, RULES 5). The tree must be clean (the log names
 HEAD). Only the public test key (Appendix A) is used; key, Wi-Fi password and token never appear in the log (provision.mask).
@@ -307,15 +311,257 @@ def tc41(a):
     return rc
 
 
+# ---------------------------------------------------------------------------------------------------- hub runs (bench build)
+# The hub is the S3 bench build (hooks: dump, inject); the injector C3 (tools/injector) acts as the node (S5 decision D4).
+# Capture through tools/logger.py; timing analysis is the S5 analyzer (s5_bench.analyze_offline, hub t_ms stamps).
+HUB_EQUIPMENT = ("ESP32-S3 hub on COM3 (CH343, bench build with hooks), spare ESP32-C3 running tools/injector as the node "
+                 "(EQ-06, D4); hub t_ms stamps for all timing; the real node on COM4 (node 1) may also be on air")
+
+
+class HubRun:
+    def __init__(self, tc, hub, inj, extra):
+        import logger
+        import s5_bench
+        import inject
+        self.s5, self.inject = s5_bench, inject
+        if tree_dirty():
+            raise pv.ProvError("tracked files have uncommitted changes: commit first, the log must name HEAD")
+        fw = s5_bench.fw_check(hub)                       # stops the driver if the hub does not run the HEAD bench build
+        self.sha = git("rev-parse", "--short=7", "HEAD")
+        self.path = os.path.join(REPO, "test_logs", SPRINT, "%s_%s.log" % (tc, self.sha))
+        if os.path.exists(self.path):
+            raise pv.ProvError("%s exists: one run per log, the driver never appends" % self.path)
+        header = ["tc=%s" % tc, "sha=%s" % self.sha, "date=%s" % datetime.datetime.now().isoformat(timespec="milliseconds"),
+                  "tool=%s (capture through tools/logger.py)" % TOOL, "mode=evidence", "equipment=" + HUB_EQUIPMENT, fw,
+                  "key=public Appendix A test key"] + extra
+        self.tc = tc
+        self.cap = logger.Capture(hub, 115200, self.path, header)
+        self.inj = inject.InjectorLink(inj, 115200, copies=5, spacing_ms=500) if inj else None
+        print("log:", self.path)
+        time.sleep(0.5)
+
+    def mark(self):
+        return len(self.cap.lines)
+
+    def wait(self, regex, since, timeout_s):
+        return self.s5.wait_line(self.cap, regex, since, timeout_s)[0]
+
+    def cmd(self, line, regex, timeout_s=4):
+        m = self.mark()
+        self.cap.send(line)
+        return self.wait(regex, m, timeout_s)
+
+    def dump(self):
+        m = self.mark()
+        self.cap.send("dump")
+        if self.wait(r"^DUMP end", m, 6) is None:
+            raise Fail("setup: no complete dump from the hub")
+        lines = self.cap.lines[m:]
+        snap = self.inject.parse_dump(lines)
+        ev = [e for e in self.s5.events("\n".join(lines)) if e["kind"] == "dump"]
+        snap["hub"] = ev[-1]["hub"] if ev else {}
+        return snap
+
+    def set_params(self, hb, margin):
+        """FR-41 path: prov hb / prov margin (NVS), then prov restart; the dump must show the new OFFLINE timeout."""
+        if not self.cmd("prov hb %d" % hb, r"^OK prov hb=%d" % hb) or not self.cmd("prov margin %d" % margin, r"^OK prov margin=%d" % margin):
+            raise Fail("setup: prov hb/margin not accepted")
+        if not self.cmd("prov restart", r"^HUB running=1", 25):
+            raise Fail("setup: the hub did not come back running after prov restart")
+        time.sleep(1.0)
+        d = self.dump()
+        h = d["hub"]
+        if (h.get("heartbeat_s"), h.get("margin_s"), h.get("timeout_s")) != (hb, margin, 2 * hb + margin):
+            raise Fail("setup: dump shows heartbeat_s=%s margin_s=%s offline_timeout_s=%s after the restart"
+                       % (h.get("heartbeat_s"), h.get("margin_s"), h.get("timeout_s")))
+        self.cap.note("CHECK provisioned HEARTBEAT_S=%d OFFLINE_MARGIN_S=%d -> dump offline_timeout_s=%d after the restart: ok"
+                      % (hb, margin, 2 * hb + margin))
+        return d
+
+    def air(self, pkt, copies=5, spacing_ms=500, label="pkt"):
+        self.inj.copies, self.inj.spacing = copies, spacing_ms
+        self.cap.note("INJ %s copies=%d spacing_ms=%d hex=%s" % (label, copies, spacing_ms, pkt.hex()))
+        ok = self.inj.send(pkt)
+        if not ok:
+            self.cap.note("INJ %s: injector gave no DONE" % label)
+        return ok
+
+    def hook(self, pkt, label):
+        """Through the hub serial hook 'inject <hex>' (same pipeline as a received advertisement)."""
+        self.cap.note("HOOK %s hex=%s" % (label, pkt.hex()))
+        line = self.cmd("inject %s" % pkt.hex(), r"^PPE_HOOK inject len=", 3)
+        if line is None or "queued" not in line:
+            time.sleep(0.2)
+            line = self.cmd("inject %s" % pkt.hex(), r"^PPE_HOOK inject len=", 3)
+            if line is None or "queued" not in line:
+                raise Fail("hook inject of %s not queued: %s" % (label, line))
+
+    def acc_lines(self, since, pairs=None):
+        out = []
+        for e in self.s5.events("\n".join(self.cap.lines[since:])):
+            if e["kind"] == "acc" and (pairs is None or (e["node"], e["ctr"]) in pairs):
+                out.append(e)
+        return out
+
+    def finish(self, checks, detail, verdict=None):
+        if verdict is None:
+            verdict = "PASS" if checks and all(checks) else "FAIL"
+        if git("rev-parse", "--short=7", "HEAD") != self.sha:
+            verdict, detail = "BLOCKED", "HEAD changed during the run: " + detail
+        self.cap.note("VERDICT %s %s: %d checks, %d failed; %s" % (verdict, self.tc, len(checks), checks.count(False), detail))
+        self.cap.note("# RESULT,%s,%s,%s" % (verdict, datetime.datetime.now().isoformat(timespec="milliseconds"), detail))
+        time.sleep(0.3)
+        self.cap.close()
+        if self.inj:
+            self.inj.s.close()
+        print("VERDICT %s %s: %s" % (verdict, self.tc, detail))
+        print("log:", self.path)
+        return {"PASS": 0, "FAIL": 1}.get(verdict, 3)
+
+    def abort(self, e):
+        return self.finish([False], "setup failure, not a result: %s" % e, verdict="BLOCKED")
+
+
+def tc41_4(a):
+    """TC-41 step 4 (and TC-44 step 3, margin 0): HEARTBEAT_S=60 provisioned with margin 0, then margin 30; OFFLINE of a
+    silent node measured from the hub t_ms of its last accepted packet to the NODE_OFFLINE message."""
+    r = HubRun("TC-41-4", a.hub, a.inj, ["plan=prov hb 60 + prov margin 0 -> timeout 120 s, then prov margin 30 -> 150 s; "
+                                        "window timeout..timeout+5 s (S5 analyzer); TC-44 step 3 criterion 120 s +/- 5 %"])
+    checks, notes = [], []
+    try:
+        for margin in (0, 30):
+            timeout_s = 120 + margin
+            r.cap.note("STEP margin %d: provision HEARTBEAT_S=60 OFFLINE_MARGIN_S=%d" % (margin, margin))
+            d = r.set_params(60, margin)
+            ctr = d["n"].get(a.node, {}).get("last_counter", 0) + 100
+            m = r.mark()
+            r.cap.note("PARAM case=offline node=%d ctr=%d heartbeat_s=60 margin_s=%d timeout_s=%d" % (a.node, ctr, margin, timeout_s))
+            r.air(r.inject.signed(a.node, ctr), label="node %d ctr %d" % (a.node, ctr))
+            if r.wait(r"ACC .* node=%d ctr=%d " % (a.node, ctr), m, 8) is None:
+                raise Fail("packet node %d ctr %d not accepted" % (a.node, ctr))
+            r.cap.note("STEP the injector stops now: node %d is silent" % a.node)
+            r.s5.idle_until(r.cap, time.monotonic() + timeout_s + 60, r"MSG msg_type=NODE_OFFLINE .* node_id=%d " % a.node, m,
+                            "waiting for OFFLINE (margin %d)" % margin)
+            time.sleep(0.5)
+            v, msg = r.s5.analyze_offline("\n".join(r.cap.lines[m:]), a.node, ctr, timeout_s)
+            r.cap.note("RESULT margin %d: %s %s" % (margin, v, msg))
+            if v == "BLOCKED":
+                raise Fail(msg)
+            checks.append(v == "PASS")
+            notes.append("margin %d: %s" % (margin, msg.split(" (")[0]))
+            if margin == 0:
+                ev = [e for e in r.s5.events("\n".join(r.cap.lines[m:])) if e["kind"] in ("acc", "off") and e["node"] == a.node]
+                acc = [e for e in ev if e["kind"] == "acc" and e["ctr"] == ctr][0]
+                off = [e for e in ev if e["kind"] == "off" and e["idx"] > acc["idx"]][0]
+                dt = r.s5.diff_ms(off["t"], acc["t"]) / 1000.0
+                ok44 = abs(dt - 120.0) <= 6.0
+                r.cap.note("CHECK TC-44 step 3 (OFFLINE_MARGIN_S=0): OFFLINE after %.3f s, configured 120 s +/- 5 %% (114..126 s): %s"
+                           % (dt, "ok" if ok44 else "FAIL"))
+        return r.finish(checks, "; ".join(notes))
+    except Fail as e:
+        return r.abort(e)
+
+
+def tc41_5(a):
+    """TC-41 step 5: valid-HMAC packets from node ids 0x00 and 0x06 are dropped (drop_node), ids 1 to 5 accepted."""
+    r = HubRun("TC-41-5", a.hub, a.inj, ["plan=over the air (injector), 3 copies each: node 0, node 6, nodes 1..5; "
+                                        "pass = no ACC for 0 and 6 and drop_node rises, one ACC for each of 1..5"])
+    checks = []
+    try:
+        d0 = r.dump()
+        for node in (0, 6, 1, 2, 3, 4, 5):
+            ctr = d0["n"].get(node, {}).get("last_counter", 0) + 10 if 1 <= node <= 5 else 50000
+            m = r.mark()
+            r.air(r.inject.signed(node, ctr), copies=3, spacing_ms=300, label="node %d ctr %d" % (node, ctr))
+            acc = r.wait(r"ACC .* node=%d ctr=%d " % (node, ctr), m, 5)
+            ok = (acc is None) if node in (0, 6) else (acc is not None)
+            checks.append(ok)
+            r.cap.note("CHECK node id %d: %s -> %s" % (node, "accepted" if acc else "not accepted", "ok" if ok else "FAIL"))
+        time.sleep(1.0)
+        d1 = r.dump()
+        dn = d1["g"].get("drop_node", 0) - d0["g"].get("drop_node", 0)
+        ok = dn >= 2
+        checks.append(ok)
+        r.cap.note("CHECK drop_node rose by %d (>= 2: at least one copy of node 0 and of node 6 reached the hub): %s" % (dn, "ok" if ok else "FAIL"))
+        return r.finish(checks, "node ids 0 and 6 not accepted (drop_node +%d), ids 1..5 each accepted" % dn)
+    except Fail as e:
+        return r.abort(e)
+
+
+def tc73(a):
+    """TC-73 steps 1-2: 1000 random forged packets (valid format, vest 1, node 1..5, wrong HMAC) and 100 replays of valid
+    packets, each set both over the air (injector, EQ-06) and through the hub inject hook (every packet reaches the
+    pipeline, so the counters can be checked exactly). Pass = 0 accepted. Step 3 (TC-42 secret scan) is run separately."""
+    r = HubRun("TC-73", a.hub, a.inj, ["plan=A over the air: 1000 forged (1 copy each) + 100 valid + 100 replays; "
+                                      "B hub inject hook: the same sets with exact counter checks; pass = 0 accepted"])
+    checks = []
+    forged = [(lab, pkt) for lab, pkt, _ in r.inject.forged_cases(1000)]
+    pairs_f = set((pkt[6], int.from_bytes(pkt[9:13], "little")) for _, pkt in forged)
+    try:
+        for path in ("air", "hook"):
+            send = (lambda p, l: r.air(p, copies=1, spacing_ms=100, label=l)) if path == "air" else r.hook
+            # forged
+            d0 = r.dump()
+            m = r.mark()
+            r.cap.note("STEP %s: 1000 forged packets" % path)
+            for i, (lab, pkt) in enumerate(forged):
+                send(pkt, "%s %s" % (path, lab))
+                if path == "hook" and i % 20 == 19:
+                    time.sleep(0.1)
+            time.sleep(1.5)
+            d1 = r.dump()
+            acc = r.acc_lines(m, pairs_f)
+            hf = sum(d1["n"][i]["hmac_fail"] - d0["n"][i]["hmac_fail"] for i in d1["n"])
+            acc_n = sum(d1["n"][i]["accepted"] - d0["n"][i]["accepted"] for i in d1["n"])
+            other = r.acc_lines(m)
+            ok = not acc and (hf == 1000 if path == "hook" else hf >= 1)
+            checks.append(ok)
+            r.cap.note("CHECK %s forged: ACC of a forged packet %d, hmac_fail +%d%s, accepted +%d (all ACC lines in the window: %s): %s"
+                       % (path, len(acc), hf, " (must be exactly 1000)" if path == "hook" else " (copies the scanner caught)", acc_n,
+                          ["node %d ctr %d" % (e["node"], e["ctr"]) for e in other] or "none", "ok" if ok else "FAIL"))
+            # 100 valid packets, then the same 100 again (replays)
+            base = {n: d1["n"][n]["last_counter"] + 1000 for n in (2, 3, 4, 5)}
+            valid = [(n, base[n] + k) for k in range(25) for n in (2, 3, 4, 5)]
+            m = r.mark()
+            r.cap.note("STEP %s: 100 valid packets (nodes 2..5, 25 each)" % path)
+            for n, c in valid:
+                send(r.inject.signed(n, c), "%s valid n%d c%d" % (path, n, c))
+            time.sleep(1.5)
+            d2 = r.dump()
+            got = r.acc_lines(m, set(valid))
+            r.cap.note("CHECK %s valid: %d of 100 accepted (the set to replay)" % (path, len(got)))
+            if path == "hook" and len(got) != 100:
+                checks.append(False)
+            m = r.mark()
+            r.cap.note("STEP %s: 100 replays of the same packets" % path)
+            for n, c in valid:
+                send(r.inject.signed(n, c), "%s replay n%d c%d" % (path, n, c))
+            time.sleep(1.5)
+            d3 = r.dump()
+            acc = r.acc_lines(m, set(valid))
+            rp = sum(d3["n"][i]["replay"] + d3["n"][i]["dup"] - d2["n"][i]["replay"] - d2["n"][i]["dup"] for i in (2, 3, 4, 5))
+            ok = not acc and (rp == 100 if path == "hook" else rp >= 1)
+            checks.append(ok)
+            r.cap.note("CHECK %s replays: ACC of a replayed packet %d, replay+dup +%d%s: %s"
+                       % (path, len(acc), rp, " (must be exactly 100)" if path == "hook" else "", "ok" if ok else "FAIL"))
+        return r.finish(checks, "1000 forged and 100 replays over the air and through the hook: 0 accepted (TC-42 scan separate)")
+    except Fail as e:
+        return r.abort(e)
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("tc40", "tc41"):
         s = sub.add_parser(name)
         s.add_argument("--port", required=True)
+    for name in ("tc41-4", "tc41-5", "tc73"):
+        s = sub.add_parser(name)
+        s.add_argument("--hub", default="COM3")
+        s.add_argument("--inj", default="COM8")
+        s.add_argument("--node", type=int, default=2)
     a = p.parse_args(argv)
     try:
-        return {"tc40": tc40, "tc41": tc41}[a.cmd](a)
+        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73}[a.cmd](a)
     except pv.ProvError as e:
         print("s6_bench.py: ERROR %s" % e, file=sys.stderr)
         return 2
