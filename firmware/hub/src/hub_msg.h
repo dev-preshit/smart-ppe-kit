@@ -6,7 +6,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
-enum HubMsgType { HUB_MSG_NONE = 0, HUB_MSG_COMPLIANCE, HUB_MSG_NODE_OFFLINE, HUB_MSG_HUB_BOOT, HUB_MSG_HUB_FAULT };
+enum HubMsgType { HUB_MSG_NONE = 0, HUB_MSG_COMPLIANCE, HUB_MSG_NODE_OFFLINE, HUB_MSG_HUB_BOOT, HUB_MSG_HUB_FAULT,
+                  HUB_MSG_COUNTER_RESET };   // S6: COUNTER_RESET (FR-43), node_id 0 = scope all
 
 // HUB_FAULT codes (spec 10.1)
 enum HubFaultCode {
@@ -17,7 +18,7 @@ enum HubFaultCode {
 struct HubMsg {
   uint8_t  type;             // HubMsgType
   uint8_t  vest_id;
-  uint8_t  node_id;          // NODE_OFFLINE
+  uint8_t  node_id;          // NODE_OFFLINE, COUNTER_RESET (0 = all)
   uint8_t  compliant;        // COMPLIANCE: 1 = COMPLIANT, 0 = NON_COMPLIANT
   uint8_t  nodes_not_ok;     // COMPLIANCE: bit n set = node id n is not WORN (bits 1..5)
   uint8_t  fault_code;       // HUB_FAULT: HubFaultCode

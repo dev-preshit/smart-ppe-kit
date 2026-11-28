@@ -270,6 +270,19 @@ void hub_apply_params(uint32_t heartbeat_s, uint32_t margin_s) {
   Serial.printf("BOOT params heartbeat_s=%lu margin_s=%lu %s\n", (unsigned long)heartbeat_s, (unsigned long)margin_s, ok ? "applied" : "REFUSED(out of bounds)");
 }
 
+bool hub_reset_counter(uint8_t node_id) {
+  if (!g_pipe_mx) return false;
+  xSemaphoreTake(g_pipe_mx, portMAX_DELAY);
+  const bool ok = g_pipe.reset_counter(node_id, (uint32_t)(esp_timer_get_time() / 1000));
+  // Queued under the lock: a packet accepted before the reset queued its value earlier (FIFO), one accepted after it
+  // queues its value later, so NVS never ends lower than RAM.
+  if (ok) for (uint8_t id = 1; id <= HUB_NODE_SLOTS; id++) if (!node_id || id == node_id) hub_persist_reset(id);
+  xSemaphoreGive(g_pipe_mx);
+  if (!ok) return false;
+  emit_pending();                                      // MSG msg_type=COUNTER_RESET
+  return true;
+}
+
 HubPipeline& hub_pipeline() { return g_pipe; }
 void hub_pipeline_lock() { xSemaphoreTake(g_pipe_mx, portMAX_DELAY); }
 void hub_pipeline_unlock() { xSemaphoreGive(g_pipe_mx); }

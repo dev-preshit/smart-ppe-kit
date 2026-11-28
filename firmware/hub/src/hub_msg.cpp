@@ -60,6 +60,10 @@ size_t hub_msg_format(const HubMsg& m, char* out, size_t cap) {
     case HUB_MSG_HUB_FAULT:
       n = snprintf(out, cap, "MSG msg_type=HUB_FAULT vest_id=%u code=%s t_ms=%lu", vest, hub_fault_code_name(m.fault_code), t);
       break;
+    case HUB_MSG_COUNTER_RESET:
+      if (m.node_id) n = snprintf(out, cap, "MSG msg_type=COUNTER_RESET vest_id=%u scope=node node_id=%u t_ms=%lu", vest, (unsigned)m.node_id, t);
+      else n = snprintf(out, cap, "MSG msg_type=COUNTER_RESET vest_id=%u scope=all t_ms=%lu", vest, t);
+      break;
     default:
       n = snprintf(out, cap, "MSG msg_type=? t_ms=%lu", t);
       break;

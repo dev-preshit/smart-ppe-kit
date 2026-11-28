@@ -3,8 +3,11 @@
 // Board: ESP32C3 Dev Module, USB CDC On Boot: Enabled. Library: ppe_common (linked from common/).
 // Build flags (all optional):  -DPPE_TEST_HOOKS  -DPPE_BUILD_NODE_TYPE=0|1|2 (0 FOOT, 1 GLOVE, 2 HELMET)
 //   -DPPE_CONTACT_CLOSED_LEVEL=0|1 (pin level when a contact is closed, default 0 = closed pulls to GND, B-02)
-// A node with no valid identity in NVS (node_id 1..5, vest_id 1..254, key) is UNPROVISIONED: the radio is never started (N-01)
-// and it never sleeps, so it can be provisioned over serial.
+// A node with no valid identity in NVS (node_id 1..5, vest_id 1..254, key) or a stored parameter out of bounds is UNPROVISIONED:
+// the radio is never started (N-01) and it never sleeps, so it can be provisioned over serial.
+// S6 serial provisioning (release code, FR-40, FR-46; common/src/ppe_prov.h): prov <field> <value> | prov show | prov restart |
+// factory-reset CONFIRM. A provisioned node reads serial only while awake (boot grace, 60 s in NODE_FAULT; V12-02).
+// After an accepted prov write the node sends nothing, does not sleep and restarts PPE_PROV_RESTART_MS after the last write (N-29).
 // Sleep (FR-14, FR-15): the node is in deep sleep except during boot, grace, transmission and a short settle. A wake is not a boot:
 // the counter, ceiling, confirmed state, heartbeat deadline and sensor_fault come back from RTC memory with no NVS write (N-03).
 // All times use one persistent clock (gettimeofday, kept by the RTC timer across deep sleep), in milliseconds, wrap-safe.
@@ -27,6 +30,7 @@
 #include <ppe_rtcctx.h>
 #include <ppe_sleep.h>
 #include <ppe_batt.h>
+#include <ppe_prov.h>
 #ifdef PPE_TEST_HOOKS
 #include <ppe_hooks.h>
 #include <ppe_test_key.h>
@@ -87,6 +91,12 @@ static uint32_t      g_tx_seq = 0;
 static uint32_t      g_boot_ms = 0;        // persistent clock at the very start of setup(): the boot grace is counted from here (TC-08)
 static uint32_t      g_first_tx_us = 0;    // persistent clock (us) at the first copy start since this wake; 0 = none yet
 static uint32_t      g_fault_ms = 0;
+static ppe_cfg_t     g_cfg_nvs;            // S6: provisioned SETTLE_MS / GRACE_S / HEARTBEAT_S from NVS (FR-40), read at every start
+#define PPE_PROV_RESTART_MS 3000u          // S6: restart this long after the last accepted prov write (N-29)
+static bool          g_prov_dirty = false;
+static uint32_t      g_prov_dirty_ms = 0;
+static char          g_line[192];          // serial command line (prov key needs 73 characters)
+static uint8_t       g_len = 0;
 
 // ---- sleep state
 RTC_DATA_ATTR static ppe_rtcctx_t g_rtc;   // the packed context (D-16)
@@ -144,8 +154,6 @@ static uint8_t g_fail_ble_starts = 0;
 static const uint32_t FAIL_BOOT_MAGIC = 0x4E565342u;   // "NVSB"
 RTC_NOINIT_ATTR static uint32_t g_fail_boot_magic;
 static bool g_seq_suppressed = false;
-static char g_line[48];
-static uint8_t g_len = 0;
 
 static void test_cold_init() {         // a cold boot starts every hook from its default
   g_adc_inject = PPE_TEST_ADC_BOOT; g_adc_fail = 0; g_marker_on = 1; g_nvslog = 0; g_skip_n = 0; g_sleep_on = 1; g_cfg_valid = 0; g_batt_src = PPE_BATT_SRC_NONE; g_batt_mv = 0;
@@ -248,6 +256,17 @@ static void load_ident() {
   ident.node_id = prefs.getUChar("node", 0);
   ident.vest_id = prefs.getUChar("vest", 0);
   ident.has_key = prefs.getBytes("key", ident.key, PPE_KEY_LEN) == PPE_KEY_LEN;     // the key is never printed or logged
+}
+
+// FR-40 / N-01: the provisioned parameters. A missing key keeps its default; a stored value out of bounds returns false
+// (the node is then UNPROVISIONED until it is provisioned again).
+static bool load_cfg() {
+  ppe_cfg_defaults(&g_cfg_nvs);
+  bool ok = true;
+  if (prefs.isKey("settle")) ok = ppe_cfg_set_settle(&g_cfg_nvs, (long)prefs.getUShort("settle", 0)) && ok;
+  if (prefs.isKey("grace"))  ok = ppe_cfg_set_grace(&g_cfg_nvs, (long)prefs.getUShort("grace", 0)) && ok;
+  if (prefs.isKey("hb"))     ok = ppe_cfg_set_heartbeat(&g_cfg_nvs, (long)prefs.getUShort("hb", 0)) && ok;
+  return ok;
 }
 
 static void enter_fault(uint8_t why) {
@@ -405,7 +424,7 @@ static bool sleep_allowed(uint32_t now) {
 
 // N-06: filter idle AND confirm stable AND transmit idle AND no request pending.
 static bool idle_for_sleep(uint32_t now) {
-  return g_polled && sleep_allowed(now) && !confirm.in_grace && !settle.pending && !ppe_tx_busy(&txs) && txs.ev_n == 0 && !txs.hb_req &&
+  return !g_prov_dirty && g_polled && sleep_allowed(now) && !confirm.in_grace && !settle.pending && !ppe_tx_busy(&txs) && txs.ev_n == 0 && !txs.hb_req &&
          !ppe_hb_due(&confirm, now) && confirm.confirmed.state != PPE_WEAR_NONE;
 }
 
@@ -455,7 +474,7 @@ static void print_node() {
                 (unsigned long)g_wake_total, (unsigned long)g_awake_until, (unsigned long)pnow_ms());
 }
 
-static void handle_line(const char* line) {
+static void handle_hook(const char* line) {
   ppe_hook_cmd_t h;
   switch (ppe_hook_parse(line, &h)) {
     case PPE_HOOK_EMPTY: break;
@@ -537,6 +556,79 @@ static void handle_line(const char* line) {
     default: Serial.println("ERR bad command or argument"); break;
   }
 }
+#endif
+
+// ---- S6 serial provisioning (release code). Never prints the key.
+static void restart_now(const char* why) {
+  Serial.printf("%s, restarting\n", why);
+  Serial.flush();
+  if (adv) adv->stop();
+  g_rtc_valid = 0;                                         // the next start is a cold boot (new boot grace, BOOT=1)
+  delay(300);
+  ESP.restart();
+}
+
+static void prov_show() {
+  uint8_t k[PPE_KEY_LEN];
+  const bool has_key = prefs.getBytes("key", k, PPE_KEY_LEN) == PPE_KEY_LEN;
+  memset(k, 0, sizeof k);
+  ppe_cfg_t c;
+  const bool cfg_ok = load_cfg();
+  c = g_cfg_nvs;
+  Serial.printf("PROV role=node node=%u vest=%u key=%s settle_ms=%u%s grace_s=%u%s heartbeat_s=%u%s ceil=%lu%s cfg_ok=%d "
+                "run=%s fault=%s counter=%lu restart_pending=%d type=%d\n",
+                (unsigned)prefs.getUChar("node", 0), (unsigned)prefs.getUChar("vest", 0), has_key ? "set" : "not set",
+                (unsigned)c.settle_ms, prefs.isKey("settle") ? "" : "(default)", (unsigned)c.grace_s, prefs.isKey("grace") ? "" : "(default)",
+                (unsigned)c.heartbeat_s, prefs.isKey("hb") ? "" : "(default)",
+                (unsigned long)(prefs.isKey("ceil") ? prefs.getUInt("ceil", 0) : 0u), prefs.isKey("ceil") ? "" : "(none)", (int)cfg_ok,
+                g_run == RUN_ACTIVE ? "active" : (g_run == RUN_FAULT ? "fault" : "unprovisioned"), FAULT_NAME[g_fault],
+                (unsigned long)counter.counter(), (int)g_prov_dirty, (int)PPE_BUILD_NODE_TYPE);
+}
+
+static void prov_set(const ppe_prov_cmd_t& c) {
+  bool ok = false;
+  switch (c.field) {
+    case PPE_F_NODE:     ok = prefs.putUChar("node", (uint8_t)c.num) == 1; break;
+    case PPE_F_VEST:     ok = prefs.putUChar("vest", (uint8_t)c.num) == 1; break;
+    case PPE_F_KEY:      ok = prefs.putBytes("key", c.key, PPE_KEY_LEN) == PPE_KEY_LEN; break;
+    case PPE_F_SETTLE:   ok = prefs.putUShort("settle", (uint16_t)c.num) == 2; break;
+    case PPE_F_GRACE:    ok = prefs.putUShort("grace", (uint16_t)c.num) == 2; break;
+    case PPE_F_HB:       ok = prefs.putUShort("hb", (uint16_t)c.num) == 2; break;
+    case PPE_F_BASELINE: ok = prefs.putUInt("ceil", c.num) == sizeof(uint32_t); break;   // the first packet after the restart uses baseline + 1
+    default: break;
+  }
+  if (!ok) { Serial.printf("ERR NVS write failed for %s\n", ppe_prov_field_name(c.field)); return; }
+  if (ppe_prov_field_secret(c.field)) Serial.printf("OK prov %s set\n", ppe_prov_field_name(c.field));
+  else Serial.printf("OK prov %s=%lu\n", ppe_prov_field_name(c.field), (unsigned long)c.num);
+  if (!g_prov_dirty) Serial.printf("NOTE no transmission now; restart %u ms after the last prov write\n", (unsigned)PPE_PROV_RESTART_MS);
+  g_prov_dirty = true;
+  g_prov_dirty_ms = pnow_ms();
+}
+
+static void handle_line(const char* line) {
+  static ppe_prov_cmd_t c;                   // static: holds the key briefly, wiped after every command
+  switch (ppe_prov_parse(PPE_PROV_ROLE_NODE, line, &c)) {
+    case PPE_PROV_NOT_MINE:
+#ifdef PPE_TEST_HOOKS
+      handle_hook(line);
+#else
+      if (line[0]) Serial.println("ERR unknown command (prov show | prov <field> <value> | prov restart | factory-reset CONFIRM)");
+#endif
+      break;
+    case PPE_PROV_ERROR:   Serial.printf("ERR %s (no change)\n", c.err); break;
+    case PPE_PROV_SHOW:    prov_show(); break;
+    case PPE_PROV_RESTART: restart_now("OK prov restart"); break;
+    case PPE_PROV_SET:     prov_set(c); break;
+    case PPE_PROV_FACTORY_RESET:              // N-34: erase identity, key, parameters and the counter block, invalidate RTC, restart
+      if (!prefs.clear()) { Serial.println("ERR factory-reset: NVS erase failed"); break; }
+      ppe_ident_clear(&ident);
+      restart_now("OK factory-reset: identity, key, parameters and counter erased");
+      break;
+    case PPE_PROV_RESET_COUNTER: Serial.println("ERR reset-counter is a hub command"); break;   // the parser already refuses it
+  }
+  ppe_prov_wipe(&c);
+}
+
 static void poll_serial() {
   while (Serial.available()) {
     char c = (char)Serial.read();
@@ -545,9 +637,6 @@ static void poll_serial() {
     else if (g_len < sizeof(g_line) - 1) g_line[g_len++] = c;
   }
 }
-#else
-static void poll_serial() {}
-#endif
 
 static void init_io() {
   analogReadResolution(12);
@@ -566,7 +655,7 @@ static void init_io() {
 // COLD_BOOT (N-04): the counter block is advanced and persisted BEFORE any transmit. A failed write = NODE_FAULT (N-30).
 static void begin_run() {
   init_io();
-  ppe_cfg_defaults(&cfg);
+  cfg = g_cfg_nvs;                                        // FR-40: the provisioned parameters
 #ifdef PPE_TEST_HOOKS
   test_cold_init();
 #endif
@@ -599,7 +688,7 @@ static void begin_run() {
 // RESUME (N-03): a deep-sleep wake with a valid RTC context. No NVS write, no BOOT=1.
 static void resume_run(const ppe_rtc_fields_t& f) {
   init_io();
-  ppe_cfg_defaults(&cfg);
+  cfg = g_cfg_nvs;                                        // FR-40: read again at every wake (no NVS write)
 #ifdef PPE_TEST_HOOKS
   if (g_cfg_valid) cfg = g_cfg_rtc;
 #endif
@@ -631,10 +720,12 @@ void setup() {
   g_wake_kind = (reason != ESP_RST_DEEPSLEEP) ? WAKE_BOOT : (cause == ESP_SLEEP_WAKEUP_GPIO ? WAKE_GPIO : (cause == ESP_SLEEP_WAKEUP_TIMER ? WAKE_TIMER : WAKE_OTHER));
   if (!prefs.begin(NVS_NS, false)) { Serial.println("FAULT nvs open failed"); g_run = RUN_FAULT; g_fault = FAULT_NVS; g_fault_ms = g_boot_ms; return; }
   load_ident();
-  if (!ppe_ident_valid(&ident)) {                         // N-01: UNPROVISIONED, no radio, no packet, no sleep
+  const bool cfg_ok = load_cfg();
+  if (!ppe_ident_valid(&ident) || !cfg_ok) {              // N-01: UNPROVISIONED, no radio, no packet, no sleep
     g_run = RUN_UNPROVISIONED;
     g_rtc_valid = 0;
-    Serial.println("UNPROVISIONED: no valid identity in NVS, the radio is not started");
+    Serial.printf("UNPROVISIONED: %s in NVS, the radio is not started (prov show)\n",
+                  cfg_ok ? "no valid identity" : "a stored parameter is out of bounds");
     return;
   }
   ppe_rtc_fields_t f;
@@ -646,12 +737,13 @@ void setup() {
 void loop() {
   poll_serial();
   uint32_t now = pnow_ms();
+  if (g_prov_dirty && (int32_t)(now - g_prov_dirty_ms) >= (int32_t)PPE_PROV_RESTART_MS) restart_now("PROV restart after provisioning (N-29)");
   if (g_run == RUN_ACTIVE) {
 #ifdef PPE_TEST_HOOKS
     apply_adcat(now);
     if ((g_marks_n || g_info_n) && (int32_t)(now - g_boot_ms) >= (int32_t)(PPE_FLUSH_HOLD_MS - 500)) flush_buffered();   // only once the port is likely back
 #endif
-    tx_pump(now);
+    if (!g_prov_dirty) tx_pump(now);                       // S6: nothing is sent between a prov write and its restart
     if (g_run == RUN_ACTIVE && (int32_t)(now - next_poll) >= 0) {
       next_poll += POLL_MS;
       if ((int32_t)(now - next_poll) >= 0) next_poll = now + POLL_MS;   // fell behind: do not burst
@@ -680,7 +772,7 @@ void loop() {
     }
     if (g_run == RUN_ACTIVE && idle_for_sleep(now)) go_to_sleep(now);       // N-06, N-07
   } else if (g_run == RUN_FAULT) {
-    if ((int32_t)(now - g_fault_ms) >= (int32_t)PPE_FAULT_AWAKE_MS) go_to_sleep(now);   // V12-06
+    if (!g_prov_dirty && (int32_t)(now - g_fault_ms) >= (int32_t)PPE_FAULT_AWAKE_MS) go_to_sleep(now);   // V12-06
   }
   delay(1);
 }

@@ -1,0 +1,21 @@
+tc=TC-45-1
+sha=d6fd6e9
+date=2026-11-28
+tool=nRF Connect (Android) Scanner tab, "No filter", run by Preshit (owner) at the bench; results typed into the S6 session from his screenshot (2026-11-28 16:22 IST). Screenshot kept by the owner, not committed.
+setup=node: ESP32-C3 10:00:3b:b0:a7:f4 on COM4, node 1 vest 1, hook build at d6fd6e9 trees (common=f17ef75b node=9a582e01), running TC-44 (sleeping, heartbeats). hub: ESP32-S3 1c:db:d4:43:f6:cc on COM3, bench build hub=26cb8d70 common=f17ef75b, provisioned, running. COM8 = observer C3 (passive scan, sends nothing).
+key=public Appendix A test key
+
+OBSERVED node: address 10:00:3B:B0:A7:F6 (= chip MAC + 2, the C3 BLE address), name N/A, "NOT BONDED", -68 dBm, Advertising type Legacy, Device type UNKNOWN,
+  Manufacturer data Company 0xFFFF: 40 01 01 00 FF 49020000 26186A85B4C71086
+  decoded: flags 0x40 (v1, HEARTBEAT, no BOOT/LOW_BATT/FAULT), vest 1, node 1, state 0 NOT_WORN, battery 0xFF (no divider, A-26), counter 585, tag 26186a85b4c71086
+CHECK node shows NO "CONNECT" button (nRF Connect offers CONNECT only for connectable advertisements): not connectable, no GATT service reachable: ok
+OBSERVED hub: no entry with address 1C:DB:D4:43:F6:CC..CF (S3 BT MAC = base + 2) in the list
+CHECK the hub sends no BLE advertisement: ok
+OTHER devices in the list (not part of the kit): JARVIS CC:47:40:38:00:30 (bonded), BLE503P 88:57:21:5A:99:AE, OnePlus Nord Buds 3 08:12:87:80:4C:D3 (bonded)
+CROSS-CHECK code: node advertising BLE_GAP_CONN_MODE_NON, no scan response (node_sense.ino:281-289); hub has no advertiser or GATT server (TC-45-4_23cf4a6.log)
+
+WIFI (DECISIONS 2026-11-28 Q1 C: "a Wi-Fi scan shows the hub opens no AP"): PC scan 'netsh wlan show networks mode=bssid' at ~16:25 IST with the hub running:
+  1 network visible = the owner's home router (WPA2, the PC is connected to it); no ESP32 soft-AP (default name ESP_43F6CD, BSSID 1c:db:d4:43:f6:cd = base MAC + 1) and no other SSID
+CHECK the hub opens no Wi-Fi access point: ok (code cross-check: the only WiFi.mode call is WIFI_STA, hub_wifi_recheck.cpp:14)
+
+VERDICT PASS TC-45-1: the node advertises non-connectable with no configuration service; the hub does not advertise and opens no Wi-Fi access point

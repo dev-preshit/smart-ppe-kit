@@ -18,6 +18,9 @@ TESTSRC  += test_hub_fsm.cpp test_hub_compliance.cpp test_hub_offline.cpp test_h
 # S4 node logic added after the S5 merge
 LIBSRC   += $(SRC)/ppe_batt.cpp
 TESTSRC  += test_batt.cpp
+# S6 provisioning (release code)
+LIBSRC   += $(SRC)/ppe_prov.cpp
+TESTSRC  += test_prov.cpp
 BIN      := build/ppe_host_tests
 
 .PHONY: test list clean release_check release_check_node

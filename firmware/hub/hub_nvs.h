@@ -4,6 +4,23 @@
 #include <Preferences.h>
 #include "src/hub_pipeline.h"
 #include "src/hub_persist.h"
+#include "ppe_prov.h"
+
+// S6 provisioning data (FR-41), same namespace. Keys: vest, key (32 bytes), ssid, pass, gw_ip (4 bytes), gw_port, token,
+// hb_s, margin_s. Secrets (key, pass, token) are never printed: show reports only whether they are set.
+struct HubProvData {
+  uint8_t vest;                 // 0 = not set
+  bool has_key;
+  uint8_t key[32];
+  char ssid[PPE_PROV_SSID_MAX + 1];
+  bool has_pass;
+  bool has_gw;
+  uint8_t ip[4];
+  uint16_t port;
+  bool has_token;
+  bool has_hb, has_margin;
+  uint32_t hb_s, margin_s;
+};
 
 // Preferences namespace "ppehub", keys lc1..lc5 (one uint32 per node, spec 6.2).
 class HubNvsStore : public HubStore {
@@ -14,7 +31,13 @@ class HubNvsStore : public HubStore {
   bool is_open() const { return open_; }
   // Non-critical parameters (S6 provisions them): HEARTBEAT_S and OFFLINE_MARGIN_S. found=false when absent (defaults apply).
   // false = NVS read error (X-03): the caller retries once and then continues with the compile-time defaults.
+  // S6: each of the two keys is read on its own; a missing one keeps its default (360 / 60). found = at least one present.
   bool read_params(uint32_t* heartbeat_s, uint32_t* margin_s, bool* found);
+  // S6 provisioning. read_prov never fails on a missing key (fields stay unset); false = NVS not open.
+  bool read_prov(HubProvData* d);
+  bool write_field(const ppe_prov_cmd_t& c);   // one validated field (PPE_PROV_SET); false = NVS write failed
+  bool zero_last_counter(uint8_t node_id);    // reset-counter: lcN = 0 at once (the persist queue also gets a reset item)
+  bool erase_all();                            // factory-reset: every key of the namespace (provisioning, registry, params)
  private:
   Preferences prefs_;
   bool open_ = false;
@@ -29,6 +52,7 @@ struct HubPersistStats {          // measured around every NVS write (brief stor
 
 bool hub_persist_start(HubNvsStore* store);                    // queue + low-priority writer task
 void hub_persist_enqueue(uint8_t node_id, uint32_t counter);   // non-blocking, safe from the rx task
+void hub_persist_reset(uint8_t node_id);                       // reset-counter: FIFO after every earlier accepted packet
 const HubPersistStats& hub_persist_stats();
 unsigned hub_persist_pending();
 uint32_t hub_persist_writes_failed();

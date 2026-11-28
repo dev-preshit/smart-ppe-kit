@@ -29,12 +29,55 @@ bool HubNvsStore::read_params(uint32_t* heartbeat_s, uint32_t* margin_s, bool* f
   if (g_force_params_fail) return false;
 #endif
   if (!open_) return false;
-  if (prefs_.isKey("hb_s") && prefs_.isKey("margin_s")) {
-    *heartbeat_s = prefs_.getUInt("hb_s", 0);
-    *margin_s = prefs_.getUInt("margin_s", 0);
-    *found = true;
-  }
+  *heartbeat_s = HUB_HEARTBEAT_S_DEFAULT;
+  *margin_s = HUB_MARGIN_S_DEFAULT;
+  if (prefs_.isKey("hb_s")) { *heartbeat_s = prefs_.getUInt("hb_s", 0); *found = true; }
+  if (prefs_.isKey("margin_s")) { *margin_s = prefs_.getUInt("margin_s", 0); *found = true; }
   return true;
+}
+
+bool HubNvsStore::read_prov(HubProvData* d) {
+  memset(d, 0, sizeof *d);
+  if (!open_) return false;
+  d->vest = prefs_.getUChar("vest", 0);
+  d->has_key = prefs_.isKey("key") && prefs_.getBytesLength("key") == sizeof d->key &&
+               prefs_.getBytes("key", d->key, sizeof d->key) == sizeof d->key;   // never printed or logged
+  if (!d->has_key) memset(d->key, 0, sizeof d->key);
+  if (prefs_.isKey("ssid")) prefs_.getString("ssid", d->ssid, sizeof d->ssid);
+  d->has_pass = prefs_.isKey("pass");
+  d->has_gw = prefs_.isKey("gw_ip") && prefs_.isKey("gw_port") && prefs_.getBytes("gw_ip", d->ip, 4) == 4;
+  if (d->has_gw) d->port = prefs_.getUShort("gw_port", 0);
+  d->has_token = prefs_.isKey("token");
+  d->has_hb = prefs_.isKey("hb_s");
+  d->has_margin = prefs_.isKey("margin_s");
+  d->hb_s = d->has_hb ? prefs_.getUInt("hb_s", 0) : HUB_HEARTBEAT_S_DEFAULT;
+  d->margin_s = d->has_margin ? prefs_.getUInt("margin_s", 0) : HUB_MARGIN_S_DEFAULT;
+  return true;
+}
+
+bool HubNvsStore::write_field(const ppe_prov_cmd_t& c) {
+  if (!open_ || c.kind != PPE_PROV_SET) return false;
+  switch (c.field) {
+    case PPE_F_VEST:   return prefs_.putUChar("vest", (uint8_t)c.num) == 1;
+    case PPE_F_KEY:    return prefs_.putBytes("key", c.key, PPE_KEY_LEN) == PPE_KEY_LEN;
+    case PPE_F_SSID:   return prefs_.putString("ssid", c.text) == strlen(c.text);
+    case PPE_F_PASS:   return prefs_.putString("pass", c.text) == strlen(c.text);
+    case PPE_F_TOKEN:  return prefs_.putString("token", c.text) == strlen(c.text);
+    case PPE_F_GW:     return prefs_.putBytes("gw_ip", c.ip, 4) == 4 && prefs_.putUShort("gw_port", c.port) == 2;
+    case PPE_F_HB:     return prefs_.putUInt("hb_s", c.num) == sizeof(uint32_t);
+    case PPE_F_MARGIN: return prefs_.putUInt("margin_s", c.num) == sizeof(uint32_t);
+    default: return false;
+  }
+}
+
+bool HubNvsStore::zero_last_counter(uint8_t node_id) {
+  if (!open_ || node_id < 1 || node_id > HUB_NODE_SLOTS) return false;
+  return prefs_.putUInt(kKeys[node_id], 0) == sizeof(uint32_t);
+}
+
+bool HubNvsStore::erase_all() {
+  if (!open_) return false;
+  return prefs_.clear();
 }
 
 bool HubNvsStore::write_last_counter(uint8_t node_id, uint32_t value) {
@@ -45,7 +88,7 @@ bool HubNvsStore::write_last_counter(uint8_t node_id, uint32_t value) {
   return prefs_.putUInt(kKeys[node_id], value) == sizeof(uint32_t);   // putUInt commits
 }
 
-struct PersistItem { uint8_t node_id; uint32_t counter; };
+struct PersistItem { uint8_t node_id; uint8_t reset; uint32_t counter; };   // reset = 1: reset-counter (FR-43)
 static QueueHandle_t g_pq = nullptr;
 static HubPersist g_persist;
 static HubNvsStore* g_store = nullptr;
@@ -55,8 +98,10 @@ static void persist_task(void*) {
   PersistItem it;
   for (;;) {
     if (xQueueReceive(g_pq, &it, portMAX_DELAY) != pdTRUE) continue;
-    g_persist.note(it.node_id, it.counter);
-    while (xQueueReceive(g_pq, &it, 0) == pdTRUE) g_persist.note(it.node_id, it.counter);   // coalesce
+    if (it.reset) g_persist.reset(it.node_id); else g_persist.note(it.node_id, it.counter);
+    while (xQueueReceive(g_pq, &it, 0) == pdTRUE) {     // coalesce, in queue order
+      if (it.reset) g_persist.reset(it.node_id); else g_persist.note(it.node_id, it.counter);
+    }
     uint8_t n; uint32_t c;
     while (g_persist.next(&n, &c)) {
       uint64_t t0 = esp_timer_get_time();
@@ -80,8 +125,13 @@ bool hub_persist_start(HubNvsStore* store) {
 }
 
 void hub_persist_enqueue(uint8_t node_id, uint32_t counter) {
-  PersistItem it = {node_id, counter};
+  PersistItem it = {node_id, 0, counter};
   if (!g_pq || xQueueSend(g_pq, &it, 0) != pdTRUE) g_stats.queue_dropped = g_stats.queue_dropped + 1;
+}
+
+void hub_persist_reset(uint8_t node_id) {
+  PersistItem it = {node_id, 1, 0};
+  if (!g_pq || xQueueSend(g_pq, &it, pdMS_TO_TICKS(100)) != pdTRUE) g_stats.queue_dropped = g_stats.queue_dropped + 1;
 }
 
 const HubPersistStats& hub_persist_stats() { return g_stats; }
