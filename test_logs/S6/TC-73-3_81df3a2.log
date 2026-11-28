@@ -1,0 +1,17 @@
+# tc=TC-73 step 3 (= TC-42 secret scan, FR-42 / NFR-04)
+# sha=81df3a2
+# date=2026-11-28T20:09:59+05:30
+# tool=tools/secret_scan.sh (SC-10), key-file mode
+# run by=owner (Preshit) in the S6 session; the key file stays outside the repository and is never printed, only counts
+# key=the real key is used only as the scan pattern by the owner; nothing of it is in this log
+# output, copied from the owner's run:
+== 1. gitignore and tracked-file hygiene
+ok
+== 2. key scan over all commits + working tree
+secret_scan.py mode: key-file
+RESULT PASS (0 occurrences)
+== 3. gitleaks
+gitleaks: clean
+SECRET SCAN: PASS
+VERDICT PASS TC-73: steps 1-2 at aa203e6 (TC-73_aa203e6.log: 1000 forged + 100 replays, 0 accepted); step 3 TC-42 key-file scan over all commits and the working tree: 0 occurrences, gitleaks clean
+# RESULT,PASS,2026-11-28T20:09:59+05:30,1000 forged + 100 replays 0 accepted; key-file secret scan clean
