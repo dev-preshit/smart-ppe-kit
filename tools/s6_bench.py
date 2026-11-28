@@ -6,6 +6,7 @@
   py tools/s6_bench.py tc41-4                # TC-41 step 4 (+ TC-44 step 3): OFFLINE time with prov hb 60, margin 0 and 30 (~6 min)
   py tools/s6_bench.py tc41-5                # TC-41 step 5: node ids 0 and 6 refused, 1..5 accepted
   py tools/s6_bench.py tc43                  # TC-43: node re-provisioned with baseline 0, dropped + anomaly, reset-counter, accepted
+  py tools/s6_bench.py tc45-3                # TC-45 step 3: odd-value valid-HMAC packets via the hook, configuration unchanged
   py tools/s6_bench.py tc73                  # TC-73 steps 1-2: 1000 forged + 100 replays, over the air and via the hook
   (hub runs: --hub COM3 --inj COM8 by default; the hub runs the bench build of HEAD, s5_build.py)
 
@@ -16,6 +17,7 @@ The power cycle is a real one: the owner unplugs the board's USB cable, the driv
 import argparse
 import datetime
 import os
+import re
 import subprocess
 import sys
 import time
@@ -661,13 +663,75 @@ def tc43(a):
         port.close()
         return r.abort(e)
 
+def tc45_3(a):
+    """TC-45 step 3: valid-HMAC packets with odd field values (and payloads that spell serial commands) change no
+    configuration. Through the hub inject hook, which feeds the same queue as the scan callback, so every packet reaches
+    the pipeline. Before and after: the full 'prov show' line and the dump timing values must be identical, and the hub
+    must not restart."""
+    r = HubRun("TC-45-3", a.hub, None, ["plan=hub inject hook: odd flags, battery, state, vest and node values with a valid "
+                                        "HMAC, plus advertisements carrying command text; pass = prov show and dump "
+                                        "heartbeat_s/margin_s/timeout_s unchanged, no restart"])
+    checks = []
+    gv = r.inject.gv
+    try:
+        show0 = r.cmd("prov show", r"^PROV role=hub", 4)
+        d0 = r.dump()
+        if show0 is None:
+            raise Fail("setup: no prov show from the hub")
+        base = {n: d0["n"].get(n, {}).get("last_counter", 0) + 2000 for n in (2, 3, 4, 5)}
+        k = [0]
+
+        def nxt(n):
+            k[0] += 1
+            return base[n] + k[0]
+        cases = []
+        for fl in (0x63, 0x7F, 0x40, 0x70, 0x6C, 0x7C):                 # reserved bits, every flag, heartbeat, BOOT, LOW_BATT+FAULT
+            cases.append(("flags 0x%02X" % fl, gv.adv(gv.payload(fl, 1, 2, 1, 90, nxt(2)))))
+        for b in (0, 100, 101, 200, 254, 255):
+            cases.append(("battery %d" % b, gv.adv(gv.payload(0x60, 1, 3, 0, b, nxt(3)))))
+        for st in (2, 0x7F, 0x80, 0xFF):
+            cases.append(("state 0x%02X" % st, gv.adv(gv.payload(0x60, 1, 4, st, 90, nxt(4)))))
+        for v in (0, 2, 7, 255):
+            cases.append(("vest %d" % v, gv.adv(gv.payload(0x60, v, 5, 1, 90, nxt(5)))))
+        for n in (0, 6, 0x7F, 0xFF):
+            cases.append(("node %d" % n, gv.adv(gv.payload(0x60, 1, n, 1, 90, 1000))))
+        for text in (b"prov hb 3600", b"prov margin 300", b"prov vest 7", b"factory-reset CONFIRM", b"reset-counter all"):
+            cases.append(("command text '%s'" % text.decode(), (bytes([0x14, 0xFF, 0xFF, 0xFF]) + text)[:31]))
+        r.cap.note("STEP %d packets through the hook" % len(cases))
+        m = r.mark()
+        for lab, pkt in cases:
+            r.hook(pkt, lab)
+            time.sleep(0.15)
+        time.sleep(1.5)
+        show1 = r.cmd("prov show", r"^PROV role=hub", 4)
+        d1 = r.dump()
+        ok = show1 is not None and show1.split("|")[-1].strip() == show0.split("|")[-1].strip()
+        checks.append(ok)
+        r.cap.note("CHECK prov show identical before and after: %s" % ("ok" if ok else "FAIL"))
+        keys = ("heartbeat_s", "margin_s", "timeout_s")
+        t0, t1 = [tuple(d["hub"].get(x) for x in keys) for d in (d0, d1)]
+        ok = t0 == t1 and None not in t0
+        checks.append(ok)
+        r.cap.note("CHECK dump heartbeat_s/margin_s/timeout_s %s -> %s: %s" % (t0, t1, "ok" if ok else "FAIL"))
+        boots = [l for l in r.cap.lines[m:] if re.search(r"(^|\| )(BOOT |FW hub=|HUB running=)", l)]
+        ok = not boots
+        checks.append(ok)
+        r.cap.note("CHECK no restart during the packets (BOOT/FW/HUB running lines: %d): %s" % (len(boots), "ok" if ok else "FAIL"))
+        acc = r.acc_lines(m)
+        g = {x: d1["g"].get(x, 0) - d0["g"].get(x, 0) for x in ("rx_total", "drop_len", "drop_vest", "drop_node", "drop_state")}
+        r.cap.note("INFO accepted %d (odd flags/battery are valid data), counter deltas %s" % (len(acc), g))
+        return r.finish(checks, "%d valid-HMAC odd-value and command-text packets: configuration unchanged, no restart" % len(cases))
+    except Fail as e:
+        return r.abort(e)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("tc40", "tc41"):
         s = sub.add_parser(name)
         s.add_argument("--port", required=True)
-    for name in ("tc41-4", "tc41-5", "tc73"):
+    for name in ("tc41-4", "tc41-5", "tc73", "tc45-3"):
         s = sub.add_parser(name)
         s.add_argument("--hub", default="COM3")
         s.add_argument("--inj", default="COM8")
@@ -679,7 +743,7 @@ def main(argv=None):
     s.add_argument("--node", type=int, default=1)
     a = p.parse_args(argv)
     try:
-        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43}[a.cmd](a)
+        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43, "tc45-3": tc45_3}[a.cmd](a)
     except pv.ProvError as e:
         print("s6_bench.py: ERROR %s" % e, file=sys.stderr)
         return 2
