@@ -634,9 +634,14 @@ def tc43(a):
         checks.append(ok)
         r.cap.note("CHECK step 3: %s, COUNTER_RESET %s: %s" % (line, "reported" if msg else "MISSING", "ok" if ok else "FAIL"))
         d2 = r.dump()
-        ok = d2["n"][node]["last_counter"] == 0
+        # The node sends every packet as several copies 500 ms apart: a copy can be accepted right after the command,
+        # so last_counter is 0 or the counter of a packet of this node accepted after reset-counter (A-84).
+        after = [e["ctr"] for e in r.acc_lines(m3) if e["node"] == node]
+        lc2 = d2["n"][node]["last_counter"]
+        ok = lc2 == 0 or (after and lc2 == max(after))
         checks.append(ok)
-        r.cap.note("CHECK dump after reset-counter: last_counter %d (0): %s" % (d2["n"][node]["last_counter"], "ok" if ok else "FAIL"))
+        r.cap.note("CHECK dump after reset-counter: last_counter %d (0, or the last counter accepted after the command: %s): %s"
+                   % (lc2, after or "none", "ok" if ok else "FAIL"))
         r.cap.note("STEP 4 the next packet of the node must be accepted")
         m4 = r.mark()
         acc = r.s5.idle_until(r.cap, time.monotonic() + 150, r"ACC .* node=%d " % node, m4, "waiting for the next packet")[0]
