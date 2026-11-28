@@ -1,0 +1,130 @@
+# tc=TC-40
+# sha=e7a929a
+# date=2026-11-28T08:48:48.872
+# tool=s6_bench.py
+# mode=evidence
+# port=COM4
+# equipment=one ESP32-C3 node (foot type, nothing on the sensor pin), PC USB; SC-01 = tools/provision.py functions; power cycle = USB cable unplugged by the owner (port seen gone and back)
+# firmware=node release build (no hooks, no FW line) of HEAD trees common=f17ef75b node_sense=9a582e01, flashed with node_build.py + arduino-cli
+# key=public Appendix A test key only (secrets shown as <hidden>)
+2026-11-28T08:48:48.872 # SETUP factory-reset CONFIRM so step 1 starts from an empty node
+2026-11-28T08:48:48.898 # OWNER ACTION NEEDED: the node is asleep (COM4 not present): tap its RESET button once
+2026-11-28T08:50:07.612 # POWER COM4 present
+2026-11-28T08:50:08.614 > prov show
+2026-11-28T08:50:08.721 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=1128 cfg_ok=1 run=active fault=none counter=1064 restart_pending=0 type=0
+2026-11-28T08:50:08.721 > factory-reset CONFIRM
+2026-11-28T08:50:08.830 < OK factory-reset: identity, key, parameters and counter erased, restarting
+2026-11-28T08:50:11.833 > prov show
+2026-11-28T08:50:11.936 < PROV role=node node=0 vest=0 key=not set settle_ms=0(default) grace_s=25(default) heartbeat_s=360(default) ceil=0(none) cfg_ok=1 run=unprovisioned fault=none counter=0 restart_pending=0 type=0
+2026-11-28T08:50:11.936 # SETUP node empty (node=0, key not set)
+2026-11-28T08:50:11.936 # STEP 1 write all fields (key last)
+2026-11-28T08:50:11.936 > prov node 1
+2026-11-28T08:50:12.045 < OK prov node=1
+2026-11-28T08:50:12.045 > prov vest 1
+2026-11-28T08:50:12.045 < NOTE no transmission now; restart 3000 ms after the last prov write
+2026-11-28T08:50:12.154 < OK prov vest=1
+2026-11-28T08:50:12.154 > prov settle 50
+2026-11-28T08:50:12.263 < OK prov settle=50
+2026-11-28T08:50:12.263 > prov grace 120
+2026-11-28T08:50:12.372 < OK prov grace=120
+2026-11-28T08:50:12.373 > prov hb 600
+2026-11-28T08:50:12.482 < OK prov hb=600
+2026-11-28T08:50:12.482 > prov baseline 2000
+2026-11-28T08:50:12.591 < OK prov baseline=2000
+2026-11-28T08:50:12.591 > prov key <hidden>
+2026-11-28T08:50:12.701 < OK prov key set
+2026-11-28T08:50:16.703 > prov show
+2026-11-28T08:50:16.805 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2064 cfg_ok=1 run=active fault=none counter=2000 restart_pending=0 type=0
+2026-11-28T08:50:16.805 # CHECK step1 read-back after the restart: ok (run=active)
+2026-11-28T08:50:16.805 # STEP 2 power cycle and show
+2026-11-28T08:50:16.809 # OWNER ACTION NEEDED: unplug the USB cable of the node (COM4), count to 5, plug it back in
+2026-11-28T08:51:06.792 # POWER COM4 gone (board unpowered)
+2026-11-28T08:51:14.272 # POWER COM4 back after 7.5 s off
+2026-11-28T08:51:14.273 > prov show
+2026-11-28T08:51:14.373 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:14.373 # COLD BOOT seen: counter block advanced ceil 2064 -> 2128, counter 2064
+2026-11-28T08:51:14.373 # CHECK step2 values after the power cycle: ok (counter=2064 >= baseline 2000)
+2026-11-28T08:51:14.373 # STEP 3 out-of-range values one at a time, show before and after
+2026-11-28T08:51:14.373 > prov show
+2026-11-28T08:51:14.484 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:14.484 > prov node 0
+2026-11-28T08:51:14.594 < ERR node must be 1..5 (no change)
+2026-11-28T08:51:14.594 > prov show
+2026-11-28T08:51:14.706 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:14.706 # CHECK step3 node_id 0 answer=ERR changed=none -> ok
+2026-11-28T08:51:14.706 > prov show
+2026-11-28T08:51:14.818 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:14.818 > prov node 6
+2026-11-28T08:51:14.928 < ERR node must be 1..5 (no change)
+2026-11-28T08:51:14.928 > prov show
+2026-11-28T08:51:15.036 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:15.036 # CHECK step3 node_id 6 answer=ERR changed=none -> ok
+2026-11-28T08:51:15.036 > prov show
+2026-11-28T08:51:15.147 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:15.147 > prov vest 0
+2026-11-28T08:51:15.257 < ERR vest must be 1..254 (no change)
+2026-11-28T08:51:15.257 > prov show
+2026-11-28T08:51:15.367 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:15.367 # CHECK step3 vest_id 0 answer=ERR changed=none -> ok
+2026-11-28T08:51:15.367 > prov show
+2026-11-28T08:51:15.478 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:15.478 > prov vest 255
+2026-11-28T08:51:15.587 < ERR vest must be 1..254 (no change)
+2026-11-28T08:51:15.587 > prov show
+2026-11-28T08:51:15.696 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:15.696 # CHECK step3 vest_id 255 answer=ERR changed=none -> ok
+2026-11-28T08:51:15.696 > prov show
+2026-11-28T08:51:15.806 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:15.806 > prov settle 1001
+2026-11-28T08:51:15.915 < ERR settle must be 0..1000 ms (no change)
+2026-11-28T08:51:15.916 > prov show
+2026-11-28T08:51:16.023 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:16.024 # CHECK step3 SETTLE_MS 1001 answer=ERR changed=none -> ok
+2026-11-28T08:51:16.024 > prov show
+2026-11-28T08:51:16.133 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:16.133 > prov grace 0
+2026-11-28T08:51:16.242 < ERR grace must be 1..120 s (no change)
+2026-11-28T08:51:16.242 > prov show
+2026-11-28T08:51:16.351 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:16.351 # CHECK step3 GRACE_S 0 answer=ERR changed=none -> ok
+2026-11-28T08:51:16.351 > prov show
+2026-11-28T08:51:16.460 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:16.460 > prov grace 121
+2026-11-28T08:51:16.569 < ERR grace must be 1..120 s (no change)
+2026-11-28T08:51:16.569 > prov show
+2026-11-28T08:51:16.677 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:16.678 # CHECK step3 GRACE_S 121 answer=ERR changed=none -> ok
+2026-11-28T08:51:16.678 > prov show
+2026-11-28T08:51:16.787 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:16.787 > prov hb 59
+2026-11-28T08:51:16.898 < ERR hb must be 60..3600 s (no change)
+2026-11-28T08:51:16.898 > prov show
+2026-11-28T08:51:17.007 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:17.007 # CHECK step3 HEARTBEAT_S 59 answer=ERR changed=none -> ok
+2026-11-28T08:51:17.007 > prov show
+2026-11-28T08:51:17.115 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:17.115 > prov hb 3601
+2026-11-28T08:51:17.223 < ERR hb must be 60..3600 s (no change)
+2026-11-28T08:51:17.223 > prov show
+2026-11-28T08:51:17.333 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:17.333 # CHECK step3 HEARTBEAT_S 3601 answer=ERR changed=none -> ok
+2026-11-28T08:51:17.333 > prov show
+2026-11-28T08:51:17.333 < [3312] I node: candidate state=2 fault=0
+2026-11-28T08:51:17.442 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:17.442 > prov key <hidden>
+2026-11-28T08:51:17.553 < ERR key must be exactly 64 hex digits (32 bytes) (no change)
+2026-11-28T08:51:17.553 > prov show
+2026-11-28T08:51:17.662 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:17.662 # CHECK step3 key 31 bytes answer=ERR changed=none -> ok
+2026-11-28T08:51:17.662 > prov show
+2026-11-28T08:51:17.771 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:17.771 > prov key <hidden>
+2026-11-28T08:51:17.881 < ERR key must be exactly 64 hex digits (32 bytes) (no change)
+2026-11-28T08:51:17.882 > prov show
+2026-11-28T08:51:17.990 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:17.990 # CHECK step3 key 33 bytes answer=ERR changed=none -> ok
+2026-11-28T08:51:17.990 > prov show
+2026-11-28T08:51:18.100 < PROV role=node node=1 vest=1 key=set settle_ms=50 grace_s=120 heartbeat_s=600 ceil=2128 cfg_ok=1 run=active fault=none counter=2064 restart_pending=0 type=0
+2026-11-28T08:51:18.100 # CHECK end: configuration equal to the one after the power cycle: ok
+VERDICT PASS TC-40: 21 checks, 0 failed; all fields persist across a power cycle; 11 out-of-range values each ERR, no change
+# RESULT,PASS,2026-11-28T08:51:18.100,all fields persist across a power cycle; 11 out-of-range values each ERR, no change
