@@ -6,6 +6,7 @@
   py tools/s6_bench.py tc41-4                # TC-41 step 4 (+ TC-44 step 3): OFFLINE time with prov hb 60, margin 0 and 30 (~6 min)
   py tools/s6_bench.py tc41-5                # TC-41 step 5: node ids 0 and 6 refused, 1..5 accepted
   py tools/s6_bench.py tc43                  # TC-43: node re-provisioned with baseline 0, dropped + anomaly, reset-counter, accepted
+  py tools/s6_bench.py tc44 --node-port COM4 --obs COM8   # TC-44 steps 1-2: GRACE_S=10 over 5 events, HEARTBEAT_S=60 over 10 intervals (~14 min)
   py tools/s6_bench.py tc45-3                # TC-45 step 3: odd-value valid-HMAC packets via the hook, configuration unchanged
   py tools/s6_bench.py tc73                  # TC-73 steps 1-2: 1000 forged + 100 replays, over the air and via the hook
   (hub runs: --hub COM3 --inj COM8 by default; the hub runs the bench build of HEAD, s5_build.py)
@@ -728,6 +729,112 @@ def tc45_3(a):
         return r.abort(e)
 
 
+TC44_PLAN = [(4, "sleep off"), (5, "adc 2000"), (25, "adc 50"), (45, "adc 2000"), (65, "adc 50"), (85, "adc 2000"), (105, "adc 50"),
+             (120, "sleep on")]
+TC44_SECONDS = 830          # 5 events + boot event by ~117 s, then 11 heartbeats 60 s apart (~180..780 s), 10 s silence, margin
+
+
+def tc44_judge(path, node, grace_s, hb_s, n_events, n_gaps):
+    """GRACE_S from the node's own marks (GRACE_START -> COPY0 of the event, node clock), HEARTBEAT_S from the observer
+    (first PDU to first PDU of consecutive heartbeats, observer clock). Each must be the configured value +/- 5 %."""
+    import observe as ob
+    out, checks = [], []
+    txt = open(path, encoding="utf-8").read().splitlines()
+    gstart, graces = None, []
+    for ln in txt:
+        m = ob.GRACE_MARK.search(ln)
+        if m:
+            gstart = int(m.group(1)); continue
+        if "MARK GRACE_CANCEL" in ln:
+            gstart = None; continue
+        m = ob.NODE_MARK.search(ln)
+        if m and int(m.group(1)) == 0:
+            if gstart is not None:
+                graces.append(((int(m.group(2)) - gstart) & 0xFFFFFFFF) / 1e6)
+            gstart = None
+    lo, hi = grace_s * 0.95, grace_s * 1.05
+    for i, g in enumerate(graces, 1):
+        out.append("GRACE event %d: first copy %.3f s after the grace start (node clock), %g s +/- 5 %% = %.2f..%.2f s: %s"
+                   % (i, g, grace_s, lo, hi, "ok" if lo <= g <= hi else "FAIL"))
+    ok = len(graces) >= n_events and all(lo <= g <= hi for g in graces)
+    checks.append(ok)
+    out.append("CHECK step 1 GRACE_S=%d: %d events measured (need >= %d), all in range: %s" % (grace_s, len(graces), n_events, "ok" if ok else "FAIL"))
+    pk, _end, lost = ob.parse(path)
+    pdus = [q for q in pk if q[1] == 21 and q[4].startswith("14ffffff") and bytes.fromhex(q[4])[6] == node]
+    tx = ob.transmissions(pdus, 200000)
+    hb = [bs[0][0][0] for h, bs in tx if not ob.dec(h)["event"]]
+    ev = [h for h, bs in tx if ob.dec(h)["event"]]
+    gaps = [(hb[j] - hb[j - 1]) / 1e6 for j in range(1, len(hb))]
+    lo, hi = hb_s * 0.95, hb_s * 1.05
+    for j, g in enumerate(gaps, 1):
+        out.append("HEARTBEAT interval %d: %.3f s (observer clock), %g s +/- 5 %% = %.1f..%.1f s: %s" % (j, g, hb_s, lo, hi, "ok" if lo <= g <= hi else "FAIL"))
+    ok = len(gaps) >= n_gaps and all(lo <= g <= hi for g in gaps) and not lost
+    checks.append(ok)
+    out.append("CHECK step 2 HEARTBEAT_S=%d: %d intervals measured on air (need >= %d), observer lost=%d, all in range: %s"
+               % (hb_s, len(gaps), n_gaps, lost, "ok" if ok else "FAIL"))
+    out.append("INFO on air from node %d: %d event transmissions, %d heartbeats" % (node, len(ev), len(hb)))
+    return checks, out
+
+
+def tc44(a):
+    """TC-44 steps 1-2: node provisioned with GRACE_S=10 and HEARTBEAT_S=60 (prov, NVS; no set-grace / set-hb hook). The
+    hook build is reset by RTS inside an observer capture (observe.py), worn/not-worn changes are driven with the adc hook,
+    then the node sleeps and sends heartbeats. Step 3 (OFFLINE_MARGIN_S=0) is measured in TC-41-4_d3fd1a2.log."""
+    import tempfile
+    if tree_dirty():
+        raise pv.ProvError("tracked files have uncommitted changes: commit first, the log must name HEAD")
+    sha = git("rev-parse", "--short=7", "HEAD")
+    path = os.path.join(REPO, "test_logs", SPRINT, "TC-44_%s.log" % sha)
+    if os.path.exists(path):
+        raise pv.ProvError("%s exists: one run per log, the driver never appends" % path)
+    log = pv.Log(None)
+    port = pv.Port(a.node_port, log)
+    s = pv.show(port, 60, log)
+    port.close()
+    if s is None:
+        raise pv.ProvError("no prov show from the node on %s (tap RESET if it sleeps)" % a.node_port)
+    if (s.get("grace_s"), s.get("heartbeat_s"), s.get("node")) != (str(a.grace), str(a.hb), str(a.node)):
+        raise pv.ProvError("the node is provisioned grace_s=%s heartbeat_s=%s node=%s, the run needs %d / %d / %d"
+                           % (s.get("grace_s"), s.get("heartbeat_s"), s.get("node"), a.grace, a.hb, a.node))
+    plan = os.path.join(tempfile.mkdtemp(), "tc44_plan.txt")
+    with open(plan, "w", newline="\n") as f:
+        f.write("".join("%g %s\n" % tc for tc in TC44_PLAN))
+    hdr = ["sprint=S6 driver=%s tc44" % TOOL, "key=public Appendix A test key",
+           "setup=node %s provisioned with prov (show before the run: grace_s=%s heartbeat_s=%s node=%s); no set grace/hb hook in the plan"
+           % (a.node_port, s.get("grace_s"), s.get("heartbeat_s"), s.get("node")),
+           "equipment=ESP32-C3 node (hook build, foot) on %s, ESP32-C3 observer (tools/observer, EQ-02 stand-in P10) on %s" % (a.node_port, a.obs),
+           "pass=GRACE_S %d s +/- 5 %% over >= 5 events (node marks); HEARTBEAT_S %d s +/- 5 %% over >= 10 intervals (observer)" % (a.grace, a.hb)]
+    cmd = [sys.executable, os.path.join(HERE, "observe.py"), "capture", "--port", a.obs, "--tc", "TC-44", "--log", path,
+           "--seconds", str(TC44_SECONDS), "--node", a.node_port, "--node-plan", plan, "--node-reset", "--wake-wait", "5"]
+    for h in hdr:
+        cmd += ["--header", h]
+    print("capture %d s (~%d min), log %s" % (TC44_SECONDS, TC44_SECONDS // 60 + 1, path), flush=True)
+    rc = subprocess.call(cmd, cwd=REPO)
+    if rc != 0 or not os.path.exists(path):
+        print("s6_bench.py: the capture ended with rc=%d: a failed setup, not a result" % rc, file=sys.stderr)
+        return 3
+    checks, out = tc44_judge(path, a.node, a.grace, a.hb, 5, 10)
+    whole = open(path, encoding="utf-8").read()
+    for bad in ("OBSERVER STALLED", "NODE RESET FAILED", "FIRMWARE MISMATCH", "NODETX FAILED", BOOT_LOST):
+        if bad in whole:
+            checks.append(False)
+            out.append("FINDING the capture reports: %s" % bad)
+    verdict = "PASS" if checks and all(checks) else "FAIL"
+    if git("rev-parse", "--short=7", "HEAD") != sha:
+        verdict = "BLOCKED"
+    detail = "GRACE_S=%d and HEARTBEAT_S=%d measured at the configured value +/- 5 %% (step 3 in TC-41-4_d3fd1a2.log)" % (a.grace, a.hb)
+    out.append("VERDICT %s TC-44: %d checks, %d failed; %s" % (verdict, len(checks), checks.count(False), detail))
+    out.append("# RESULT,%s,%s,%s" % (verdict, datetime.datetime.now().isoformat(timespec="milliseconds"), detail))
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        for ln in out:
+            f.write(ln + "\n")
+            print(ln)
+    return {"PASS": 0, "FAIL": 1}.get(verdict, 3)
+
+
+BOOT_LOST = "NODE BOOT NOT SEEN"
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -744,9 +851,15 @@ def main(argv=None):
     s.add_argument("--inj", default="COM8")
     s.add_argument("--node-port", default="COM4")
     s.add_argument("--node", type=int, default=1)
+    s = sub.add_parser("tc44")
+    s.add_argument("--node-port", default="COM4")
+    s.add_argument("--obs", default="COM8")
+    s.add_argument("--node", type=int, default=1)
+    s.add_argument("--grace", type=int, default=10)
+    s.add_argument("--hb", type=int, default=60)
     a = p.parse_args(argv)
     try:
-        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43, "tc45-3": tc45_3}[a.cmd](a)
+        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43, "tc45-3": tc45_3, "tc44": tc44}[a.cmd](a)
     except pv.ProvError as e:
         print("s6_bench.py: ERROR %s" % e, file=sys.stderr)
         return 2
