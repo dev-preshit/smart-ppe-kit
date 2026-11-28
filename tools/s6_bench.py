@@ -914,6 +914,11 @@ def tc46_node(a):
     if os.path.exists(path):
         raise pv.ProvError("%s exists: one run per log, the driver never appends" % path)
     log = pv.Log(None)
+    until = time.time() + 150                              # a sleeping node has no port: wait for its next heartbeat wake
+    while not port_present(a.node_port):
+        if time.time() > until:
+            raise pv.ProvError("node port %s not present for 150 s (tap RESET on the node)" % a.node_port)
+        time.sleep(0.1)
     port = pv.Port(a.node_port, log)
     s = pv.show(port, 90, log)
     awake = pv.command(port, "sleep off") if s is not None else None
