@@ -789,10 +789,17 @@ def tc44(a):
         raise pv.ProvError("%s exists: one run per log, the driver never appends" % path)
     log = pv.Log(None)
     port = pv.Port(a.node_port, log)
-    s = pv.show(port, 60, log)
+    s = pv.show(port, 90, log)
+    # keep the node awake until the capture's RTS reset (that cold boot turns sleep back on; the plan handles sleep itself)
+    awake = pv.command(port, "sleep off") if s is not None else None
     port.close()
     if s is None:
         raise pv.ProvError("no prov show from the node on %s (tap RESET if it sleeps)" % a.node_port)
+    if not awake or not awake.startswith("OK sleep off"):
+        raise pv.ProvError("the node did not confirm 'sleep off' (%s): the capture's reset needs its port" % awake)
+    time.sleep(2.0)
+    if not port_present(a.node_port):
+        raise pv.ProvError("the node port %s vanished after 'sleep off'" % a.node_port)
     if (s.get("grace_s"), s.get("heartbeat_s"), s.get("node")) != (str(a.grace), str(a.hb), str(a.node)):
         raise pv.ProvError("the node is provisioned grace_s=%s heartbeat_s=%s node=%s, the run needs %d / %d / %d"
                            % (s.get("grace_s"), s.get("heartbeat_s"), s.get("node"), a.grace, a.hb, a.node))
