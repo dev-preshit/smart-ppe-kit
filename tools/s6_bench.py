@@ -5,6 +5,7 @@
   py tools/s6_bench.py tc41 --port COM3      # TC-41 steps 1-3 hub provisioning: the same for the hub
   py tools/s6_bench.py tc41-4                # TC-41 step 4 (+ TC-44 step 3): OFFLINE time with prov hb 60, margin 0 and 30 (~6 min)
   py tools/s6_bench.py tc41-5                # TC-41 step 5: node ids 0 and 6 refused, 1..5 accepted
+  py tools/s6_bench.py tc43                  # TC-43: node re-provisioned with baseline 0, dropped + anomaly, reset-counter, accepted
   py tools/s6_bench.py tc73                  # TC-73 steps 1-2: 1000 forged + 100 replays, over the air and via the hook
   (hub runs: --hub COM3 --inj COM8 by default; the hub runs the bench build of HEAD, s5_build.py)
 
@@ -548,6 +549,100 @@ def tc73(a):
     except Fail as e:
         return r.abort(e)
 
+class CapLog:
+    """provision.Log interface writing into the hub capture (one log for both boards); the key is already masked by Port."""
+
+    def __init__(self, cap, tag):
+        self.cap, self.tag = cap, tag
+
+    def out(self, line):
+        self.cap.note("%s > %s" % (self.tag, line))
+
+    def inp(self, line):
+        self.cap.note("%s < %s" % (self.tag, line))
+
+    def note(self, line):
+        self.cap.note("%s # %s" % (self.tag, line))
+
+
+def tc43(a):
+    """TC-43: the real node is re-provisioned with baseline 0 (a replaced node), the hub drops its packets and flags the
+    counter anomaly until reset-counter <node> is run, then accepts the next packet and reports COUNTER_RESET."""
+    r = HubRun("TC-43", a.hub, None, ["node port=%s (ESP32-C3, node %d, release build), plan=prov baseline 0 + grace 10 + hb 60 "
+                                     "-> packets 1, 2, ... every 60 s; hub last_counter of the node is high from earlier runs"
+                                     % (a.node_port, a.node)])
+    checks = []
+    node = a.node
+    nlog = CapLog(r.cap, "NODE")
+    port = pv.Port(a.node_port, nlog)
+    try:
+        d0 = r.dump()
+        last = d0["n"].get(node, {}).get("last_counter", 0)
+        if last < 100:
+            raise Fail("the hub's last_counter for node %d is %d: too low to show a replaced node" % (node, last))
+        r.cap.note("SETUP hub last_counter node %d = %d" % (node, last))
+        if not port_present(a.node_port):
+            nlog.note("OWNER ACTION NEEDED: the node is asleep (%s not present): tap its RESET button once" % a.node_port)
+            print(">>> OWNER ACTION NEEDED: tap RESET on the node (%s)" % a.node_port, flush=True)
+            until = time.time() + 600
+            while not port_present(a.node_port):
+                if time.time() > until:
+                    raise Fail("node port not present after 600 s")
+                time.sleep(0.2)
+            time.sleep(1.0)
+        if pv.show(port, 20, nlog) is None:
+            raise Fail("no prov show from the node")
+        r.cap.note("STEP 1 re-provision the node with baseline 0 (grace 10 s, heartbeat 60 s)")
+        fields = {"grace": "10", "hb": "60", "baseline": "0"}
+        for line in pv.plan_commands("node", fields):
+            ans = pv.command(port, line)
+            if not ans or not ans.startswith("OK"):
+                raise Fail("node: %s answered %s" % (line, ans))
+        m1 = r.mark()
+        time.sleep(4.0)
+        port.close()
+        s = pv.show(port, 20, nlog)
+        if s is None:
+            raise Fail("no prov show after the node restart")
+        diffs = pv.check_show("node", s, fields)
+        checks.append(not diffs)
+        r.cap.note("CHECK node restarted with counter %s (baseline 0): %s" % (s.get("counter"), "ok" if not diffs else "FAIL " + "; ".join(diffs)))
+        port.close()                                       # free the node port; the node now runs on its own
+        r.cap.note("STEP 2 wait for the node's packets: dropped, anomaly flagged")
+        an = r.s5.idle_until(r.cap, time.monotonic() + 150, r"^ANOMALY .* node=%d " % node, m1, "waiting for the anomaly flag")[0]
+        acc = r.acc_lines(m1)
+        acc_n = [e for e in acc if e["node"] == node]
+        ok = an is not None and not acc_n
+        checks.append(ok)
+        r.cap.note("CHECK step 2: anomaly line %s, ACC of node %d before reset-counter %d: %s"
+                   % ("seen" if an else "MISSING", node, len(acc_n), "ok" if ok else "FAIL"))
+        d1 = r.dump()
+        rp = d1["n"][node]["replay"] - d0["n"][node]["replay"]
+        lc = d1["n"][node]["last_counter"]
+        ok = rp >= 1 and lc == last
+        checks.append(ok)
+        r.cap.note("CHECK step 2 dump: replay +%d, last_counter %d (unchanged %d): %s" % (rp, lc, last, "ok" if ok else "FAIL"))
+        r.cap.note("STEP 3 reset-counter %d" % node)
+        m3 = r.mark()
+        line = r.cmd("reset-counter %d" % node, r"^(OK|ERR) reset-counter", 4)
+        msg = r.wait(r"MSG msg_type=COUNTER_RESET vest_id=1 scope=node node_id=%d " % node, m3, 4)
+        ok = bool(line) and line.startswith("OK") and msg is not None
+        checks.append(ok)
+        r.cap.note("CHECK step 3: %s, COUNTER_RESET %s: %s" % (line, "reported" if msg else "MISSING", "ok" if ok else "FAIL"))
+        d2 = r.dump()
+        ok = d2["n"][node]["last_counter"] == 0
+        checks.append(ok)
+        r.cap.note("CHECK dump after reset-counter: last_counter %d (0): %s" % (d2["n"][node]["last_counter"], "ok" if ok else "FAIL"))
+        r.cap.note("STEP 4 the next packet of the node must be accepted")
+        m4 = r.mark()
+        acc = r.s5.idle_until(r.cap, time.monotonic() + 150, r"ACC .* node=%d " % node, m4, "waiting for the next packet")[0]
+        checks.append(acc is not None)
+        r.cap.note("CHECK step 4: next packet %s: %s" % (acc or "not accepted", "ok" if acc else "FAIL"))
+        return r.finish(checks, "replaced node (baseline 0) dropped and flagged until reset-counter %d, then accepted; COUNTER_RESET reported" % node)
+    except Fail as e:
+        port.close()
+        return r.abort(e)
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -559,9 +654,13 @@ def main(argv=None):
         s.add_argument("--hub", default="COM3")
         s.add_argument("--inj", default="COM8")
         s.add_argument("--node", type=int, default=2)
+    s = sub.add_parser("tc43")
+    s.add_argument("--hub", default="COM3")
+    s.add_argument("--node-port", default="COM4")
+    s.add_argument("--node", type=int, default=1)
     a = p.parse_args(argv)
     try:
-        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73}[a.cmd](a)
+        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43}[a.cmd](a)
     except pv.ProvError as e:
         print("s6_bench.py: ERROR %s" % e, file=sys.stderr)
         return 2
