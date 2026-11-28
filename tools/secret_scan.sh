@@ -11,7 +11,8 @@ while [ $# -gt 0 ]; do
   case "$1" in --key-file) KEYFILE="$2"; shift 2;; --repo) REPO="$2"; shift 2;; *) echo "usage: $0 [--key-file PATH] [--repo DIR]"; exit 2;; esac
 done
 [ -n "$KEYFILE" ] && KEYARGS=(--key-file "$KEYFILE")
-PY=python3; command -v python3 >/dev/null 2>&1 || PY=python
+PY=""; for c in python3 python py; do "$c" -c "" >/dev/null 2>&1 && { PY=$c; break; }; done   # Windows: python3 may be the Store stub
+[ -n "$PY" ] || { echo "SECRET SCAN: setup error (no working Python)"; exit 2; }
 rc=0
 
 echo "== 1. gitignore and tracked-file hygiene"
