@@ -315,6 +315,7 @@ def tc41(a):
 # ---------------------------------------------------------------------------------------------------- hub runs (bench build)
 # The hub is the S3 bench build (hooks: dump, inject); the injector C3 (tools/injector) acts as the node (S5 decision D4).
 # Capture through tools/logger.py; timing analysis is the S5 analyzer (s5_bench.analyze_offline, hub t_ms stamps).
+INJ_MIN_SPACING_MS = 120            # tools/injector refuses a smaller spacing
 HUB_EQUIPMENT = ("ESP32-S3 hub on COM3 (CH343, bench build with hooks), spare ESP32-C3 running tools/injector as the node "
                  "(EQ-06, D4); hub t_ms stamps for all timing; the real node on COM4 (node 1) may also be on air")
 
@@ -383,8 +384,8 @@ class HubRun:
         self.inj.copies, self.inj.spacing = copies, spacing_ms
         self.cap.note("INJ %s copies=%d spacing_ms=%d hex=%s" % (label, copies, spacing_ms, pkt.hex()))
         ok = self.inj.send(pkt)
-        if not ok:
-            self.cap.note("INJ %s: injector gave no DONE" % label)
+        if not ok:                                         # an injector refusal is a setup failure, never a result
+            raise Fail("injector refused or did not finish %s (copies=%d spacing_ms=%d)" % (label, copies, spacing_ms))
         return ok
 
     def hook(self, pkt, label):
@@ -500,7 +501,10 @@ def tc73(a):
     pairs_f = set((pkt[6], int.from_bytes(pkt[9:13], "little")) for _, pkt in forged)
     try:
         for path in ("air", "hook"):
-            send = (lambda p, l: r.air(p, copies=1, spacing_ms=100, label=l)) if path == "air" else r.hook
+            # injector limits: copies 1..50, spacing >= 120 ms (tools/injector). Forged: 1 copy each; valid and replays:
+            # 3 copies each so the scanner catches every packet of the set to replay.
+            send = (lambda p, l: r.air(p, copies=1, spacing_ms=INJ_MIN_SPACING_MS, label=l)) if path == "air" else r.hook
+            send3 = (lambda p, l: r.air(p, copies=3, spacing_ms=INJ_MIN_SPACING_MS, label=l)) if path == "air" else r.hook
             # forged
             d0 = r.dump()
             m = r.mark()
@@ -526,17 +530,17 @@ def tc73(a):
             m = r.mark()
             r.cap.note("STEP %s: 100 valid packets (nodes 2..5, 25 each)" % path)
             for n, c in valid:
-                send(r.inject.signed(n, c), "%s valid n%d c%d" % (path, n, c))
+                send3(r.inject.signed(n, c), "%s valid n%d c%d" % (path, n, c))
             time.sleep(1.5)
             d2 = r.dump()
             got = r.acc_lines(m, set(valid))
             r.cap.note("CHECK %s valid: %d of 100 accepted (the set to replay)" % (path, len(got)))
-            if path == "hook" and len(got) != 100:
-                checks.append(False)
+            if len(got) != 100:
+                raise Fail("%s: only %d of the 100 valid packets were accepted, so the replay set is incomplete" % (path, len(got)))
             m = r.mark()
             r.cap.note("STEP %s: 100 replays of the same packets" % path)
             for n, c in valid:
-                send(r.inject.signed(n, c), "%s replay n%d c%d" % (path, n, c))
+                send3(r.inject.signed(n, c), "%s replay n%d c%d" % (path, n, c))
             time.sleep(1.5)
             d3 = r.dump()
             acc = r.acc_lines(m, set(valid))
