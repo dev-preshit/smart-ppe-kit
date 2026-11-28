@@ -715,8 +715,7 @@ def tc45_3(a):
         checks.append(ok)
         r.cap.note("CHECK dump heartbeat_s/margin_s/timeout_s %s -> %s: %s" % (t0, t1, "ok" if ok else "FAIL"))
         boots = [l for l in r.cap.lines[m:m_end] if re.search(r"(^|\| )(BOOT |FW hub=|HUB running=)", l)]
-        tms = [int(x) for x in re.findall(r"DUMP begin t_ms=(\d+)", "
-".join(r.cap.lines))]
+        tms = [int(x) for x in re.findall(r"DUMP begin t_ms=(\d+)", "\n".join(r.cap.lines))]
         ok = not boots and len(tms) >= 2 and tms[-1] > tms[-2]
         checks.append(ok)
         r.cap.note("CHECK no restart: boot lines in the packet window %d, hub uptime t_ms %s -> %s (must grow): %s"
