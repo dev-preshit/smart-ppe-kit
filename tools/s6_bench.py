@@ -1044,6 +1044,147 @@ def tc46_hub(a):
         return r.abort(e)
 
 
+TC46S4_HUB = dict(HUB_FIELDS, hb="60", margin="30")
+TC46S4_NODE = {"node": "1", "vest": "1", "settle": "0", "grace": "10", "hb": "60", "baseline": "1000", "key": pv.TEST_KEY_HEX}
+TC46S4_RUN_S = 200                                       # >= 3 node heartbeats (60 s) after the events
+
+
+class CapPortLog:
+    """provision.Port log adapter: the node session goes into the hub capture as 'NODE >' / 'NODE <' lines (secrets masked)."""
+
+    def __init__(self, cap):
+        self.cap = cap
+
+    def out(self, line):
+        self.cap.note("NODE > " + line)
+
+    def inp(self, line):
+        self.cap.note("NODE < " + line)
+
+    def note(self, line):
+        self.cap.note("NODE # " + line)
+
+
+def tc46_4(a):
+    """TC-46 step 4: after the factory resets, re-provision hub and node with SC-01 (provision.py functions, public test key),
+    run reset-counter on the hub for the node, then check normal operation: node packets accepted, accept_enabled=1, no
+    HUB_FAULT and no KEY_FAULT pattern on the motor pin (edge recorder)."""
+    import logger
+    import s5_motor as mo
+    r = HubRun("TC-46-4", a.hub, None, ["recorder=%s (ESP32-C3 tools/edge_recorder: GPIO 4 <- hub GPIO 5 motor pin, GND common)" % a.rec,
+                                        "node=%s (ESP32-C3 node hook build, factory-reset in TC-46-node)" % a.node_port,
+                                        "plan=provision hub (vest 1, hb 60, margin 30, test key last), provision node (node 1, "
+                                        "vest 1, grace 10, hb 60, baseline 1000, test key last), hub reset-counter 1, then "
+                                        "adc events and >= %d s of normal operation" % TC46S4_RUN_S])
+    rec = logger.Capture(a.rec, 115200, r.path, None)
+    checks = []
+    node_port = None
+
+    def hub_send(line, regex, timeout_s=4):
+        m = r.mark()
+        with r.cap._lock:
+            r.cap._sent_at = len(r.cap.lines)
+        r.cap.note("TX " + pv.mask(line))                   # the key line is logged as <hidden>
+        r.cap.ser.write((line + "\n").encode())
+        return r.wait(regex, m, timeout_s)
+    try:
+        time.sleep(0.5)
+        rec.send("PING")
+        if not rec.wait_for(lambda l: l.strip() == "PONG", 3):
+            raise Fail("setup: the recorder does not answer PING")
+        s0 = pv.parse_show((r.cmd("prov show", r"^PROV role=hub", 4) or "").split(" | ")[-1])
+        if not s0 or s0.get("key") != "not":
+            raise Fail("setup: the hub must be factory-reset (key not set) before step 4 (prov show: %s)" % s0)
+        r.cap.note("STEP 4a provision the hub (SC-01 commands, key last; the hub restarts after the key)")
+        m = r.mark()
+        for line in pv.plan_commands("hub", TC46S4_HUB):
+            ans = hub_send(line, r"^(OK|ERR)", 4)
+            if not ans or not ans.split(" | ")[-1].startswith("OK"):
+                raise Fail("setup: hub answered %s to %s" % (ans, pv.mask(line)))
+        if not r.wait(r"^HUB running=1", m, 30):
+            raise Fail("setup: the hub did not come back running after the key")
+        time.sleep(1.0)
+        s1 = pv.parse_show((r.cmd("prov show", r"^PROV role=hub", 4) or "").split(" | ")[-1])
+        diffs = pv.check_show("hub", s1 or {}, TC46S4_HUB)
+        ok = bool(s1) and not diffs and s1.get("running") == "1"
+        checks.append(ok)
+        r.cap.note("CHECK step 4 hub re-provisioned, prov show matches: %s%s" % ("ok" if ok else "FAIL", ("; " + "; ".join(diffs)) if diffs else ""))
+
+        r.cap.note("STEP 4b provision the node (SC-01 functions on %s, key last; the node restarts 3 s after it)" % a.node_port)
+        node_port = pv.Port(a.node_port, CapPortLog(r.cap))
+        until = time.time() + 150
+        while not port_present(a.node_port):
+            if time.time() > until:
+                raise Fail("setup: %s not present" % a.node_port)
+            time.sleep(0.2)
+        n0 = pv.show(node_port, 20, CapPortLog(r.cap))
+        if not n0 or n0.get("key") != "not":
+            raise Fail("setup: the node must be factory-reset before step 4 (prov show: %s)" % n0)
+        for line in pv.plan_commands("node", TC46S4_NODE):
+            ans = pv.command(node_port, line)
+            if not ans or not ans.startswith("OK"):
+                raise Fail("setup: node answered %s to %s" % (ans, pv.mask(line)))
+        node_port.close()
+        time.sleep(6.0)                                     # restart 3 s after the key, then USB re-enumerates
+        n1 = pv.show(node_port, 30, CapPortLog(r.cap))
+        awake = pv.command(node_port, "sleep off") if n1 else None
+        diffs = pv.check_show("node", n1 or {}, TC46S4_NODE)
+        ok = bool(n1) and not diffs and n1.get("run") == "active"
+        checks.append(ok)
+        r.cap.note("CHECK step 4 node re-provisioned, prov show matches (run=%s): %s%s"
+                   % (n1.get("run") if n1 else None, "ok" if ok else "FAIL", ("; " + "; ".join(diffs)) if diffs else ""))
+        if not awake or not awake.startswith("OK sleep off"):
+            raise Fail("setup: the node did not confirm 'sleep off' (%s)" % awake)
+
+        r.cap.note("STEP 4c reset-counter on the hub for node 1")
+        rc_ans = r.cmd("reset-counter 1", r"^(OK|ERR)", 4)
+        ok = bool(rc_ans) and rc_ans.split(" | ")[-1].startswith("OK")
+        checks.append(ok)
+        r.cap.note("CHECK step 4 hub 'reset-counter 1' answer: %s: %s" % (rc_ans, "ok" if ok else "FAIL"))
+
+        r.cap.note("STEP 4d normal operation: rec RESET, node adc events, %d s" % TC46S4_RUN_S)
+        rec.send("RESET")
+        if not rec.wait_for(lambda l: l.strip() == "READY", 3):
+            raise Fail("setup: the recorder did not answer RESET")
+        m = r.mark()
+        for v in ("2000", "50", "2000", "50"):
+            ans = pv.command(node_port, "adc " + v)
+            r.cap.note("NODE # adc %s -> %s" % (v, ans))
+            time.sleep(15.0)
+        pv.command(node_port, "sleep on")
+        node_port.close()
+        time.sleep(max(0.0, TC46S4_RUN_S - 60))
+        acc = [e for e in r.acc_lines(m) if e["node"] == 1]
+        d = r.dump()
+        n1d = d["n"].get(1, {})
+        dh = [mo.RE_DHUBF.match(l.rstrip("\r")) for l in r.cap.lines[m:]]
+        dh = [x for x in dh if x]
+        acc_on = bool(dh) and dh[-1].group(1) == "1"
+        faults = [l for l in r.cap.lines[m:] if "HUB_FAULT" in l]
+        ok = len(acc) >= 4 and acc_on and not faults and n1d.get("hmac_fail", 1) == 0 and n1d.get("replay", 1) == 0
+        checks.append(ok)
+        r.cap.note("CHECK step 4 events accepted: node 1 ACC %d (need >= 4, ctr %s..%s), accept_enabled=%s, hmac_fail=%s replay=%s, "
+                   "HUB_FAULT lines %d: %s" % (len(acc), acc[0]["ctr"] if acc else "-", acc[-1]["ctr"] if acc else "-",
+                                               dh[-1].group(1) if dh else "?", n1d.get("hmac_fail"), n1d.get("replay"), len(faults),
+                                               "ok" if ok else "FAIL"))
+        rec.send("STAT")
+        time.sleep(0.5)
+        text = open(r.path, encoding="utf-8", errors="replace").read()
+        me = mo.motor_edges(text)
+        pat_ok, pat = mo.key_pattern(me)
+        ok = not pat_ok
+        checks.append(ok)
+        r.cap.note("CHECK step 4 no KEY_FAULT pattern on the motor pin (recorder, %d edges since RESET): %s: %s"
+                   % (len(me), "KEY_FAULT pattern seen: " + pat if pat_ok else "not seen (" + pat + ")", "ok" if ok else "FAIL"))
+        rec.close()
+        return r.finish(checks, "re-provisioning hub and node restores normal operation: events accepted, no HUB_FAULT, no KEY_FAULT pattern")
+    except Fail as e:
+        if node_port:
+            node_port.close()
+        rec.close()
+        return r.abort(e)
+
+
 BOOT_LOST = "NODE BOOT NOT SEEN"
 
 
@@ -1075,9 +1216,13 @@ def main(argv=None):
     s = sub.add_parser("tc46-hub")
     s.add_argument("--hub", default="COM3")
     s.add_argument("--rec", default="COM8")
+    s = sub.add_parser("tc46-4")
+    s.add_argument("--hub", default="COM3")
+    s.add_argument("--rec", default="COM8")
+    s.add_argument("--node-port", default="COM4")
     a = p.parse_args(argv)
     try:
-        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43, "tc45-3": tc45_3, "tc44": tc44, "tc46-node": tc46_node, "tc46-hub": tc46_hub}[a.cmd](a)
+        return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43, "tc45-3": tc45_3, "tc44": tc44, "tc46-node": tc46_node, "tc46-hub": tc46_hub, "tc46-4": tc46_4}[a.cmd](a)
     except pv.ProvError as e:
         print("s6_bench.py: ERROR %s" % e, file=sys.stderr)
         return 2
