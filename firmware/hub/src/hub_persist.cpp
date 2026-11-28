@@ -12,6 +12,12 @@ void HubPersist::note(uint8_t node_id, uint32_t counter) {
   value_[node_id] = counter;
 }
 
+void HubPersist::reset(uint8_t node_id) {
+  if (node_id < 1 || node_id > HUB_NODE_SLOTS) return;
+  has_[node_id] = true;
+  value_[node_id] = 0;
+}
+
 bool HubPersist::next(uint8_t* node_id, uint32_t* counter) {
   for (uint8_t i = 1; i <= HUB_NODE_SLOTS; i++) {
     if (has_[i]) { *node_id = i; *counter = value_[i]; return true; }

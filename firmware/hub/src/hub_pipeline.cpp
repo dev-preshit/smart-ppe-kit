@@ -33,8 +33,7 @@ bool HubPipeline::init(uint8_t vest_id, const uint8_t* key32) {
 bool HubPipeline::init_no_key(uint8_t vest_id) {
   key_ok_ = false;
   accept_enabled_ = false;
-  if (hub_startup_check(vest_id, true) != HUB_START_OK) return false;   // the vest id must still be valid
-  vest_id_ = vest_id;
+  vest_id_ = vest_id;                    // S6: any vest id (unprovisioned hub = vest 0); accept stays disabled
   memset(key_, 0, sizeof key_);
   return true;
 }
@@ -206,6 +205,24 @@ void HubPipeline::note_boot(uint32_t reset_reason, uint32_t now_ms) {
   m.reset_reason = reset_reason;
   m.t_ms = now_ms;
   push_msg(m);
+}
+
+bool HubPipeline::reset_counter(uint8_t node_id, uint32_t now_ms) {
+  if (node_id > HUB_NODE_SLOTS) return false;
+  for (uint8_t id = 1; id <= HUB_NODE_SLOTS; id++) {
+    if (node_id && id != node_id) continue;
+    node_[id].last_counter = 0;
+    node_[id].anomaly_valid = false;
+    node_[id].anomaly_ms = 0;
+  }
+  HubMsg m;
+  memset(&m, 0, sizeof m);
+  m.type = HUB_MSG_COUNTER_RESET;
+  m.vest_id = vest_id_;
+  m.node_id = node_id;
+  m.t_ms = now_ms;
+  push_msg(m);
+  return true;
 }
 
 void HubPipeline::note_fault(uint8_t fault_code, uint32_t now_ms) {

@@ -24,6 +24,10 @@ void hub_apply_params(uint32_t heartbeat_s, uint32_t margin_s);   // provisioned
 // S7 plugs its uplink queue in here; nothing else in S5 changes.
 void hub_set_sink(HubSink* sink);
 
+// reset-counter <1..5|all> (FR-43, S6): last_counter = 0 in RAM (under the lock) and in NVS (persist queue, FIFO after
+// every earlier accepted packet), then COUNTER_RESET goes to the sink. node_id 0 = all. False when the hub is not started.
+bool hub_reset_counter(uint8_t node_id);
+
 HubPipeline& hub_pipeline();                 // the one pipeline instance (dump reads it under the lock)
 void hub_pipeline_lock();
 void hub_pipeline_unlock();

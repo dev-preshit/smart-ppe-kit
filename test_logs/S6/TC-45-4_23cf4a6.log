@@ -1,0 +1,31 @@
+tc=TC-45-4
+sha=23cf4a6
+date=2026-11-28
+tool=code review (TC-45 step 4, review checklist), by the S6 engineer session; no hardware
+scope=firmware/hub (hub.ino 5cc8d7ed63, hub_ble.cpp 69772f11c8, hub_nvs.cpp 61ec137f36, src/), firmware/node_sense (node_sense.ino 82f52903da), common/src (ppe_prov.*)
+question=can any radio callback, or anything a received packet drives, write a configuration value?
+
+CHECK 1 every NVS write site listed (grep putU*/putS*/putBytes/remove/clear):
+  hub  HubNvsStore::write_field (vest, key, ssid, pass, token, gw, hb, margin)  <- hub.ino handle_line (serial) only
+  hub  HubNvsStore::erase_all                                               <- hub.ino handle_line 'factory-reset CONFIRM' (serial) only
+  hub  HubNvsStore::write_last_counter / zero_last_counter                  <- persist task (replay state, not configuration) / reset-counter (serial)
+  node prefs.put* node, vest, key, settle, grace, hb, ceil (baseline)       <- node_sense.ino handle_line -> prov (serial) only
+  node prefs.clear                                                          <- 'factory-reset CONFIRM' (serial) only
+  node prefs.putUInt ceil in write_ceiling                                  <- counter block at boot / block end (counter, not configuration)
+  node PPE_HOOK_IDENT_* writes                                              <- handle_hook (serial, PPE_TEST_HOOKS bench builds only)
+  -> ok: every configuration write starts at a serial line handler
+
+CHECK 2 the hub radio callback (hub_ble.cpp RxScanCb::onResult) copies the payload into g_rxq and returns; onScanEnd stores two counters.
+  process_entry -> HubPipeline::process -> registry state + hub_persist_enqueue(node, counter) on ACCEPT only. No call to write_field,
+  erase_all, hub_apply_params or hub_reset_counter from that path.   -> ok
+
+CHECK 3 hub_apply_params is called only from setup() with the NVS values read at boot (hub.ino:84); hub_reset_counter only from
+  handle_line (hub.ino:174).   -> ok
+
+CHECK 4 the node has no receive path: no scan, no GATT server; advertising is non-connectable (BLE_GAP_CONN_MODE_NON), no scan
+  response (node_sense.ino:281-289). The hub has no advertiser and no GATT server; Wi-Fi is WIFI_STA only (hub_wifi_recheck.cpp:14).
+  -> ok (supports step 1; the BLE scan with a phone is still to be done)
+
+CHECK 5 bench cross-check: TC-45-3_23cf4a6.log, 29 valid-HMAC odd-value and command-text packets, prov show and dump timing unchanged.
+
+VERDICT PASS TC-45-4: no configuration write is reachable from a radio callback or a received packet

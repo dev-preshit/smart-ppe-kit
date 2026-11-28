@@ -52,9 +52,11 @@ PPE_TEST(no_key_start_accepts_nothing_but_the_nodes_still_time_out, "TC-30") {
   CHECK(h.alert_active());                                                          // the decision stays true; the motor FSM lets KEY_FAULT win (X-R7)
 }
 
-PPE_TEST(no_key_start_refuses_an_invalid_vest_id, "TC-30") {
+// S6 (A-80): B-04 "includes an unprovisioned hub", so the no-key start takes any vest id (an unprovisioned hub has vest 0).
+// Nothing is accepted on this path, so the vest id is never used to filter. Was: no_key_start_refuses_an_invalid_vest_id.
+PPE_TEST(no_key_start_takes_any_vest_id, "TC-30") {
   HubPipeline h;
-  CHECK(!h.init_no_key(0)); CHECK(!h.init_no_key(0xFF)); CHECK(h.init_no_key(0x01));
+  CHECK(h.init_no_key(0)); CHECK(h.init_no_key(0xFF)); CHECK(h.init_no_key(0x01)); CHECK(!h.key_ok());
 }
 
 PPE_TEST(unreadable_registry_disables_accept_and_every_node_goes_offline_within_785_s, "TC-30") {

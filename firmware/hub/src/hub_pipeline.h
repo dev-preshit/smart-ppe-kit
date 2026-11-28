@@ -72,7 +72,9 @@ class HubPipeline {
   HubPipeline();
   // Validates the provisioning data. Returns false (and stays disabled) on a bad vest id or null key.
   bool init(uint8_t vest_id, const uint8_t* key32);
-  bool init_no_key(uint8_t vest_id);       // B-04: no key, accept stays disabled, nodes still get slots and timers
+  // B-04: no key, accept stays disabled, nodes still get slots and timers. Any vest id is taken (S6: an unprovisioned hub
+  // has vest 0 and no key; B-04 "includes an unprovisioned hub"), because nothing is accepted anyway.
+  bool init_no_key(uint8_t vest_id);
   bool key_ok() const { return key_ok_; }
   // Loads last_counter per node from the store; resets states to UNKNOWN, counters to 0,
   // last_seen to boot_ms. Returns false if the store was unreadable (accept stays disabled).
@@ -105,6 +107,9 @@ class HubPipeline {
   uint32_t messages_pending() const { return msg_n_; }
   uint32_t messages_dropped() const { return msg_dropped_; }
 
+  // FR-43 / spec 9.4: last_counter = 0 for node 1..5, or for all nodes when node_id is 0; the COUNTER_ANOMALY rate limit
+  // is cleared too. Queues one COUNTER_RESET. False (nothing changes) for any other id. The caller persists the zeros.
+  bool reset_counter(uint8_t node_id, uint32_t now_ms);
   void note_scan_quiet() { g_.scan_quiet_60s++; }
   bool accept_enabled() const { return accept_enabled_; }
   bool registry_ok() const { return registry_ok_; }

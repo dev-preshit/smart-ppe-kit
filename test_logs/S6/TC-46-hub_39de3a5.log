@@ -1,0 +1,156 @@
+# tc=TC-46-hub
+# sha=39de3a5
+# date=2026-11-28T19:58:42.333
+# tool=s6_bench.py (capture through tools/logger.py)
+# mode=evidence
+# equipment=ESP32-S3 hub on COM3 (CH343, bench build with hooks), spare ESP32-C3 running tools/injector as the node (EQ-06, D4); hub t_ms stamps for all timing; the real node on COM4 (node 1) may also be on air
+# fw_check=ok hub=26cb8d70 common=f17ef75b
+# key=public Appendix A test key
+# recorder=COM8 (ESP32-C3 tools/edge_recorder, D8: GPIO 4 <- hub GPIO 5 motor pin, GND common)
+# plan=factory-reset (refused, nothing changes), then factory-reset CONFIRM: NO_KEY, KEY_FAULT pattern on the motor pin, prov show and dump erased
+2026-11-28T19:58:43.337 | TX PING
+2026-11-28T19:58:43.386 | PONG
+2026-11-28T19:58:43.387 | E 62459311 0 1
+2026-11-28T19:58:43.398 | TX prov show
+2026-11-28T19:58:43.542 | PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=60 margin_s=30 offline_timeout_s=150 provisioned=1 key_at_boot=1 running=1
+2026-11-28T19:58:43.550 | TX dump
+2026-11-28T19:58:43.574 | FW hub=26cb8d70 common=f17ef75b dirty=0 hooks=1
+2026-11-28T19:58:43.574 | DUMP begin t_ms=157587
+2026-11-28T19:58:43.574 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=1 heartbeat_s=60 margin_s=30 offline_timeout_s=150 msg_pending=0 msg_dropped=0
+2026-11-28T19:58:43.596 | DUMP global rx_total=5699 drop_len=5699 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-28T19:58:43.596 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=5699 (=rx_total+queue_full)
+2026-11-28T19:58:43.618 | DUMP node=1 state=OFFLINE last_counter=643 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:58:43.619 | DUMP node=2 state=OFFLINE last_counter=75162 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:58:43.641 | DUMP node=3 state=OFFLINE last_counter=71080 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:58:43.641 | DUMP node=4 state=OFFLINE last_counter=67057 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:58:43.663 | DUMP node=5 state=OFFLINE last_counter=67058 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:58:43.663 | DUMP persist pending=0 writes=0 write_fails=0 dropped=0 last_us=0 max_us=0 avg_us=0
+2026-11-28T19:58:43.663 | DUMP proc count=5699 last_us=22 max_us=87 avg_us=26 over_10ms=0
+2026-11-28T19:58:43.663 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-28T19:58:43.715 | E 62759289 0 0
+2026-11-28T19:58:43.777 | DUMP end
+2026-11-28T19:58:43.802 | STEP 1 factory-reset without CONFIRM
+2026-11-28T19:58:43.803 | TX factory-reset
+2026-11-28T19:58:43.932 | ERR factory-reset needs the word CONFIRM; nothing changed (no change)
+2026-11-28T19:58:43.954 | TX prov show
+2026-11-28T19:58:44.089 | PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=60 margin_s=30 offline_timeout_s=150 provisioned=1 key_at_boot=1 running=1
+2026-11-28T19:58:44.106 | TX dump
+2026-11-28T19:58:44.133 | FW hub=26cb8d70 common=f17ef75b dirty=0 hooks=1
+2026-11-28T19:58:44.133 | DUMP begin t_ms=158146
+2026-11-28T19:58:44.133 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=1 heartbeat_s=60 margin_s=30 offline_timeout_s=150 msg_pending=0 msg_dropped=0
+2026-11-28T19:58:44.155 | DUMP global rx_total=5719 drop_len=5719 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-28T19:58:44.155 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=5719 (=rx_total+queue_full)
+2026-11-28T19:58:44.178 | DUMP node=1 state=OFFLINE last_counter=643 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:58:44.178 | DUMP node=2 state=OFFLINE last_counter=75162 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:58:44.200 | DUMP node=3 state=OFFLINE last_counter=71080 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:58:44.200 | DUMP node=4 state=OFFLINE last_counter=67057 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:58:44.222 | DUMP node=5 state=OFFLINE last_counter=67058 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:58:44.222 | DUMP persist pending=0 writes=0 write_fails=0 dropped=0 last_us=0 max_us=0 avg_us=0
+2026-11-28T19:58:44.222 | DUMP proc count=5719 last_us=23 max_us=87 avg_us=26 over_10ms=0
+2026-11-28T19:58:44.222 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-28T19:58:44.337 | DUMP end
+2026-11-28T19:58:44.358 | CHECK step 1: answer 'ERR factory-reset needs the word CONFIRM; nothing changed (no change)', prov show and dump (last_counter {1: 643, 2: 75162, 3: 71080, 4: 67057, 5: 67058}, timing) unchanged: ok
+2026-11-28T19:58:44.358 | STEP 3 factory-reset CONFIRM
+2026-11-28T19:58:44.358 | TX RESET
+2026-11-28T19:58:44.369 | E 63458278 0 1
+2026-11-28T19:58:44.369 | READY
+2026-11-28T19:58:44.378 | TX factory-reset CONFIRM
+2026-11-28T19:58:44.477 | E 63521533 0 0
+2026-11-28T19:58:44.508 | OK factory-reset: key, Wi-Fi, gateway, token, registry, last_counter and parameters erased, restarting
+2026-11-28T19:58:44.733 | ESP-ROM:esp32s3-20210327
+2026-11-28T19:58:44.733 | Build:Mar 27 2021
+2026-11-28T19:58:44.733 | rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-11-28T19:58:44.733 | Saved PC:0x4037f31e
+2026-11-28T19:58:44.733 | SPIWP:0xee
+2026-11-28T19:58:44.733 | mode:DIO, clock div:1
+2026-11-28T19:58:44.733 | load:0x3fce2820,len:0x10cc
+2026-11-28T19:58:44.733 | load:0x403c8700,len:0xc2c
+2026-11-28T19:58:44.733 | load:0x403cb700,len:0x30b0
+2026-11-28T19:58:44.839 | entry 0x403c88b8
+2026-11-28T19:58:45.210 | 
+2026-11-28T19:58:45.210 | HUB boot (S3 receive path)
+2026-11-28T19:58:45.210 | FW hub=26cb8d70 common=f17ef75b dirty=0 hooks=1
+2026-11-28T19:58:45.210 | PROV hub not provisioned (vest=0 key=not set): HUB_FAULT NO_KEY path (B-04); provision with prov ... then the key
+2026-11-28T19:58:45.210 | BOOT reset_reason=3
+2026-11-28T19:58:45.232 | BOOT registry_ok=1 accept_enabled=0 vest=0x00
+2026-11-28T19:58:45.232 | BOOT node 1 last_counter=0 state=UNKNOWN
+2026-11-28T19:58:45.232 | BOOT node 2 last_counter=0 state=UNKNOWN
+2026-11-28T19:58:45.232 | BOOT node 3 last_counter=0 state=UNKNOWN
+2026-11-28T19:58:45.232 | BOOT node 4 last_counter=0 state=UNKNOWN
+2026-11-28T19:58:45.232 | BOOT node 5 last_counter=0 state=UNKNOWN
+2026-11-28T19:58:45.244 | E 64353172 0 1
+2026-11-28T19:58:45.353 | E 64453146 0 0
+2026-11-28T19:58:45.430 | MSG msg_type=HUB_BOOT vest_id=0 reset_reason=3 fw=s5-hub-logic t_ms=376
+2026-11-28T19:58:45.430 | MSG msg_type=HUB_FAULT vest_id=0 code=NO_KEY t_ms=376
+2026-11-28T19:58:45.430 | BOOT scan started=1 interval=100 ms window=100 ms
+2026-11-28T19:58:45.430 | HUB running=1
+2026-11-28T19:58:45.460 | E 64553141 0 1
+2026-11-28T19:58:45.570 | E 64653136 0 0
+2026-11-28T19:58:45.678 | E 64753134 0 1
+2026-11-28T19:58:45.787 | E 64853132 0 0
+2026-11-28T19:58:47.643 | E 66653107 0 1
+2026-11-28T19:58:47.643 | E 66753103 0 0
+2026-11-28T19:58:47.752 | E 66853101 0 1
+2026-11-28T19:58:47.862 | E 66953100 0 0
+2026-11-28T19:58:47.971 | E 67053098 0 1
+2026-11-28T19:58:48.081 | E 67153096 0 0
+2026-11-28T19:58:49.939 | E 68953071 0 1
+2026-11-28T19:58:49.939 | E 69053067 0 0
+2026-11-28T19:58:50.049 | E 69153065 0 1
+2026-11-28T19:58:50.158 | E 69253063 0 0
+2026-11-28T19:58:50.267 | E 69353063 0 1
+2026-11-28T19:58:50.374 | E 69453061 0 0
+2026-11-28T19:58:52.231 | E 71253034 0 1
+2026-11-28T19:58:52.340 | E 71353031 0 0
+2026-11-28T19:58:52.340 | E 71453031 0 1
+2026-11-28T19:58:52.449 | E 71553027 0 0
+2026-11-28T19:58:52.559 | E 71653026 0 1
+2026-11-28T19:58:52.668 | E 71753024 0 0
+2026-11-28T19:58:54.523 | E 73552998 0 1
+2026-11-28T19:58:54.631 | E 73652998 0 0
+2026-11-28T19:58:54.739 | E 73752998 0 1
+2026-11-28T19:58:54.739 | E 73852998 0 0
+2026-11-28T19:58:54.849 | E 73952998 0 1
+2026-11-28T19:58:54.957 | E 74052988 0 0
+2026-11-28T19:58:56.816 | E 75852962 0 1
+2026-11-28T19:58:56.925 | E 75952958 0 0
+2026-11-28T19:58:57.034 | E 76052963 0 1
+2026-11-28T19:58:57.144 | E 76152955 0 0
+2026-11-28T19:58:57.144 | E 76252954 0 1
+2026-11-28T19:58:57.254 | E 76352953 0 0
+2026-11-28T19:58:59.108 | E 78152926 0 1
+2026-11-28T19:58:59.217 | E 78252922 0 0
+2026-11-28T19:58:59.325 | E 78352921 0 1
+2026-11-28T19:58:59.435 | E 78452921 0 0
+2026-11-28T19:58:59.544 | E 78552918 0 1
+2026-11-28T19:58:59.544 | E 78652916 0 0
+2026-11-28T19:59:01.400 | E 80452890 0 1
+2026-11-28T19:59:01.437 | CHECK step 3: OK factory-reset: key, Wi-Fi, gateway, token, registry, last_counter and parameters erased, restarting; HUB_FAULT NO_KEY 376 ms after boot (limit 2000): ok
+2026-11-28T19:59:01.437 | TX prov show
+2026-11-28T19:59:01.509 | E 80552886 0 0
+2026-11-28T19:59:01.572 | PROV role=hub vest=0 key=not set ssid=(not set) pass=not set gw=not set token=not set hb_s=360(default) margin_s=60(default) offline_timeout_s=780 provisioned=0 key_at_boot=0 running=1
+2026-11-28T19:59:01.589 | TX dump
+2026-11-28T19:59:01.618 | E 80652891 0 1
+2026-11-28T19:59:01.621 | FW hub=26cb8d70 common=f17ef75b dirty=0 hooks=1
+2026-11-28T19:59:01.621 | DUMP begin t_ms=16751
+2026-11-28T19:59:01.621 | DUMP hub vest=0x00 accept_enabled=0 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-28T19:59:01.644 | DUMP global rx_total=725 drop_len=0 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-28T19:59:01.644 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=725 (=rx_total+queue_full)
+2026-11-28T19:59:01.666 | DUMP node=1 state=UNKNOWN last_counter=0 last_seen_ms=353 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:59:01.666 | DUMP node=2 state=UNKNOWN last_counter=0 last_seen_ms=353 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:59:01.688 | DUMP node=3 state=UNKNOWN last_counter=0 last_seen_ms=353 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:59:01.688 | DUMP node=4 state=UNKNOWN last_counter=0 last_seen_ms=353 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:59:01.725 | E 80752889 0 0
+2026-11-28T19:59:01.821 | DUMP node=5 state=UNKNOWN last_counter=0 last_seen_ms=353 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-28T19:59:01.821 | DUMP persist pending=0 writes=0 write_fails=0 dropped=0 last_us=0 max_us=0 avg_us=0
+2026-11-28T19:59:01.821 | DUMP proc count=725 last_us=20 max_us=73 avg_us=24 over_10ms=0
+2026-11-28T19:59:01.821 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-28T19:59:01.821 | DUMP end
+2026-11-28T19:59:01.836 | E 80852887 0 1
+2026-11-28T19:59:01.836 | E 80952879 0 0
+2026-11-28T19:59:01.841 | CHECK step 3: prov show {'vest': '0', 'key': 'not', 'ssid': '(not', 'pass': 'not', 'gw': 'not', 'token': 'not', 'hb_s': '360(default)', 'margin_s': '60(default)'}; dump last_counter {1: 0, 2: 0, 3: 0, 4: 0, 5: 0} (all 0), accept_enabled=0 (0): ok
+2026-11-28T19:59:01.841 | TX STAT
+2026-11-28T19:59:01.946 | STAT a=0 b=0 total=49 dropped=0 t_us=80960013
+2026-11-28T19:59:02.350 | CHECK step 3 KEY_FAULT pattern on the motor pin (recorder, 49 edges): 24 pulses: ON 100.0..100.0 ms, OFF 100.0..100.0 ms, low after the third ON 1800.0..1800.0 ms: ok
+2026-11-28T19:59:02.402 | VERDICT PASS TC-46-hub: 4 checks, 0 failed; hub factory reset: refused without CONFIRM; CONFIRM -> NO_KEY, KEY_FAULT pattern, key/Wi-Fi/params/registry erased
+2026-11-28T19:59:02.402 | # RESULT,PASS,2026-11-28T19:59:02.402,hub factory reset: refused without CONFIRM; CONFIRM -> NO_KEY, KEY_FAULT pattern, key/Wi-Fi/params/registry erased

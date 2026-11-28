@@ -1,19 +1,17 @@
-// Smart PPE Kit hub (ESP32-S3). Sprint S3: BLE receive path and persistence.
+// Smart PPE Kit hub (ESP32-S3). S3: BLE receive path and persistence. S5: hub logic. S6: serial provisioning.
 // Board: "ESP32S3 Dev Module", USB CDC On Boot: Enabled. Library: ppe_common (junction, see common/README.md),
-// NimBLE-Arduino 2.5.1. Release build = this folder as it is (no build_opt.h): it refuses to run because
-// provisioning (vest id + key) is sprint S6. Bench build = copy build_opt.h.bench to build_opt.h (git-ignored).
+// NimBLE-Arduino 2.5.1. Release build = this folder as it is (no build_opt.h). Bench build = copy build_opt.h.bench to
+// build_opt.h (git-ignored). Vest id and key come from NVS only (provisioned over serial, tools/provision.py, FR-41):
+// a hub with no valid vest id or no key takes the B-04 path (HUB_FAULT NO_KEY, KEY_FAULT pattern, nothing accepted).
 #include <Arduino.h>
 #include "hub_nvs.h"
 #include "hub_ble.h"
 #include "hub_motor_out.h"
 #include "src/hub_pipeline.h"
 #include "hub_wifi_recheck.h"
+#include "ppe_prov.h"
 #ifdef PPE_TEST_HOOKS
 #include "src/hub_hooks.h"
-#include <ppe_test_key.h>
-#ifndef HUB_TEST_VEST_ID
-#define HUB_TEST_VEST_ID 0x01      // override with -DHUB_TEST_VEST_ID=0xFF to test the start-up refusal
-#endif
 #endif
 
 // Firmware identity (RULES 4): tools/s5_build.py passes the git tree hashes of firmware/hub and common at HEAD and a
@@ -30,6 +28,8 @@
 
 static HubNvsStore g_store;
 static bool g_running = false;
+static bool g_nvs_open = false;
+static bool g_key_at_boot = false;         // the key this run started with (B-04 when false)
 static uint32_t g_last_refuse_print = 0;
 
 static void print_fw() {
@@ -51,29 +51,26 @@ void setup() {
   Serial.println("\nHUB boot (S3 receive path)");
   print_fw();
 
-  uint8_t vest = 0;
-  const uint8_t* key = nullptr;
-#ifdef PPE_TEST_HOOKS
-  vest = HUB_TEST_VEST_ID;           // test constants only; real provisioning is S6, the real key is never in the repo
-  key = PPE_TEST_KEY;
-#endif
+  g_nvs_open = g_store.begin();
+  if (!g_nvs_open) Serial.println("ERROR NVS open failed: registry unreadable, accept stays disabled");
+  static HubProvData pd;                     // static: the 32-byte key stays off the small setup() stack; wiped below
+  if (g_nvs_open) g_store.read_prov(&pd); else memset(&pd, 0, sizeof pd);
+  const bool provisioned = ppe_vest_id_valid(pd.vest) && pd.has_key;
+  uint8_t vest = pd.vest;
+  const uint8_t* key = provisioned ? pd.key : nullptr;
+  if (!provisioned)
+    Serial.printf("PROV hub not provisioned (vest=%u key=%s): HUB_FAULT NO_KEY path (B-04); provision with prov ... then the key\n",
+                  (unsigned)pd.vest, pd.has_key ? "set" : "not set");
   uint32_t forces = 0;
 #ifdef PPE_TEST_HOOKS
   forces = hub_take_boot_forces();   // TC-30: a one-shot fault chosen before the last restart
   if (forces & HUB_FORCE_NO_KEY) { key = nullptr; Serial.println("BOOT PPE_HOOK fault key: this start treats the key as missing (one shot)"); }
   hub_nvs_force_params_fail((forces & HUB_FORCE_PARAMS) != 0);
 #endif
-  HubStartResult sr = hub_startup_check(vest, key != nullptr);
-  if (sr == HUB_START_BAD_VEST) {    // fail safe: no scan, no accept (brief story 4)
-    Serial.printf("REFUSE start-up: invalid hub vest id (valid is 0x01..0xFE) (vest id 0x%02X)\n", vest);
-    return;
-  }
-  // A missing key is not a refusal any more: B-04 runs the hub with accept disabled and the KEY_FAULT pattern (S5, TC-30).
-  const bool nvs_open = g_store.begin();
-  if (!nvs_open) Serial.println("ERROR NVS open failed: registry unreadable, accept stays disabled");
+  g_key_at_boot = (key != nullptr);
   bool params_ok = true, found = false;
   uint32_t hb = 0, mg = 0;
-  if (nvs_open) {
+  if (g_nvs_open) {
     params_ok = g_store.read_params(&hb, &mg, &found);
     if (!params_ok) params_ok = g_store.read_params(&hb, &mg, &found);      // X-03: retry once, then continue with the defaults
   }
@@ -83,6 +80,7 @@ void setup() {
 #endif
   if (!hub_persist_start(&g_store)) Serial.println("ERROR persist task not started");
   g_running = hub_ble_start(vest, key, store, params_ok);
+  memset(pd.key, 0, sizeof pd.key);          // the pipeline holds its own copy
   if (g_running && params_ok && found) hub_apply_params(hb, mg);
 #ifdef PPE_S3_WIFI_RECHECK
   if (g_running) hub_wifi_recheck_start();   // after the scan runs, so the recheck sees BLE and Wi-Fi together
@@ -92,8 +90,6 @@ void setup() {
 
 #ifdef PPE_TEST_HOOKS
 // Serial test hooks: inject <hex> | stall <n> | dump | time [on|off] | rxlog on|off | set margin <s> | set heartbeat <s> | motor | marker on|off | pulse <on> <off> <n> | fault <kind>  (one command per line)
-static char g_line[256];
-static size_t g_line_len = 0;
 
 static void run_hook(const char* line) {
   HubHookCmd c = hub_hook_parse(line);
@@ -120,20 +116,86 @@ static void run_hook(const char* line) {
   }
 }
 
-static void poll_hooks() {
+#endif
+
+// ---- S6 serial provisioning (release code, FR-41, FR-43, FR-46). Never prints the key, the Wi-Fi password or the token.
+static char g_line[256];
+static size_t g_line_len = 0;
+
+static void restart_now(const char* why) {
+  Serial.printf("%s, restarting\n", why);
+  Serial.flush();
+  hub_motor_safe_off();                      // M-08: output low before the restart
+  delay(300);
+  ESP.restart();
+}
+
+static void prov_show() {
+  HubProvData d;
+  if (!g_nvs_open || !g_store.read_prov(&d)) { Serial.println("ERR prov show: NVS not open"); return; }
+  char gw[24] = "not set";
+  if (d.has_gw) snprintf(gw, sizeof gw, "%u.%u.%u.%u:%u", d.ip[0], d.ip[1], d.ip[2], d.ip[3], (unsigned)d.port);
+  Serial.printf("PROV role=hub vest=%u key=%s ssid=%s pass=%s gw=%s token=%s hb_s=%lu%s margin_s=%lu%s offline_timeout_s=%lu "
+                "provisioned=%d key_at_boot=%d running=%d\n",
+                (unsigned)d.vest, d.has_key ? "set" : "not set", d.ssid[0] ? d.ssid : "(not set)", d.has_pass ? "set" : "not set", gw,
+                d.has_token ? "set" : "not set", (unsigned long)d.hb_s, d.has_hb ? "" : "(default)", (unsigned long)d.margin_s,
+                d.has_margin ? "" : "(default)", (unsigned long)(2u * d.hb_s + d.margin_s),
+                (int)(ppe_vest_id_valid(d.vest) && d.has_key), (int)g_key_at_boot, (int)g_running);
+  memset(d.key, 0, sizeof d.key);
+}
+
+static void handle_line(const char* line) {
+  static ppe_prov_cmd_t c;                   // static: holds the key briefly, wiped after every command
+  switch (ppe_prov_parse(PPE_PROV_ROLE_HUB, line, &c)) {
+    case PPE_PROV_NOT_MINE:
+#ifdef PPE_TEST_HOOKS
+      if (g_running) run_hook(line);
+      else if (line[0]) Serial.println("ERR the hub is not running: only prov, reset-counter and factory-reset work");
+#else
+      if (line[0]) Serial.println("ERR unknown command (prov show | prov <field> <value> | prov restart | reset-counter <1..5|all> | factory-reset CONFIRM)");
+#endif
+      break;
+    case PPE_PROV_ERROR: Serial.printf("ERR %s (no change)\n", c.err); break;
+    case PPE_PROV_SHOW: prov_show(); break;
+    case PPE_PROV_RESTART: restart_now("OK prov restart"); break;
+    case PPE_PROV_SET: {
+      if (!g_nvs_open || !g_store.write_field(c)) { Serial.printf("ERR NVS write failed for %s\n", ppe_prov_field_name(c.field)); break; }
+      if (ppe_prov_field_secret(c.field)) Serial.printf("OK prov %s set\n", ppe_prov_field_name(c.field));
+      else if (c.field == PPE_F_SSID) Serial.printf("OK prov ssid=%s\n", c.text);
+      else if (c.field == PPE_F_GW) Serial.printf("OK prov gw=%u.%u.%u.%u:%u\n", c.ip[0], c.ip[1], c.ip[2], c.ip[3], (unsigned)c.port);
+      else Serial.printf("OK prov %s=%lu\n", ppe_prov_field_name(c.field), (unsigned long)c.num);
+      if (c.field == PPE_F_KEY) { ppe_prov_wipe(&c); restart_now("OK key stored (B-05c: a new key takes effect after a restart)"); }
+      else if (c.field != PPE_F_SSID && c.field != PPE_F_PASS && c.field != PPE_F_GW && c.field != PPE_F_TOKEN)
+        Serial.println("NOTE the new value applies after a restart (prov restart)");
+      break;
+    }
+    case PPE_PROV_RESET_COUNTER:
+      if (!g_running) { Serial.println("ERR reset-counter: the hub is not running"); break; }
+      if (!hub_reset_counter((uint8_t)c.num)) { Serial.println("ERR reset-counter refused"); break; }
+      if (c.num) Serial.printf("OK reset-counter node=%lu last_counter=0\n", (unsigned long)c.num);
+      else Serial.println("OK reset-counter all last_counter=0");
+      break;
+    case PPE_PROV_FACTORY_RESET:              // B-06: erase everything in the namespace, motor low, restart into B-04
+      // The motor is forced low only once the erase worked (restart_now): a failed erase must not silence an alert.
+      if (!g_nvs_open || !g_store.erase_all()) { Serial.println("ERR factory-reset: NVS erase failed"); break; }
+      restart_now("OK factory-reset: key, Wi-Fi, gateway, token, registry, last_counter and parameters erased");
+      break;
+  }
+  ppe_prov_wipe(&c);
+}
+
+static void poll_serial() {
   while (Serial.available()) {
     char ch = (char)Serial.read();
-    if (ch == '\n') { g_line[g_line_len] = 0; if (g_running) run_hook(g_line); g_line_len = 0; }
+    if (ch == '\r') continue;
+    if (ch == '\n') { g_line[g_line_len] = 0; handle_line(g_line); g_line_len = 0; }
     else if (g_line_len < sizeof g_line - 1) g_line[g_line_len++] = ch;
     else g_line_len = 0;                      // overlong line: drop it
   }
 }
-#endif
 
 void loop() {
-#ifdef PPE_TEST_HOOKS
-  poll_hooks();
-#endif
+  poll_serial();
   if (!g_running) {
     if (millis() - g_last_refuse_print > 5000) {
       g_last_refuse_print = millis();
