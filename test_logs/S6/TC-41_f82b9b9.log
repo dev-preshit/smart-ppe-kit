@@ -1,0 +1,125 @@
+# tc=TC-41
+# sha=f82b9b9
+# date=2026-11-28T08:51:40.183
+# tool=s6_bench.py
+# mode=evidence
+# port=COM3
+# equipment=ESP32-S3 hub on the CH343 port (CDCOnBoot=default), PC USB; SC-01 = tools/provision.py functions; power cycle = USB cable unplugged by the owner (port seen gone and back). Steps 1-3 only (steps 4 and 5 are separate runs)
+# firmware=hub release build (no hooks) of HEAD trees hub=26cb8d70 common=f17ef75b; the hub prints 'FW hub=26cb8d70 common=f17ef75b dirty=0 hooks=0' at boot
+# key=public Appendix A test key only (secrets shown as <hidden>)
+2026-11-28T08:51:40.199 > prov show
+2026-11-28T08:51:40.332 < PROV role=hub vest=0 key=not set ssid=(not set) pass=not set gw=not set token=not set hb_s=360(default) margin_s=60(default) offline_timeout_s=780 provisioned=0 key_at_boot=0 running=1
+2026-11-28T08:51:40.332 # STEP 1 write all fields (key last; the hub restarts after the key, B-05c)
+2026-11-28T08:51:40.333 > prov vest 1
+2026-11-28T08:51:40.457 < OK prov vest=1
+2026-11-28T08:51:40.457 > prov ssid ppe-bench
+2026-11-28T08:51:40.457 < NOTE the new value applies after a restart (prov restart)
+2026-11-28T08:51:40.582 < OK prov ssid=ppe-bench
+2026-11-28T08:51:40.582 > prov pass <hidden>
+2026-11-28T08:51:40.707 < OK prov pass set
+2026-11-28T08:51:40.707 > prov gw 192.168.4.20:8080
+2026-11-28T08:51:40.831 < OK prov gw=192.168.4.20:8080
+2026-11-28T08:51:40.831 > prov token <hidden>
+2026-11-28T08:51:40.954 < OK prov token set
+2026-11-28T08:51:40.954 > prov hb 600
+2026-11-28T08:51:41.078 < OK prov hb=600
+2026-11-28T08:51:41.078 > prov margin 45
+2026-11-28T08:51:41.078 < NOTE the new value applies after a restart (prov restart)
+2026-11-28T08:51:41.202 < OK prov margin=45
+2026-11-28T08:51:41.202 > prov key <hidden>
+2026-11-28T08:51:41.205 < NOTE the new value applies after a restart (prov restart)
+2026-11-28T08:51:41.329 < OK prov key set
+2026-11-28T08:51:43.356 > prov show
+2026-11-28T08:51:43.480 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:51:43.480 # CHECK step1 read-back after the restart: ok (provisioned=1 key_at_boot=1 running=1)
+2026-11-28T08:51:43.480 # STEP 2 power cycle and show (the 'dump' of the test plan = prov show)
+2026-11-28T08:51:43.512 # OWNER ACTION NEEDED: unplug the USB cable of the hub (COM3), count to 5, plug it back in
+2026-11-28T08:51:58.419 # POWER COM3 gone (board unpowered)
+2026-11-28T08:52:06.834 # POWER COM3 back after 8.4 s off
+2026-11-28T08:52:08.835 > prov show
+2026-11-28T08:52:08.973 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:08.973 # CHECK step2 values after the power cycle: ok
+2026-11-28T08:52:08.974 # CHECK firmware line at boot is the HEAD release build: ok
+2026-11-28T08:52:08.974 # STEP 3 out-of-range values, show before and after
+2026-11-28T08:52:08.974 > prov show
+2026-11-28T08:52:09.097 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:09.098 > prov vest 0
+2026-11-28T08:52:09.221 < ERR vest must be 1..254 (no change)
+2026-11-28T08:52:09.221 > prov show
+2026-11-28T08:52:09.361 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:09.361 # CHECK step3 vest_id 0 answer=ERR changed=none -> ok
+2026-11-28T08:52:09.361 > prov show
+2026-11-28T08:52:09.501 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:09.502 > prov vest 255
+2026-11-28T08:52:09.627 < ERR vest must be 1..254 (no change)
+2026-11-28T08:52:09.627 > prov show
+2026-11-28T08:52:09.752 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:09.752 # CHECK step3 vest_id 255 answer=ERR changed=none -> ok
+2026-11-28T08:52:09.752 > prov show
+2026-11-28T08:52:09.891 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:09.891 > prov hb 59
+2026-11-28T08:52:10.000 < ERR hb must be 60..3600 s (no change)
+2026-11-28T08:52:10.000 > prov show
+2026-11-28T08:52:10.125 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:10.125 # CHECK step3 HEARTBEAT_S 59 answer=ERR changed=none -> ok
+2026-11-28T08:52:10.125 > prov show
+2026-11-28T08:52:10.266 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:10.266 > prov hb 3601
+2026-11-28T08:52:10.375 < ERR hb must be 60..3600 s (no change)
+2026-11-28T08:52:10.375 > prov show
+2026-11-28T08:52:10.500 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:10.500 # CHECK step3 HEARTBEAT_S 3601 answer=ERR changed=none -> ok
+2026-11-28T08:52:10.500 > prov show
+2026-11-28T08:52:10.640 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:10.640 > prov margin 301
+2026-11-28T08:52:10.762 < ERR margin must be 0..300 s (no change)
+2026-11-28T08:52:10.762 > prov show
+2026-11-28T08:52:10.886 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:10.886 # CHECK step3 OFFLINE_MARGIN_S 301 answer=ERR changed=none -> ok
+2026-11-28T08:52:10.886 > prov show
+2026-11-28T08:52:11.026 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:11.026 > prov gw 256.1.1.1:8080
+2026-11-28T08:52:11.137 < ERR gw must be a.b.c.d:port (port 1..65535) (no change)
+2026-11-28T08:52:11.137 > prov show
+2026-11-28T08:52:11.276 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:11.276 # CHECK step3 IP 256.1.1.1 answer=ERR changed=none -> ok
+2026-11-28T08:52:11.276 > prov show
+2026-11-28T08:52:11.400 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:11.401 > prov gw 192.168.1:8080
+2026-11-28T08:52:11.526 < ERR gw must be a.b.c.d:port (port 1..65535) (no change)
+2026-11-28T08:52:11.526 > prov show
+2026-11-28T08:52:11.665 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:11.665 # CHECK step3 IP with 3 parts answer=ERR changed=none -> ok
+2026-11-28T08:52:11.665 > prov show
+2026-11-28T08:52:11.806 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:11.806 > prov gw 192.168.1.10
+2026-11-28T08:52:11.931 < ERR gw must be a.b.c.d:port (port 1..65535) (no change)
+2026-11-28T08:52:11.931 > prov show
+2026-11-28T08:52:12.071 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:12.071 # CHECK step3 IP without port answer=ERR changed=none -> ok
+2026-11-28T08:52:12.071 > prov show
+2026-11-28T08:52:12.212 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:12.212 > prov gw 192.168.1.10:0
+2026-11-28T08:52:12.336 < ERR gw must be a.b.c.d:port (port 1..65535) (no change)
+2026-11-28T08:52:12.336 > prov show
+2026-11-28T08:52:12.460 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:12.460 # CHECK step3 port 0 answer=ERR changed=none -> ok
+2026-11-28T08:52:12.460 > prov show
+2026-11-28T08:52:12.600 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:12.600 > prov token <hidden>
+2026-11-28T08:52:12.708 < ERR missing value (no change)
+2026-11-28T08:52:12.708 > prov show
+2026-11-28T08:52:12.847 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:12.847 # CHECK step3 empty token answer=ERR changed=none -> ok
+2026-11-28T08:52:12.847 > prov show
+2026-11-28T08:52:12.987 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:12.987 > prov token <hidden>
+2026-11-28T08:52:13.111 < ERR missing value (no change)
+2026-11-28T08:52:13.111 > prov show
+2026-11-28T08:52:13.252 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:13.253 # CHECK step3 token of blanks answer=ERR changed=none -> ok
+2026-11-28T08:52:13.253 > prov show
+2026-11-28T08:52:13.393 < PROV role=hub vest=1 key=set ssid=ppe-bench pass=set gw=192.168.4.20:8080 token=set hb_s=600 margin_s=45 offline_timeout_s=1245 provisioned=1 key_at_boot=1 running=1
+2026-11-28T08:52:13.393 # CHECK end: configuration equal to the one after the power cycle: ok
+VERDICT PASS TC-41: 23 checks, 0 failed; steps 1-3: all fields persist across a power cycle; 11 out-of-range values each ERR, no change; steps 4-5 not in this run
+# RESULT,PASS,2026-11-28T08:52:13.394,steps 1-3: all fields persist across a power cycle; 11 out-of-range values each ERR, no change; steps 4-5 not in this run
