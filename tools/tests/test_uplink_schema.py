@@ -16,8 +16,9 @@ class UplinkSamples(unittest.TestCase):
         with open(os.path.join(HERE, "..", "schema", "uplink.schema.json"), encoding="utf-8") as f:
             v = Draft202012Validator(json.load(f))
         self.assertTrue(os.path.exists(SAMPLES), "run make test in test/host first")
-        objs = [json.loads(l) for l in open(SAMPLES, encoding="utf-8") if l.strip()]
-        self.assertGreaterEqual(len(objs), 20)
+        with open(SAMPLES, encoding="utf-8") as f:
+            objs = [json.loads(l) for l in f if l.strip()]
+        self.assertGreaterEqual(len(objs), len(TYPES))
         for o in objs:
             errs = list(v.iter_errors(o))
             self.assertEqual(errs, [], "%s: %s" % (o.get("msg_type"), [e.message for e in errs[:3]]))
