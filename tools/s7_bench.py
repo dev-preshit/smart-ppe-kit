@@ -659,7 +659,7 @@ def cmd_beacon(a):
     try:
         r.open_injector()                                  # 5 copies for step 1
         nodes0, wifi0 = dump_nodes(r)
-        ok_wifi = (wifi0 == "CONNECTED") if want_wifi == "connected" else (wifi0 is not None and wifi0 != "CONNECTED")
+        ok_wifi = {"connected": wifi0 == "CONNECTED", "off": wifi0 == "DISABLED"}.get(want_wifi, wifi0 not in (None, "CONNECTED", "DISABLED"))
         r.note("CHECK Wi-Fi state at start: %s (want %s): %s" % (wifi0, want_wifi, "ok" if ok_wifi else "FAIL"))
         if not ok_wifi:
             raise Fail("setup: the hub Wi-Fi state is %s, the run needs Wi-Fi %s" % (wifi0, want_wifi))
@@ -693,7 +693,8 @@ def cmd_beacon(a):
         nodes2, wifi2 = dump_nodes(r)
         acc = nodes2[a.node]["accepted"] - acc0
         wifi_lines = sum(1 for ln in r.cap.lines[m0:] if re.search(r"^WIFI attempt failed", ln))
-        ok_wifi2 = (wifi2 == "CONNECTED") if want_wifi == "connected" else (wifi2 != "CONNECTED" and wifi_lines > 0)
+        ok_wifi2 = {"connected": wifi2 == "CONNECTED", "off": wifi2 == "DISABLED" and wifi_lines == 0}.get(
+            want_wifi, wifi2 not in ("CONNECTED", "DISABLED") and wifi_lines > 0)
         pct = 100.0 * acc / n_pkts
         r.note("RESULT beacon node=%d sent=%d unconfirmed=%d accepted=%d of %d = %.2f %%; Wi-Fi at end %s, failed Wi-Fi attempts "
                "during the beacon %d" % (a.node, sent, unconfirmed, acc, n_pkts, pct, wifi2, wifi_lines))
@@ -1054,7 +1055,7 @@ def main(argv=None):
     p = sub.add_parser("beacon")
     p.add_argument("--tc", required=True, help="TC-20 (Wi-Fi connected) or TC-53b (Wi-Fi association failing)")
     p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
-    p.add_argument("--wifi", choices=("connected", "failing"), required=True)
+    p.add_argument("--wifi", choices=("connected", "failing", "off"), required=True, help="off: hub without Wi-Fi settings (uplink DISABLED)")
     p.add_argument("--node", type=int, default=3); p.add_argument("--minutes", type=float, default=60.0)
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_beacon)
