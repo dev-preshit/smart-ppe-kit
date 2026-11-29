@@ -522,7 +522,9 @@ def cmd_tc46rel(a):
         seg = text_after(r.path, 1)
         me = mo.motor_edges(seg)
         pat_ok, pat = mo.key_pattern(me)
-        noise = mo.noisy(seg)
+        # motor channel only: on the RELEASE build hub GPIO 6 (marker) is never set up (pinMode is under
+        # PPE_TEST_HOOKS in hub_motor_out.cpp), so the marker input floats; 2026-11-29 it showed ~5800 noise pairs / 10 s
+        noise = [x for x in mo.noisy(seg) if x[0] == 0]
         ok = pat_ok and not noise
         checks.append(ok)
         r.note("CHECK step 3 KEY_FAULT pattern (%d edges): %s%s: %s" % (len(me), pat, ("; " + mo.noise_msg(noise)) if noise else "",
