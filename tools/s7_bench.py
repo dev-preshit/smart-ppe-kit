@@ -14,6 +14,7 @@ test key, the Wi-Fi network, gw = this PC's LAN IP and --port, and the same toke
   py tools/s7_bench.py tc50  --hub COM3 --inj COM8 --token-file ...                  # mixed events, lost response, hub reset, ~8 min
   py tools/s7_bench.py tc46rel --hub COM3 --rec COM8 [--inj COM4]                   # release hub factory reset (TC-46-rel)
   py tools/s7_bench.py tc52  --hub COM3 --inj COM8 --token-file ... --outage stub|ap --events 60|120   # 30 min outage, ~35 min
+  py tools/s7_bench.py result --tc TC-54 --result PASS [--sha 666de79]                 # one summary_s7.csv row from the log
 Add --rehearsal for a trial (log under test_logs/scratch, "not evidence").
 """
 import argparse
@@ -562,6 +563,58 @@ def cmd_tc46rel_pkt(a):
         return r.close("FAIL", str(e))
 
 
+RE_VERDICT = re.compile(r"(?:^|\| )VERDICT (PASS|FAIL|BLOCKED|INCOMPLETE)\b")
+REANALYZE = {   # TC -> s7_check argv builder (log, gateway log); the driver ran the same analyzer
+    "TC-54": lambda log, gw: ["tc54", "--gateway", gw],
+    "TC-50": lambda log, gw: ["tc50", "--serial", log, "--gateway", gw, "--events", "50", "--boots", "2"],
+}
+
+
+def cmd_result(a, root=None):
+    """Record one summary_s7.csv row from an evidence log (RULES: never a PASS before a real PASS).
+    The row names the sha of the run (--sha, default HEAD). A run older than HEAD is accepted only if its firmware
+    identity (log header) equals HEAD's, so the commits since touched no firmware."""
+    import s5_build
+    base = os.path.join(root, "test_logs") if root else None
+    sha = a.sha or logger.git_sha7()
+    path = logger.log_path(a.tc, sprint=SPRINT, sha=sha, root=base)
+    if not os.path.exists(path):
+        print("ERROR: no evidence log %s" % path)
+        return 2
+    with open(path, encoding="utf-8", errors="replace") as f:
+        text = f.read()
+    if re.search(r"(?m)^# RESULT,", text):
+        print("ERROR: this log already has a recorded result: refused")
+        return 2
+    if not re.search(r"(?m)^# sha=%s$" % re.escape(sha), text) or re.search(r"(?m)^# mode=rehearsal", text):
+        print("ERROR: the log header is not an evidence run at %s: refused" % sha)
+        return 2
+    vs = [m.group(1) for m in (RE_VERDICT.search(l) for l in text.splitlines()) if m]
+    if not vs or vs[-1] != a.result:
+        print("ERROR: the log's VERDICT (%s) does not match the requested result %s: refused" % (vs[-1] if vs else "none", a.result))
+        return 2
+    if sha != logger.git_sha7():
+        fw = re.search(r"(?m)^# .*hub=([0-9a-f]{8}) common=([0-9a-f]{8})", text)
+        want = s5_build.fmt(s5_build.fw_identity()).split(" dirty")[0]
+        if not fw or "hub=%s common=%s" % fw.groups() != want:
+            print("ERROR: the run's firmware (%s) is not HEAD's (%s): re-run at HEAD" % (fw.group(0)[2:] if fw else "unknown", want))
+            return 2
+    if a.result == "PASS" and a.tc in REANALYZE:
+        gw = path[:-4] + ".gw.jsonl"
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = s7_check.main(REANALYZE[a.tc](path, gw))
+        if rc != 0:
+            print("ERROR: the analyzer no longer says PASS on this log: refused")
+            return 2
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        f.write("# RESULT,%s,%s,%s\n" % (a.result, logger.now_iso(), a.note or ""))
+    logger.append_summary(a.tc, a.result, sprint=SPRINT, sha=sha, root=base)
+    print("recorded %s %s at %s" % (a.tc, a.result, sha))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -587,6 +640,10 @@ def main(argv=None):
     p.add_argument("--events", type=int, required=True, help="60 (all delivered) or 120 (dropped = generated - superseded - 100)")
     p.add_argument("--minutes", type=float, default=30.0)
     p.set_defaults(fn=cmd_tc52)
+    p = sub.add_parser("result")
+    p.add_argument("--tc", required=True); p.add_argument("--result", required=True, choices=("PASS", "FAIL", "BLOCKED", "INCOMPLETE"))
+    p.add_argument("--sha", help="sha7 of the run (default HEAD)"); p.add_argument("--note")
+    p.set_defaults(fn=cmd_result)
     a = ap.parse_args(argv)
     try:
         return a.fn(a)
