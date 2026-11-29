@@ -12,6 +12,7 @@ test key, the Wi-Fi network, gw = this PC's LAN IP and --port, and the same toke
   py tools/s7_bench.py tc54  --hub COM3 --token-file ...                             # ~12.5 min, no injector
   py tools/s7_bench.py tc76  --hub COM3 --inj COM8 --token-file ...                  # 50 packets ~2.5 s apart, ~3 min
   py tools/s7_bench.py tc50  --hub COM3 --inj COM8 --token-file ...                  # mixed events, lost response, hub reset, ~8 min
+  py tools/s7_bench.py tc46rel --hub COM3 --rec COM8 [--inj COM4]                   # release hub factory reset (TC-46-rel)
   py tools/s7_bench.py tc52  --hub COM3 --inj COM8 --token-file ... --outage stub|ap --events 60|120   # 30 min outage, ~35 min
 Add --rehearsal for a trial (log under test_logs/scratch, "not evidence").
 """
@@ -48,9 +49,10 @@ def tree_dirty():
 class Run:
     """Stub + hub capture (+ injector) for one TC. Closing writes the VERDICT note."""
 
-    def __init__(self, a, tc, extra=()):
+    def __init__(self, a, tc, extra=(), release=False, stub=True):
         import s5_bench
-        self.a, self.tc = a, tc
+        import s5_build
+        self.a, self.tc, self.release = a, tc, release
         sprint = "scratch" if a.rehearsal else SPRINT
         self.path = logger.log_path(tc, sprint=sprint)
         self.gw_path = self.path[:-4] + ".gw.jsonl"
@@ -60,27 +62,52 @@ class Run:
         if not a.rehearsal and tree_dirty():
             raise Fail("tracked files are modified: commit before an evidence run (HEAD sha names the log)")
         self.sha = logger.git_sha7()
-        fw = s5_bench.fw_check(a.hub)                       # exits before any log on a mismatch
-        v = gws.load_validator()
-        if v is None and not a.rehearsal:
-            raise Fail("jsonschema is not installed: the stub cannot validate (TC-51), evidence refused")
-        token = gws.read_token(a.token_file) if a.token_file else None
-        if token is None and not a.rehearsal:
-            raise Fail("--token-file is required for evidence (the token check is part of SC-05)")
-        self.state = gws.State(token=token, validator=v)
-        os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        self.srv = gws.make_server("0.0.0.0", a.port, self.gw_path, self.state)
-        self.srv_t = threading.Thread(target=self.srv.serve_forever, daemon=True)
-        self.srv_t.start()
+        self.ident = s5_build.fw_identity()
+        if release:   # a release hub has no dump: the FW line is judged at the boot after an RTS reset (check_release_fw)
+            fw = "fw_check=at boot (release build, expected FW %s hooks=0)" % s5_build.fmt(self.ident)
+        else:
+            fw = s5_bench.fw_check(a.hub)                   # exits before any log on a mismatch
+        self.srv = None
+        self.state = gws.State()
+        token, v = None, None
+        if stub:
+            v = gws.load_validator()
+            if v is None and not a.rehearsal:
+                raise Fail("jsonschema is not installed: the stub cannot validate (TC-51), evidence refused")
+            token = gws.read_token(a.token_file) if a.token_file else None
+            if token is None and not a.rehearsal:
+                raise Fail("--token-file is required for evidence (the token check is part of SC-05)")
+            self.state = gws.State(token=token, validator=v)
+            os.makedirs(os.path.dirname(self.path), exist_ok=True)
+            self.srv = gws.make_server("0.0.0.0", a.port, self.gw_path, self.state)
+            self.srv_t = threading.Thread(target=self.srv.serve_forever, daemon=True)
+            self.srv_t.start()
         header = [h for h in logger.header_lines(tc, False) if not h.startswith("tool=")]
-        header += ["tool=s7_bench.py (capture through tools/logger.py, gateway stub in process)",
-                   "mode=%s" % ("rehearsal (not evidence)" if a.rehearsal else "evidence"), EQUIPMENT, fw,
-                   "gateway_log=%s" % os.path.basename(self.gw_path), "stub_port=%d token=%s schema=%s" %
-                   (a.port, "checked" if token else "unchecked", "on" if v else "unchecked")] + list(extra)
+        header += ["tool=s7_bench.py (capture through tools/logger.py%s)" % (", gateway stub in process" if stub else ""),
+                   "mode=%s" % ("rehearsal (not evidence)" if a.rehearsal else "evidence"), EQUIPMENT, fw]
+        if stub:
+            header += ["gateway_log=%s" % os.path.basename(self.gw_path), "stub_port=%d token=%s schema=%s" %
+                       (a.port, "checked" if token else "unchecked", "on" if v else "unchecked")]
+        header += list(extra)
         self.cap = logger.Capture(a.hub, 115200, self.path, header)
         self.inj = None
         print("log:", self.path)
-        print("gateway log:", self.gw_path)
+        if stub:
+            print("gateway log:", self.gw_path)
+
+    def check_release_fw(self):
+        """RTS reset, then the boot FW line must be HEAD's identity with dirty=0 hooks=0."""
+        import s5_build
+        m = self.mark()
+        self.usb_reset()
+        line, _ = self.wait_line(r"FW hub=", m, 15)
+        want = "FW %s hooks=0" % s5_build.fmt(self.ident)
+        ok = bool(line) and want in line and not self.ident[2]
+        self.note("CHECK firmware line at boot is the HEAD release build (%s): %s" % (want, "ok" if ok else "FAIL (seen: %s)" % line))
+        if not ok:
+            raise Fail("the hub does not run the HEAD release build")
+        if self.wait_line(r"^HUB running=", m, 15)[0] is None:
+            raise Fail("no 'HUB running=' line after the boot")
 
     # ---- helpers
     def note(self, text):
@@ -195,8 +222,9 @@ class Run:
         self.cap.close()
         if self.inj:
             self.inj.s.close()
-        self.srv.shutdown()
-        self.srv.server_close()
+        if self.srv:
+            self.srv.shutdown()
+            self.srv.server_close()
         if self.a.rehearsal:
             print("(rehearsal: not evidence, no row)")
         return {"PASS": 0, "FAIL": 1}.get(verdict, 3)
@@ -399,6 +427,141 @@ def cmd_tc52(a):
         return r.close("FAIL", str(e))
 
 
+def prov_show(r):
+    import provision as pv
+    line = r.command("prov show", r"^PROV role=hub")
+    return pv.parse_show(line)
+
+
+def text_after(path, marker_count):
+    """The log text after the marker_count-th 'TX RESET' line (the recorder edge buffer restarts there)."""
+    text = open(path, encoding="utf-8", errors="replace").read()
+    parts = re.split(r"(?m)^.*\| TX RESET\s*$", text)
+    return parts[marker_count] if len(parts) > marker_count else ""
+
+
+def reprovision_test_key(r):
+    """prov vest 1, then the public test key (the hub restarts after the key, B-05c). The key line is not echoed."""
+    import provision as pv
+    r.command("prov vest 1", r"^OK prov vest=1")
+    m = r.mark()
+    r.cap.note("TX prov key <hidden: public Appendix A test key>")
+    r.cap.ser.write(("prov key %s\n" % pv.TEST_KEY_HEX).encode())
+    if r.wait_line(r"^OK key stored", m, 5)[0] is None:
+        raise Fail("no 'OK key stored' answer")
+    if r.wait_line(r"^HUB running=1", m, 20)[0] is None:
+        raise Fail("the hub did not come back running after the key")
+    return m
+
+
+def packet_part(r, checks):
+    r.open_injector()
+    m = r.mark()
+    r.send(1, 10, 1, FLAG_EV)                                    # registry erased: L = 0, counter 10 is new
+    line, _ = r.wait_line(r"MSG msg_type=PACKET vest_id=1 node_id=1 .*counter=10 ", m, 8)
+    ok = line is not None
+    checks.append(ok)
+    r.note("CHECK packet from node 1 accepted after re-provisioning (MSG PACKET counter=10): %s" % ("ok" if ok else "FAIL"))
+
+
+def cmd_tc46rel(a):
+    """TC-46-rel (DECISIONS 2026-11-28 S6 close B) = TC-46 steps 1, 3, 4 on the hub RELEASE build."""
+    import s5_motor as mo
+    keys = ("vest", "key", "ssid", "pass", "gw", "token", "hb_s", "margin_s")
+    r = Run(a, "TC-46-rel", ["recorder=%s (tools/edge_recorder, D8: GPIO 4 <- hub GPIO 5, GND common); injector=%s" % (a.rec, a.inj or "none"),
+                             "plan: release FW check; factory-reset (refused, prov show unchanged); factory-reset CONFIRM "
+                             "(restart, HUB_FAULT NO_KEY <= 2 s, KEY_FAULT pattern); re-provision vest 1 + test key "
+                             "(no NO_KEY, no motor edges, packet accepted)"], release=True, stub=False)
+    rec = logger.Capture(a.rec, 115200, r.path, None)
+    checks = []
+    try:
+        time.sleep(0.5)
+        rec.send("PING")
+        if not rec.wait_for(lambda l: l.strip() == "PONG", 3):
+            raise Fail("setup: the recorder does not answer PING")
+        r.check_release_fw()
+        show0 = prov_show(r)
+        if show0.get("key") != "set":
+            raise Fail("setup: the hub must be provisioned (key set) before TC-46-rel")
+        r.note("STEP 1 factory-reset without CONFIRM")
+        ans = r.command("factory-reset", r"^(OK|ERR) ")
+        show1 = prov_show(r)
+        ok = ans.startswith("ERR") and all(show0.get(k) == show1.get(k) for k in keys)
+        checks.append(ok)
+        r.note("CHECK step 1: answer '%s', prov show unchanged: %s" % (ans, "ok" if ok else "FAIL"))
+        r.note("STEP 3 factory-reset CONFIRM")
+        rec.send("RESET")
+        if not rec.wait_for(lambda l: l.strip() == "READY", 3):
+            raise Fail("setup: the recorder did not answer RESET")
+        m = r.mark()
+        r.cap.send("factory-reset CONFIRM")
+        okl, _ = r.wait_line(r"^OK factory-reset", m, 4)
+        fault, _ = r.wait_line(r"MSG msg_type=HUB_FAULT vest_id=\d+ code=NO_KEY t_ms=\d+", m, 25)
+        time.sleep(16.0)                                         # >= 5 KEY_FAULT periods (2.3 s)
+        t_ms = int(re.search(r"t_ms=(\d+)", fault).group(1)) if fault else None
+        ok = okl is not None and fault is not None and t_ms <= 2000
+        checks.append(ok)
+        r.note("CHECK step 3: %s; HUB_FAULT NO_KEY %s: %s" % (okl or "no OK", ("%d ms after boot (limit 2000)" % t_ms) if fault else "MISSING",
+                                                            "ok" if ok else "FAIL"))
+        show2 = prov_show(r)
+        ok = show2.get("key") == "not" and show2.get("vest") == "0" and show2.get("pass") == "not" and show2.get("token") == "not" \
+            and "(default)" in show2.get("hb_s", "") and "(default)" in show2.get("margin_s", "")
+        checks.append(ok)
+        r.note("CHECK step 3: prov show erased %s: %s" % ({k: show2.get(k) for k in keys}, "ok" if ok else "FAIL"))
+        rec.send("STAT")
+        time.sleep(0.5)
+        seg = text_after(r.path, 1)
+        me = mo.motor_edges(seg)
+        pat_ok, pat = mo.key_pattern(me)
+        noise = mo.noisy(seg)
+        ok = pat_ok and not noise
+        checks.append(ok)
+        r.note("CHECK step 3 KEY_FAULT pattern (%d edges): %s%s: %s" % (len(me), pat, ("; " + mo.noise_msg(noise)) if noise else "",
+                                                                       "ok" if ok else "FAIL"))
+        r.note("STEP 4 re-provision vest 1 + test key")
+        rec.send("RESET")
+        if not rec.wait_for(lambda l: l.strip() == "READY", 3):
+            raise Fail("setup: the recorder did not answer RESET")
+        m = reprovision_test_key(r)
+        time.sleep(12.0)
+        nokey = any(re.search(r"code=NO_KEY", ln) for ln in r.cap.lines[m:])
+        show3 = prov_show(r)
+        rec.send("STAT")
+        time.sleep(0.5)
+        me = mo.motor_edges(text_after(r.path, 2))
+        ok = not nokey and show3.get("key_at_boot") == "1" and show3.get("provisioned") == "1" and len(me) == 0
+        checks.append(ok)
+        r.note("CHECK step 4: NO_KEY after the restart: %s; key_at_boot=%s provisioned=%s; motor edges in 12 s: %d (0 = no KEY_FAULT): %s"
+               % (nokey, show3.get("key_at_boot"), show3.get("provisioned"), len(me), "ok" if ok else "FAIL"))
+        if a.inj:
+            packet_part(r, checks)
+        rec.close()
+        if not all(checks):
+            return r.close("FAIL", "checks %s" % checks)
+        if not a.inj:
+            return r.close("INCOMPLETE", "steps 1, 3, 4 ok without the packet check (run tc46rel-pkt with the injector)")
+        return r.close("PASS", "release hub: refused without CONFIRM; CONFIRM -> NO_KEY + KEY_FAULT; re-provisioned -> no KEY_FAULT, packet accepted")
+    except Fail as e:
+        rec.close()
+        return r.close("FAIL", str(e))
+
+
+def cmd_tc46rel_pkt(a):
+    """The packet part of TC-46-rel step 4 alone (hub + injector), after a tc46rel run left the hub re-provisioned."""
+    r = Run(a, "TC-46-rel-pkt", ["plan: release FW check, prov show provisioned, one packet from node 1 counter 10 accepted"], release=True, stub=False)
+    checks = []
+    try:
+        r.check_release_fw()
+        sh = prov_show(r)
+        ok = sh.get("provisioned") == "1" and sh.get("key_at_boot") == "1"
+        checks.append(ok)
+        r.note("CHECK provisioned=%s key_at_boot=%s: %s" % (sh.get("provisioned"), sh.get("key_at_boot"), "ok" if ok else "FAIL"))
+        packet_part(r, checks)
+        return r.close("PASS" if all(checks) else "FAIL", "packet part of TC-46-rel step 4")
+    except Fail as e:
+        return r.close("FAIL", str(e))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -411,6 +574,12 @@ def main(argv=None):
         p.add_argument("--token-file")
         p.add_argument("--rehearsal", action="store_true")
         p.set_defaults(fn=fn)
+    p = sub.add_parser("tc46rel")
+    p.add_argument("--hub", required=True); p.add_argument("--rec", required=True); p.add_argument("--inj")
+    p.add_argument("--rehearsal", action="store_true"); p.set_defaults(fn=cmd_tc46rel)
+    p = sub.add_parser("tc46rel-pkt")
+    p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
+    p.add_argument("--rehearsal", action="store_true"); p.set_defaults(fn=cmd_tc46rel_pkt)
     p = sub.add_parser("tc52")
     p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
