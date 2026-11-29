@@ -1,0 +1,455 @@
+# tc=TC-32
+# sha=fdec9f5
+# date=2026-11-30T01:22:59.184
+# tool=s7_bench.py (capture through tools/logger.py, gateway stub in process)
+# mode=evidence
+# equipment: EQ-09 = this PC (gateway stub in the driver process); EQ-06 = spare ESP32-C3 with tools/injector; hub reset by the USB RTS line (A-37)
+# fw_check=ok hub=b495c3f8 common=f17ef75b
+# gateway_log=TC-32_fdec9f5.gw.jsonl
+# stub_port=8080 token=checked schema=on
+# plan: 117 crafted packets via the hub inject hook (10 bad length, 7 version, 12 vest, 9 node, 15 HMAC, 6 state, 20 dup, 8 replay, 30 accepted on node 2); dump deltas = the injected numbers (rx_total and drop_len also count room traffic: >= 117 and >= 10); S7: next HUB_STATUS diag = dump right after it
+2026-11-30T01:22:59.186 | STEP reset the hub by the USB RTS line
+2026-11-30T01:22:59.430 | ESP-ROM:esp32s3-20210327
+2026-11-30T01:22:59.430 | Build:Mar 27 2021
+2026-11-30T01:22:59.430 | rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-11-30T01:22:59.430 | SPIWP:0xee
+2026-11-30T01:22:59.430 | mode:DIO, clock div:1
+2026-11-30T01:22:59.430 | load:0x3fce2820,len:0x10cc
+2026-11-30T01:22:59.430 | load:0x403c8700,len:0xc2c
+2026-11-30T01:22:59.430 | load:0x403cb700,len:0x30b0
+2026-11-30T01:22:59.430 | entry 0x403c88b8
+2026-11-30T01:22:59.903 | 
+2026-11-30T01:22:59.903 | HUB boot (S3 receive path)
+2026-11-30T01:22:59.903 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T01:22:59.903 | BOOT reset_reason=1
+2026-11-30T01:22:59.903 | BOOT registry_ok=1 accept_enabled=1 vest=0x01
+2026-11-30T01:22:59.903 | BOOT node 1 last_counter=1005 state=UNKNOWN
+2026-11-30T01:22:59.903 | BOOT node 2 last_counter=2461 state=UNKNOWN
+2026-11-30T01:22:59.963 | BOOT node 3 last_counter=2831 state=UNKNOWN
+2026-11-30T01:22:59.963 | BOOT node 4 last_counter=2444 state=UNKNOWN
+2026-11-30T01:22:59.963 | BOOT node 5 last_counter=2445 state=UNKNOWN
+2026-11-30T01:22:59.963 | MSG msg_type=HUB_BOOT vest_id=1 reset_reason=1 fw=s5-hub-logic t_ms=376 hub_seq=0
+2026-11-30T01:22:59.963 | BOOT scan started=1 interval=100 ms window=100 ms
+2026-11-30T01:23:00.087 | BOOT params heartbeat_s=360 margin_s=60 applied
+2026-11-30T01:23:00.087 | HUB running=1
+2026-11-30T01:23:00.087 | UPLINK start wifi=on ssid=virappan gw=192.168.29.208:8080 token=set t_ms=437
+2026-11-30T01:23:00.087 | WIFI connecting t_ms=440
+2026-11-30T01:23:03.611 | WIFI connected ip=192.168.29.40 rssi=-69 t_ms=3960
+2026-11-30T01:23:04.025 | STEP boot epoch 1 at the gateway
+2026-11-30T01:23:04.025 | TX dump
+2026-11-30T01:23:04.050 | UPL ok seq=0 type=HUB_BOOT code=200 took_ms=535 fill=0 t_ms=4495
+2026-11-30T01:23:04.050 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T01:23:04.050 | DUMP begin t_ms=4496
+2026-11-30T01:23:04.072 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T01:23:04.072 | DUMP global rx_total=51 drop_len=51 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T01:23:04.072 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=51 (=rx_total+queue_full)
+2026-11-30T01:23:04.094 | DUMP node=1 state=UNKNOWN last_counter=1005 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:23:04.094 | DUMP node=2 state=UNKNOWN last_counter=2461 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:23:04.117 | DUMP node=3 state=UNKNOWN last_counter=2831 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:23:04.117 | DUMP node=4 state=UNKNOWN last_counter=2444 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:23:04.139 | DUMP node=5 state=UNKNOWN last_counter=2445 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:23:04.139 | DUMP persist pending=0 writes=0 write_fails=0 dropped=0 last_us=0 max_us=0 avg_us=0
+2026-11-30T01:23:04.264 | DUMP proc count=51 last_us=167 max_us=167 avg_us=65 over_10ms=0
+2026-11-30T01:23:04.264 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T01:23:04.264 | DUMP end
+2026-11-30T01:23:04.264 | UPLINK fill=0 head_seq=0 next_seq=1 dropped=0 superseded=0 in_flight=0 wifi=CONNECTED retry_backoff_ms=1000 posts=1 post_fails=0 t_ms=4608
+2026-11-30T01:23:04.277 | STEP inject 117 packets
+2026-11-30T01:23:04.278 | TX inject 14ffffff600102015a860d000088c0069786945f45
+2026-11-30T01:23:04.308 | TX inject 14ffffff600102015a870d0000f1323c5f1f76994e
+2026-11-30T01:23:04.322 | ACC t_ms=4760 t_us=4761064 node=2 ctr=3462 state=1 batt=90 flags=0x60 missed=1000 prev=UNKNOWN now=WORN
+2026-11-30T01:23:04.322 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3462 t_ms=4760 hub_seq=1
+2026-11-30T01:23:04.322 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.340 | TX inject 14ffffff600102015a880d0000f801649e99a0fa2e
+2026-11-30T01:23:04.355 | ACC t_ms=4783 t_us=4784087 node=2 ctr=3463 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.355 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3463 t_ms=4783 hub_seq=2
+2026-11-30T01:23:04.355 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.371 | TX inject 14ffffff600102015a890d00007a891d0b6cedfe2d
+2026-11-30T01:23:04.388 | ACC t_ms=4816 t_us=4817017 node=2 ctr=3464 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.388 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3464 t_ms=4816 hub_seq=3
+2026-11-30T01:23:04.388 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.401 | TX inject 14ffffff600102015a8a0d0000dd826b5c74c76521
+2026-11-30T01:23:04.421 | ACC t_ms=4849 t_us=4850079 node=2 ctr=3465 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.421 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3465 t_ms=4849 hub_seq=4
+2026-11-30T01:23:04.421 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.432 | TX inject 14ffffff600102015a8b0d0000925f3f9243688db5
+2026-11-30T01:23:04.445 | ACC t_ms=4882 t_us=4883026 node=2 ctr=3466 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.445 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3466 t_ms=4882 hub_seq=5
+2026-11-30T01:23:04.445 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.463 | TX inject 14ffffff600102015a8c0d00003fb71b6a9a7db623
+2026-11-30T01:23:04.478 | ACC t_ms=4906 t_us=4907073 node=2 ctr=3467 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.478 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3467 t_ms=4906 hub_seq=6
+2026-11-30T01:23:04.479 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.494 | TX inject 14ffffff600102015a8d0d00008642ed05e1318c6e
+2026-11-30T01:23:04.511 | ACC t_ms=4939 t_us=4940430 node=2 ctr=3468 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.511 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3468 t_ms=4939 hub_seq=7
+2026-11-30T01:23:04.511 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.524 | TX inject 14ffffff600102015a8e0d0000626fda250538080a
+2026-11-30T01:23:04.544 | ACC t_ms=4972 t_us=4973032 node=2 ctr=3469 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.544 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3469 t_ms=4972 hub_seq=8
+2026-11-30T01:23:04.544 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.555 | TX inject 14ffffff600102015a8f0d0000bb0465c3bb0c923a
+2026-11-30T01:23:04.583 | ACC t_ms=5005 t_us=5006086 node=2 ctr=3470 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.583 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3470 t_ms=5005 hub_seq=9
+2026-11-30T01:23:04.583 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.586 | TX inject 14ffffff600102015a900d0000d4c559e9af104ce9
+2026-11-30T01:23:04.606 | ACC t_ms=5038 t_us=5039040 node=2 ctr=3471 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.606 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3471 t_ms=5038 hub_seq=10
+2026-11-30T01:23:04.606 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.617 | TX inject 14ffffff600102015a910d0000e70922ca33297f32
+2026-11-30T01:23:04.639 | ACC t_ms=5061 t_us=5062060 node=2 ctr=3472 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.639 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3472 t_ms=5061 hub_seq=11
+2026-11-30T01:23:04.639 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.647 | TX inject 14ffffff600102015a920d0000bbdb9809d7a45eb4
+2026-11-30T01:23:04.672 | ACC t_ms=5094 t_us=5095032 node=2 ctr=3473 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.672 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3473 t_ms=5094 hub_seq=12
+2026-11-30T01:23:04.672 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.678 | TX inject 14ffffff600102015a930d0000f5576db8608a65fd
+2026-11-30T01:23:04.705 | ACC t_ms=5127 t_us=5128018 node=2 ctr=3474 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.705 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3474 t_ms=5127 hub_seq=13
+2026-11-30T01:23:04.705 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.709 | TX inject 14ffffff600102015a940d000078dc0b011404d956
+2026-11-30T01:23:04.728 | ACC t_ms=5160 t_us=5161093 node=2 ctr=3475 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.728 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3475 t_ms=5160 hub_seq=14
+2026-11-30T01:23:04.728 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.728 | ACC t_ms=5183 t_us=5184048 node=2 ctr=3476 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.740 | TX inject 14ffffff600102015a950d0000ac6536bb362d5865
+2026-11-30T01:23:04.761 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3476 t_ms=5183 hub_seq=15
+2026-11-30T01:23:04.761 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.761 | ACC t_ms=5216 t_us=5217061 node=2 ctr=3477 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.771 | TX inject 14ffffff600102015a960d0000a05fe4bd474c2cf2
+2026-11-30T01:23:04.794 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3477 t_ms=5216 hub_seq=16
+2026-11-30T01:23:04.794 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.794 | ACC t_ms=5249 t_us=5250065 node=2 ctr=3478 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.802 | TX inject 14ffffff600102015a970d0000501a9a2ca52b0a95
+2026-11-30T01:23:04.827 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3478 t_ms=5249 hub_seq=17
+2026-11-30T01:23:04.827 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.827 | ACC t_ms=5282 t_us=5283050 node=2 ctr=3479 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.832 | TX inject 14ffffff600102015a980d000021e770124a95914e
+2026-11-30T01:23:04.863 | TX inject 14ffffff600102015a990d00005c95d178015e7054
+2026-11-30T01:23:04.865 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3479 t_ms=5282 hub_seq=18
+2026-11-30T01:23:04.865 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.865 | ACC t_ms=5315 t_us=5316070 node=2 ctr=3480 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.888 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3480 t_ms=5315 hub_seq=19
+2026-11-30T01:23:04.888 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.888 | ACC t_ms=5338 t_us=5339042 node=2 ctr=3481 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.894 | TX inject 14ffffff600102015a9a0d0000068fc1dc6e9dbe13
+2026-11-30T01:23:04.921 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3481 t_ms=5338 hub_seq=20
+2026-11-30T01:23:04.921 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.921 | ACC t_ms=5371 t_us=5372062 node=2 ctr=3482 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.924 | TX inject 14ffffff600102015a9b0d000058d49e77c99b3639
+2026-11-30T01:23:04.954 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3482 t_ms=5371 hub_seq=21
+2026-11-30T01:23:04.954 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.954 | ACC t_ms=5404 t_us=5405008 node=2 ctr=3483 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:04.955 | TX inject 14ffffff600102015a9c0d0000b0ec1e39e5257956
+2026-11-30T01:23:04.985 | TX inject 14ffffff600102015a9d0d00000e9ac5658768c0dd
+2026-11-30T01:23:04.987 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3483 t_ms=5404 hub_seq=22
+2026-11-30T01:23:04.987 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:04.987 | ACC t_ms=5437 t_us=5438052 node=2 ctr=3484 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:05.010 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3484 t_ms=5437 hub_seq=23
+2026-11-30T01:23:05.010 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.011 | ACC t_ms=5460 t_us=5461080 node=2 ctr=3485 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:05.016 | TX inject 14ffffff600102015a9e0d0000d64ea6258620f203
+2026-11-30T01:23:05.038 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3485 t_ms=5460 hub_seq=24
+2026-11-30T01:23:05.038 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.038 | UPL ok seq=1 type=PACKET code=200 took_ms=703 fill=23 t_ms=5478
+2026-11-30T01:23:05.038 | ACC t_ms=5493 t_us=5494062 node=2 ctr=3486 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:05.047 | TX inject 14ffffff600102015a9f0d00005e6a746ca516b68a
+2026-11-30T01:23:05.071 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3486 t_ms=5493 hub_seq=25
+2026-11-30T01:23:05.071 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.071 | ACC t_ms=5526 t_us=5527069 node=2 ctr=3487 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:05.078 | TX inject 14ffffff600102015aa00d0000135b4c93eda5e69c
+2026-11-30T01:23:05.104 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3487 t_ms=5526 hub_seq=26
+2026-11-30T01:23:05.104 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.105 | ACC t_ms=5559 t_us=5560371 node=2 ctr=3488 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:05.109 | TX inject 14ffffff600102015aa10d0000513ce3060e13ad68
+2026-11-30T01:23:05.127 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3488 t_ms=5559 hub_seq=27
+2026-11-30T01:23:05.127 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.127 | ACC t_ms=5582 t_us=5583060 node=2 ctr=3489 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:05.139 | TX inject 14ffffff600102015aa20d000062fa13374e9ae41f
+2026-11-30T01:23:05.165 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3489 t_ms=5582 hub_seq=28
+2026-11-30T01:23:05.165 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.165 | ACC t_ms=5615 t_us=5616142 node=2 ctr=3490 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:05.170 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.198 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3490 t_ms=5615 hub_seq=29
+2026-11-30T01:23:05.198 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.198 | ACC t_ms=5648 t_us=5649031 node=2 ctr=3491 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T01:23:05.201 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.232 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.263 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.293 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.324 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.342 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=3491 t_ms=5648 hub_seq=30
+2026-11-30T01:23:05.342 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.342 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.342 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.342 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.342 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.355 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.386 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.417 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.448 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.478 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.509 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.540 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.571 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.602 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.613 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.613 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.613 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.613 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.613 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.613 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.613 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.613 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.613 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.633 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.664 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.694 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.725 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.755 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.786 | TX inject 14ffffff600102015aa30d000019a0e9123f333158
+2026-11-30T01:23:05.817 | TX inject 14ffffff600102015a860d000088c0069786945f45
+2026-11-30T01:23:05.835 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.835 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.835 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.835 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.835 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.835 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.835 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.835 | ANOMALY t_ms=6296 node=2 received=3462 last=3491
+2026-11-30T01:23:05.848 | TX inject 14ffffff600102015a870d0000f1323c5f1f76994e
+2026-11-30T01:23:05.878 | TX inject 14ffffff600102015a880d0000f801649e99a0fa2e
+2026-11-30T01:23:05.909 | TX inject 14ffffff600102015a890d00007a891d0b6cedfe2d
+2026-11-30T01:23:05.928 | MSG msg_type=COUNTER_ANOMALY vest_id=1 node_id=2 received_counter=3462 last_counter=3491 t_ms=6296 hub_seq=31
+2026-11-30T01:23:05.928 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.928 | UPL ok seq=2 type=PACKET code=200 took_ms=824 fill=29 t_ms=6302
+2026-11-30T01:23:05.928 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.928 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:05.940 | TX inject 14ffffff600102015a8a0d0000dd826b5c74c76521
+2026-11-30T01:23:05.970 | TX inject 14ffffff600102015a8b0d0000925f3f9243688db5
+2026-11-30T01:23:06.001 | TX inject 14ffffff600102015a8c0d00003fb71b6a9a7db623
+2026-11-30T01:23:06.032 | TX inject 14ffffff600102015a8d0d00008642ed05e1318c6e
+2026-11-30T01:23:06.063 | TX inject 14ffffff600102015a860d000088c0069786945f
+2026-11-30T01:23:06.094 | TX inject 14ffffff600102015a860d000088c0069786945f4500
+2026-11-30T01:23:06.125 | TX inject 14ffffff600102015a860d000088c0069786945f
+2026-11-30T01:23:06.155 | TX inject 14ffffff600102015a860d000088c0069786945f4500
+2026-11-30T01:23:06.166 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.166 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.166 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.166 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.166 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.166 | PPE_HOOK inject len=20 queued
+2026-11-30T01:23:06.166 | PPE_HOOK inject len=22 queued
+2026-11-30T01:23:06.166 | PPE_HOOK inject len=20 queued
+2026-11-30T01:23:06.186 | TX inject 14ffffff600102015a860d000088c0069786945f
+2026-11-30T01:23:06.217 | TX inject 14ffffff600102015a860d000088c0069786945f4500
+2026-11-30T01:23:06.248 | TX inject 14ffffff600102015a860d000088c0069786945f
+2026-11-30T01:23:06.279 | TX inject 14ffffff600102015a860d000088c0069786945f4500
+2026-11-30T01:23:06.310 | TX inject 14ffffff600102015a860d000088c0069786945f
+2026-11-30T01:23:06.341 | TX inject 14ffffff600102015a860d000088c0069786945f4500
+2026-11-30T01:23:06.373 | TX inject 14ffffff200102015aad0d0000ce3bd06fac1ae2de
+2026-11-30T01:23:06.403 | TX inject 14ffffffa00102015aad0d0000ebd6e96095e8c279
+2026-11-30T01:23:06.434 | TX inject 14ffffffe00102015aad0d0000bee889b9c751f342
+2026-11-30T01:23:06.439 | PPE_HOOK inject len=22 queued
+2026-11-30T01:23:06.439 | PPE_HOOK inject len=20 queued
+2026-11-30T01:23:06.439 | PPE_HOOK inject len=22 queued
+2026-11-30T01:23:06.439 | PPE_HOOK inject len=20 queued
+2026-11-30T01:23:06.439 | PPE_HOOK inject len=22 queued
+2026-11-30T01:23:06.439 | PPE_HOOK inject len=20 queued
+2026-11-30T01:23:06.439 | PPE_HOOK inject len=22 queued
+2026-11-30T01:23:06.439 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.439 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.465 | TX inject 14ffffff200102015aad0d0000ce3bd06fac1ae2de
+2026-11-30T01:23:06.496 | TX inject 14ffffffa00102015aad0d0000ebd6e96095e8c279
+2026-11-30T01:23:06.527 | TX inject 14ffffffe00102015aad0d0000bee889b9c751f342
+2026-11-30T01:23:06.557 | TX inject 14ffffff200102015aad0d0000ce3bd06fac1ae2de
+2026-11-30T01:23:06.588 | TX inject 14ffffff600202015aad0d0000ed2cdc97e558c5fe
+2026-11-30T01:23:06.619 | TX inject 14ffffff600302015aad0d0000df67113404ff03cf
+2026-11-30T01:23:06.633 | UPL ok seq=3 type=PACKET code=200 took_ms=593 fill=28 t_ms=6901
+2026-11-30T01:23:06.633 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.633 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.633 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.633 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.633 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.633 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.650 | TX inject 14ffffff600402015aad0d000098b5ba2d607b9a98
+2026-11-30T01:23:06.681 | TX inject 14ffffff600502015aad0d0000d16b375b545a0c6d
+2026-11-30T01:23:06.711 | TX inject 14ffffff600602015aad0d000033d978713f0c526c
+2026-11-30T01:23:06.742 | TX inject 14ffffff600702015aad0d0000ff5252a796987641
+2026-11-30T01:23:06.773 | TX inject 14ffffff600802015aad0d00009e1b01913560eda1
+2026-11-30T01:23:06.804 | TX inject 14ffffff600902015aad0d0000499cbc8b8c08a227
+2026-11-30T01:23:06.820 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.820 | UPL ok seq=4 type=PACKET code=200 took_ms=223 fill=27 t_ms=7124
+2026-11-30T01:23:06.820 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.820 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.820 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.820 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.820 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:06.834 | TX inject 14ffffff600a02015aad0d0000059f1852684687b2
+2026-11-30T01:23:06.865 | TX inject 14ffffff600b02015aad0d0000e189cc832063b992
+2026-11-30T01:23:06.896 | TX inject 14ffffff600c02015aad0d0000f53d072fb9406a7f
+2026-11-30T01:23:06.927 | TX inject 14ffffff600d02015aad0d000087d4412cd8ec79d3
+2026-11-30T01:23:06.958 | TX inject 14ffffff600100015aad0d0000c68cc7e558d9cd70
+2026-11-30T01:23:06.989 | TX inject 14ffffff600106015aad0d0000f2c389f8fee7c85e
+2026-11-30T01:23:07.019 | TX inject 14ffffff6001ff015aad0d00001c01b86a26cec8b6
+2026-11-30T01:23:07.050 | TX inject 14ffffff600100015aad0d0000c68cc7e558d9cd70
+2026-11-30T01:23:07.053 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.053 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.053 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.053 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.053 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.053 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.053 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.053 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.081 | TX inject 14ffffff600106015aad0d0000f2c389f8fee7c85e
+2026-11-30T01:23:07.112 | TX inject 14ffffff6001ff015aad0d00001c01b86a26cec8b6
+2026-11-30T01:23:07.143 | TX inject 14ffffff600100015aad0d0000c68cc7e558d9cd70
+2026-11-30T01:23:07.174 | TX inject 14ffffff600106015aad0d0000f2c389f8fee7c85e
+2026-11-30T01:23:07.205 | TX inject 14ffffff6001ff015aad0d00001c01b86a26cec8b6
+2026-11-30T01:23:07.235 | TX inject 14ffffff600102015aae0d0000db6dada6291c5e98
+2026-11-30T01:23:07.266 | TX inject 14ffffff600102015aaf0d00004f8817f6bd8aa2b2
+2026-11-30T01:23:07.277 | UPL ok seq=5 type=PACKET code=200 took_ms=391 fill=26 t_ms=7515
+2026-11-30T01:23:07.277 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.277 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.277 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.277 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.277 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.277 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.277 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.297 | TX inject 14ffffff600102015ab00d0000c5281937fe08f7c2
+2026-11-30T01:23:07.328 | TX inject 14ffffff600102015ab10d0000e54eef962d9e7eed
+2026-11-30T01:23:07.358 | TX inject 14ffffff600102015ab20d0000f0b7e4097a6490fe
+2026-11-30T01:23:07.389 | TX inject 14ffffff600102015ab30d000030bd292d2c28b314
+2026-11-30T01:23:07.420 | TX inject 14ffffff600102015ab40d00000a0e3dea861319f5
+2026-11-30T01:23:07.451 | TX inject 14ffffff600102015ab50d000039ca6b33a79db9b0
+2026-11-30T01:23:07.481 | TX inject 14ffffff600102015ab60d0000644be4303709f6e5
+2026-11-30T01:23:07.495 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.495 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.495 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.495 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.495 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.495 | UPL ok seq=6 type=PACKET code=200 took_ms=351 fill=25 t_ms=7866
+2026-11-30T01:23:07.495 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.495 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.512 | TX inject 14ffffff600102015ab70d000028979cc05d25deca
+2026-11-30T01:23:07.543 | TX inject 14ffffff600102015ab80d0000f07e87fc17c3647f
+2026-11-30T01:23:07.574 | TX inject 14ffffff600102015ab90d00003e332a5d86a9d829
+2026-11-30T01:23:07.605 | TX inject 14ffffff600102015aba0d00000d9b8009da4542d1
+2026-11-30T01:23:07.636 | TX inject 14ffffff600102015abb0d0000fb81e39d7b9c2320
+2026-11-30T01:23:07.667 | TX inject 14ffffff600102015abc0d00003898853508d667f7
+2026-11-30T01:23:07.698 | TX inject 14ffffff600102025aad0d0000029f7108bb2e5ee9
+2026-11-30T01:23:07.728 | TX inject 14ffffff600102ff5aad0d0000160b1c49765c184f
+2026-11-30T01:23:07.745 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.745 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.745 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.745 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.745 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.745 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.745 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.745 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.759 | TX inject 14ffffff600102035aad0d000091c53f4a1ed4b0e9
+2026-11-30T01:23:07.790 | TX inject 14ffffff600102805aad0d000013a2d006d3c26d67
+2026-11-30T01:23:07.820 | TX inject 14ffffff600102025aad0d0000029f7108bb2e5ee9
+2026-11-30T01:23:07.851 | TX inject 14ffffff600102ff5aad0d0000160b1c49765c184f
+2026-11-30T01:23:07.975 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.975 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.975 | UPL ok seq=7 type=PACKET code=200 took_ms=404 fill=24 t_ms=8270
+2026-11-30T01:23:07.975 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.975 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:07.975 | PPE_HOOK inject len=21 queued
+2026-11-30T01:23:08.382 | TX dump
+2026-11-30T01:23:08.406 | UPL ok seq=8 type=PACKET code=200 took_ms=571 fill=23 t_ms=8841
+2026-11-30T01:23:08.406 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T01:23:08.406 | DUMP begin t_ms=8857
+2026-11-30T01:23:08.428 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T01:23:08.428 | DUMP global rx_total=201 drop_len=94 drop_ver=7 drop_vest=12 drop_node=9 drop_state=6 scan_quiet_60s=0
+2026-11-30T01:23:08.428 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=201 (=rx_total+queue_full)
+2026-11-30T01:23:08.450 | DUMP node=1 state=UNKNOWN last_counter=1005 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:23:08.450 | DUMP node=2 state=WORN last_counter=3491 last_seen_ms=5648 accepted=30 dup=20 replay=8 gap=1000 hmac_fail=15 battery=90 flags=0x60
+2026-11-30T01:23:08.473 | DUMP node=3 state=UNKNOWN last_counter=2831 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:23:08.473 | DUMP node=4 state=UNKNOWN last_counter=2444 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:23:08.495 | DUMP node=5 state=UNKNOWN last_counter=2445 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:23:08.495 | DUMP persist pending=0 writes=30 write_fails=0 dropped=0 last_us=2717 max_us=3120 avg_us=2679
+2026-11-30T01:23:08.628 | DUMP proc count=201 last_us=101 max_us=2649 avg_us=187 over_10ms=0
+2026-11-30T01:23:08.628 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T01:23:08.628 | DUMP end
+2026-11-30T01:23:08.628 | UPLINK fill=23 head_seq=9 next_seq=32 dropped=0 superseded=0 in_flight=1 wifi=CONNECTED retry_backoff_ms=1000 posts=9 post_fails=0 t_ms=8968
+2026-11-30T01:23:08.634 | CHECK step 2: deltas {'g.drop_ver': 7, 'g.drop_vest': 12, 'g.drop_node': 9, 'g.drop_state': 6, 'n2.accepted': 30, 'n2.dup': 20, 'n2.replay': 8, 'n2.hmac_fail': 15} (want {'g.drop_ver': 7, 'g.drop_vest': 12, 'g.drop_node': 9, 'g.drop_state': 6, 'n2.accepted': 30, 'n2.dup': 20, 'n2.replay': 8, 'n2.hmac_fail': 15}); rx_total +150 (>= 117, room traffic +33), drop_len +43 (>= 10): ok
+2026-11-30T01:23:09.156 | UPL ok seq=9 type=PACKET code=200 took_ms=661 fill=22 t_ms=9503
+2026-11-30T01:23:11.150 | UPL fail seq=10 type=PACKET code=-1 took_ms=2002 fill=22 retry_in_ms=1000 t_ms=11505
+2026-11-30T01:23:13.028 | UPL ok seq=10 type=PACKET code=200 took_ms=883 fill=21 t_ms=13388
+2026-11-30T01:23:13.622 | UPL ok seq=11 type=PACKET code=200 took_ms=581 fill=20 t_ms=13969
+2026-11-30T01:23:14.324 | UPL ok seq=12 type=PACKET code=200 took_ms=715 fill=19 t_ms=14684
+2026-11-30T01:23:14.589 | UPL ok seq=13 type=PACKET code=200 took_ms=252 fill=18 t_ms=14937
+2026-11-30T01:23:15.167 | UPL ok seq=14 type=PACKET code=200 took_ms=486 fill=17 t_ms=15424
+2026-11-30T01:23:15.167 | UPL ok seq=15 type=PACKET code=200 took_ms=94 fill=16 t_ms=15518
+2026-11-30T01:23:15.570 | UPL ok seq=16 type=PACKET code=200 took_ms=400 fill=15 t_ms=15918
+2026-11-30T01:23:15.992 | UPL ok seq=17 type=PACKET code=200 took_ms=421 fill=14 t_ms=16340
+2026-11-30T01:23:16.317 | UPL ok seq=18 type=PACKET code=200 took_ms=324 fill=13 t_ms=16664
+2026-11-30T01:23:17.098 | UPL ok seq=19 type=PACKET code=200 took_ms=782 fill=12 t_ms=17446
+2026-11-30T01:23:17.721 | UPL ok seq=20 type=PACKET code=200 took_ms=628 fill=11 t_ms=18074
+2026-11-30T01:23:17.953 | UPL ok seq=21 type=PACKET code=200 took_ms=231 fill=10 t_ms=18305
+2026-11-30T01:23:18.453 | UPL ok seq=22 type=PACKET code=200 took_ms=500 fill=9 t_ms=18806
+2026-11-30T01:23:18.857 | UPL ok seq=23 type=PACKET code=200 took_ms=411 fill=8 t_ms=19217
+2026-11-30T01:23:19.280 | UPL ok seq=24 type=PACKET code=200 took_ms=411 fill=7 t_ms=19628
+2026-11-30T01:23:19.688 | UPL ok seq=25 type=PACKET code=200 took_ms=411 fill=6 t_ms=20039
+2026-11-30T01:23:20.076 | UPL ok seq=26 type=PACKET code=200 took_ms=391 fill=5 t_ms=20430
+2026-11-30T01:23:21.215 | UPL ok seq=27 type=PACKET code=200 took_ms=1143 fill=4 t_ms=21573
+2026-11-30T01:23:21.742 | UPL ok seq=28 type=PACKET code=200 took_ms=516 fill=3 t_ms=22089
+2026-11-30T01:23:22.145 | UPL ok seq=29 type=PACKET code=200 took_ms=414 fill=2 t_ms=22504
+2026-11-30T01:23:22.568 | UPL ok seq=30 type=PACKET code=200 took_ms=423 fill=1 t_ms=22927
+2026-11-30T01:23:22.724 | UPL ok seq=31 type=COUNTER_ANOMALY code=200 took_ms=155 fill=0 t_ms=23083
+2026-11-30T01:24:01.019 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=61376 hub_seq=32
+2026-11-30T01:24:01.019 | HEAP free=109296 min=96624 t_ms=61376
+2026-11-30T01:24:01.061 | TX dump
+2026-11-30T01:24:01.093 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T01:24:01.093 | DUMP begin t_ms=61541
+2026-11-30T01:24:01.093 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T01:24:01.115 | DUMP global rx_total=953 drop_len=846 drop_ver=7 drop_vest=12 drop_node=9 drop_state=6 scan_quiet_60s=0
+2026-11-30T01:24:01.115 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=953 (=rx_total+queue_full)
+2026-11-30T01:24:01.138 | DUMP node=1 state=UNKNOWN last_counter=1005 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:01.138 | DUMP node=2 state=WORN last_counter=3491 last_seen_ms=5648 accepted=30 dup=20 replay=8 gap=1000 hmac_fail=15 battery=90 flags=0x60
+2026-11-30T01:24:01.160 | DUMP node=3 state=UNKNOWN last_counter=2831 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:01.160 | DUMP node=4 state=UNKNOWN last_counter=2444 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:01.182 | DUMP node=5 state=UNKNOWN last_counter=2445 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:01.182 | DUMP persist pending=0 writes=30 write_fails=0 dropped=0 last_us=2717 max_us=3120 avg_us=2679
+2026-11-30T01:24:01.182 | DUMP proc count=953 last_us=104 max_us=2649 avg_us=97 over_10ms=0
+2026-11-30T01:24:01.300 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T01:24:01.300 | DUMP end
+2026-11-30T01:24:01.300 | UPLINK fill=1 head_seq=32 next_seq=33 dropped=0 superseded=0 in_flight=1 wifi=CONNECTED retry_backoff_ms=1000 posts=33 post_fails=1 t_ms=61642
+2026-11-30T01:24:01.313 | TX dump
+2026-11-30T01:24:01.337 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T01:24:01.337 | DUMP begin t_ms=61785
+2026-11-30T01:24:01.337 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T01:24:01.359 | DUMP global rx_total=958 drop_len=851 drop_ver=7 drop_vest=12 drop_node=9 drop_state=6 scan_quiet_60s=0
+2026-11-30T01:24:01.359 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=958 (=rx_total+queue_full)
+2026-11-30T01:24:01.382 | DUMP node=1 state=UNKNOWN last_counter=1005 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:01.382 | DUMP node=2 state=WORN last_counter=3491 last_seen_ms=5648 accepted=30 dup=20 replay=8 gap=1000 hmac_fail=15 battery=90 flags=0x60
+2026-11-30T01:24:01.404 | DUMP node=3 state=UNKNOWN last_counter=2831 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:01.404 | DUMP node=4 state=UNKNOWN last_counter=2444 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:01.426 | DUMP node=5 state=UNKNOWN last_counter=2445 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:01.426 | DUMP persist pending=0 writes=30 write_fails=0 dropped=0 last_us=2717 max_us=3120 avg_us=2679
+2026-11-30T01:24:01.426 | DUMP proc count=958 last_us=31 max_us=2649 avg_us=97 over_10ms=0
+2026-11-30T01:24:01.549 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T01:24:01.549 | DUMP end
+2026-11-30T01:24:01.549 | UPLINK fill=1 head_seq=32 next_seq=33 dropped=0 superseded=0 in_flight=1 wifi=CONNECTED retry_backoff_ms=1000 posts=33 post_fails=1 t_ms=61886
+2026-11-30T01:24:01.549 | UPL ok seq=32 type=HUB_STATUS code=200 took_ms=514 fill=0 t_ms=61897
+2026-11-30T01:24:02.566 | TX dump
+2026-11-30T01:24:02.591 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T01:24:02.591 | DUMP begin t_ms=63039
+2026-11-30T01:24:02.591 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T01:24:02.614 | DUMP global rx_total=966 drop_len=859 drop_ver=7 drop_vest=12 drop_node=9 drop_state=6 scan_quiet_60s=0
+2026-11-30T01:24:02.614 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=966 (=rx_total+queue_full)
+2026-11-30T01:24:02.636 | DUMP node=1 state=UNKNOWN last_counter=1005 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:02.636 | DUMP node=2 state=WORN last_counter=3491 last_seen_ms=5648 accepted=30 dup=20 replay=8 gap=1000 hmac_fail=15 battery=90 flags=0x60
+2026-11-30T01:24:02.658 | DUMP node=3 state=UNKNOWN last_counter=2831 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:02.658 | DUMP node=4 state=UNKNOWN last_counter=2444 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:02.680 | DUMP node=5 state=UNKNOWN last_counter=2445 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:24:02.680 | DUMP persist pending=0 writes=30 write_fails=0 dropped=0 last_us=2717 max_us=3120 avg_us=2679
+2026-11-30T01:24:02.680 | DUMP proc count=966 last_us=43 max_us=2649 avg_us=97 over_10ms=0
+2026-11-30T01:24:02.797 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T01:24:02.797 | DUMP end
+2026-11-30T01:24:02.797 | UPLINK fill=0 head_seq=0 next_seq=33 dropped=0 superseded=0 in_flight=0 wifi=CONNECTED retry_backoff_ms=1000 posts=34 post_fails=1 t_ms=63140
+2026-11-30T01:24:02.827 | CHECK S7 step 3: HUB_STATUS hub_seq 32 diag vs dump: ok (all equal)
+2026-11-30T01:24:02.846 | VERDICT PASS checks [True, True]
+# RESULT,PASS,2026-11-30T01:24:11.643,117 crafted via hook: all kinds exact; HUB_STATUS hub_seq 32 diag = dump
