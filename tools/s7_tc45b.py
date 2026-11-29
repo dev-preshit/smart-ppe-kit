@@ -11,7 +11,8 @@ Steps (one log, test_logs/S7/TC-45b_<sha7>.log):
  3. control: nmap TCP top 20 of --control-ip (the router) must show >= 1 open port (the method sees open ports here);
     then nmap -Pn -sS -p- (TCP SYN through Npcap, all 65535 ports; the Windows connect scan -sT saw every hub port as
     "filtered" and took 205 s per 1000 ports, the SYN scan sees the hub's resets = closed, 1000 ports in ~13 s)
-    and nmap -Pn -sU --top-ports 100 (UDP, needs Npcap)
+    and nmap -Pn -sU --top-ports 100 (UDP, needs Npcap). Both with --disable-arp-ping: nmap's own ARP probe got no
+    answer from the power-saving hub in 0.8 s and called it down (try 1, f3ed652); the OS ARP cache is used instead
  4. the hub still answers (FW line again) after the scans
 Pass: control sees an open port, no hub access point, 0 open TCP ports ("filtered" = no answer, not open), 0 UDP ports in state "open" ("open|filtered" is listed, not counted: UDP
 gives no answer for a closed-or-filtered port on a host that drops ICMP), hub still running.
@@ -167,7 +168,7 @@ def main(argv=None):
         log.note("CHECK control: %d open ports on %s %s (the scan method sees an open port): %s"
                  % (len(hard), a.control_ip, [h[0] for h in hard], "ok" if ok else "FAIL"))
         t0 = time.time()
-        targs = ["-Pn", "-sS", "-p-", "-T4", "--reason", a.ip]
+        targs = ["-Pn", "--disable-arp-ping", "-sS", "-p-", "-T4", "--reason", a.ip]
         rc, out = run([nm] + targs, 5400)
         log.note("STEP nmap %s (rc %d, %.0f s)\n%s" % (" ".join(targs), rc, time.time() - t0, out.strip()))
         hard, _ = open_ports(out)
@@ -176,8 +177,8 @@ def main(argv=None):
         states = "; ".join(re.findall(r"(?m)^(?:All 65535 scanned ports.*|Not shown: .*)$", out)) or "states listed above"
         log.note("CHECK TCP: %d open of 65535 %s (%s): %s" % (len(hard), [h[0] for h in hard], states, "ok" if ok else "FAIL"))
         t0 = time.time()
-        rc, out = run([nm, "-Pn", "-sU", "--top-ports", "100", "-T4", "--reason", a.ip], 3600)
-        log.note("STEP nmap -Pn -sU --top-ports 100 -T4 --reason %s (rc %d, %.0f s)\n%s" % (a.ip, rc, time.time() - t0, out.strip()))
+        rc, out = run([nm, "-Pn", "--disable-arp-ping", "-sU", "--top-ports", "100", "-T4", "--reason", a.ip], 3600)
+        log.note("STEP nmap -Pn --disable-arp-ping -sU --top-ports 100 -T4 --reason %s (rc %d, %.0f s)\n%s" % (a.ip, rc, time.time() - t0, out.strip()))
         hard, soft = open_ports(out)
         ok = rc == 0 and scanned_all(out, 100) and not hard
         checks.append(ok)
