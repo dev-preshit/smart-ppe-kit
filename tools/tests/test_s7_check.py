@@ -218,6 +218,12 @@ class Uplink(unittest.TestCase):
         gw[-1]["msg"]["counter"] = 301
         self.assertEqual(self.run_it(ser, gw), 1)
 
+    def test_capture_without_restart_needs_every_message(self):
+        ser = [pkt_line(5, 100, 100), pkt_line(6, 101, 200)]                         # hub already running
+        gw = [rec(pkt_json(4, 99), 1), rec(pkt_json(5, 100), 1), rec(pkt_json(6, 101), 1)]   # seq 4 = backlog
+        self.assertEqual(self.run_it(ser, gw), 0)
+        self.assertEqual(self.run_it(ser, gw[:2]), 1)                                 # seq 6 missing
+
     def test_schema_failure_fails(self):
         ser, gw = self.base()
         gw[1]["schema"] = "bad"

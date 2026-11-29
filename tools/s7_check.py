@@ -60,6 +60,24 @@ def read_serial(path):
     return boots, upl
 
 
+def read_pre_boot(path):
+    """The hub MSG lines (with hub_seq) of a capture BEFORE its first HUB_BOOT hub_seq 0: the hub was already running."""
+    pre = []
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for raw in f:
+            raw = raw.rstrip("\r\n")
+            if raw.startswith("#"):
+                continue
+            m = RE_MSG.search(RE_LINE.match(raw).group(2))
+            if not m:
+                continue
+            if m.group(1) == "HUB_BOOT" and int(m.group(3)) == 0:
+                break
+            f_ = kv(m.group(2))
+            pre.append({"type": m.group(1), "seq": int(m.group(3)), "f": f_, "t_ms": int(f_.get("t_ms", 0))})
+    return pre
+
+
 def read_gateway(path):
     recs = []
     with open(path, encoding="utf-8") as f:
@@ -321,7 +339,32 @@ def cmd_uplink(a):
     ep = stored_by_epoch(recs)
     problems, summary = [], {"boots_in_log": len(boots), "epochs": sorted(ep), "stored": sum(len(v) for v in ep.values())}
     if not boots:
-        problems.append("no HUB_BOOT (hub_seq 0) in the capture")
+        # the hub was running before the capture and never restarted: nothing can be lost at a reset, so EVERY captured
+        # message must be stored exactly once (one epoch); stored messages older than the capture are its backlog
+        pre = read_pre_boot(a.serial)
+        summary["mode"] = "no restart in the capture: all %d captured messages" % len(pre)
+        if not pre:
+            problems.append("no hub message in the capture")
+        elif len(ep) != 1:
+            problems.append("expected one gateway epoch for a capture without a restart, got %d" % len(ep))
+        else:
+            e = sorted(ep)[0]
+            got = {}
+            for r in ep[e]:
+                got.setdefault(r["hub_seq"], []).append(r["msg"])
+            for m in pre:
+                js = got.get(m["seq"], [])
+                if len(js) != 1:
+                    problems.append("hub_seq %d (%s) stored %d times" % (m["seq"], m["type"], len(js)))
+                    continue
+                bad = compare(m, js[0])
+                if bad:
+                    problems.append("hub_seq %d (%s) fields differ: %s" % (m["seq"], m["type"], ",".join(bad)))
+            first = min(m["seq"] for m in pre)
+            extra = [s for s in got if s > first and s not in {m["seq"] for m in pre}]
+            if extra:
+                problems.append("%d stored messages newer than the capture start are not in the capture" % len(extra))
+            summary["captured_messages"] = len(pre)
     elif not ep:
         problems.append("nothing stored at the gateway")
     else:
