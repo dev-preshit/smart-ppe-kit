@@ -64,6 +64,22 @@ size_t hub_msg_format(const HubMsg& m, char* out, size_t cap) {
       if (m.node_id) n = snprintf(out, cap, "MSG msg_type=COUNTER_RESET vest_id=%u scope=node node_id=%u t_ms=%lu", vest, (unsigned)m.node_id, t);
       else n = snprintf(out, cap, "MSG msg_type=COUNTER_RESET vest_id=%u scope=all t_ms=%lu", vest, t);
       break;
+    case HUB_MSG_PACKET:        // S7: node_state 2 = WORN, 1 = NOT_WORN (HubNodeState)
+      n = snprintf(out, cap, "MSG msg_type=PACKET vest_id=%u node_id=%u state=%s pkt_type=%s battery=%u flags=%u counter=%lu t_ms=%lu",
+                   vest, (unsigned)m.node_id, m.node_state == 2 ? "WORN" : "NOT_WORN", (m.flags & 0x20u) ? "EVENT" : "HEARTBEAT",
+                   (unsigned)m.battery, (unsigned)m.flags, (unsigned long)m.counter, t);
+      break;
+    case HUB_MSG_NODE_REBOOT:
+      n = snprintf(out, cap, "MSG msg_type=NODE_REBOOT vest_id=%u node_id=%u state=%s missed=%lu t_ms=%lu", vest, (unsigned)m.node_id,
+                   m.node_state == 2 ? "WORN" : "NOT_WORN", (unsigned long)m.missed, t);
+      break;
+    case HUB_MSG_COUNTER_ANOMALY:
+      n = snprintf(out, cap, "MSG msg_type=COUNTER_ANOMALY vest_id=%u node_id=%u received_counter=%lu last_counter=%lu t_ms=%lu", vest,
+                   (unsigned)m.node_id, (unsigned long)m.counter, (unsigned long)m.last_counter, t);
+      break;
+    case HUB_MSG_HUB_STATUS:    // the content is in the uplink status snapshot; the serial line names the message only
+      n = snprintf(out, cap, "MSG msg_type=HUB_STATUS vest_id=%u t_ms=%lu", vest, t);
+      break;
     default:
       n = snprintf(out, cap, "MSG msg_type=? t_ms=%lu", t);
       break;
