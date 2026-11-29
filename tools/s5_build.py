@@ -10,6 +10,8 @@ differs from HEAD, says dirty, or is missing.
   python tools/s5_build.py id                       # the identity a hub built from HEAD must print
   python tools/s5_build.py build                    # clean bench build; refuses uncommitted firmware changes
   python tools/s5_build.py upload --port COM3       # flash that build; refuses any port except the hub port COM3
+  python tools/s5_build.py build --release          # S7 (TC-46-rel): release build (no build_opt.h, FW line hooks=0),
+  python tools/s5_build.py upload --release --port COM3   # compiled from a clean copy in build/, own build folder
 """
 import argparse
 import os
@@ -23,6 +25,23 @@ HUB_DIR = os.path.join(REPO, "firmware", "hub")
 COMMON_DIR = os.path.join(REPO, "common")
 BUILD_DIR = os.path.join(REPO, "build", "hub_bench")          # git-ignored (build/)
 ID_FILE = os.path.join(BUILD_DIR, "fw_identity.txt")
+REL_BUILD_DIR = os.path.join(REPO, "build", "hub_release")    # S7: release build (git-ignored)
+REL_ID_FILE = os.path.join(REL_BUILD_DIR, "fw_identity.txt")
+
+
+def paths(release):
+    return (REL_BUILD_DIR, REL_ID_FILE) if release else (BUILD_DIR, ID_FILE)
+
+
+def release_source(ident):
+    """A copy of firmware/hub without build_opt.h and wifi_secrets.h (so no bench flag can enter the release build), in a
+    fresh folder per firmware identity under build/ (never deleted by this tool). Returns the sketch folder."""
+    dst = os.path.join(REPO, "build", "hub_release_src_%08x_%08x" % ident[:2], "hub")
+    if not os.path.isdir(dst):
+        shutil.copytree(HUB_DIR, dst, ignore=shutil.ignore_patterns("build_opt.h", "wifi_secrets.h"))
+    if os.path.exists(os.path.join(dst, "build_opt.h")):
+        raise RuntimeError("build_opt.h found in the release copy %s" % dst)
+    return dst
 FQBN = "esp32:esp32:esp32s3:CDCOnBoot=default"                # COM connector (CH343), RULES section 4
 HUB_PORTS = ("COM3",)                                         # DECISIONS: the hub board is S5's, on the CH343 port
 
@@ -71,45 +90,54 @@ def cmd_id(a):
 
 
 def cmd_build(a):
+    release = getattr(a, "release", False)
+    build_dir, id_file = paths(release)
     ident = fw_identity()
-    print("firmware id:", fmt(ident))
+    print("firmware id:", fmt(ident), "(release build)" if release else "(bench build)")
     if ident[2]:
         print("ERROR: firmware/hub or common has uncommitted changes: commit first, the identity must name HEAD")
         return 2
-    if not bench_opts_ok():
-        print("ERROR: firmware/hub/build_opt.h is missing or differs from build_opt.h.bench")
-        return 2
+    if release:
+        src = release_source(ident)
+    else:
+        if not bench_opts_ok():
+            print("ERROR: firmware/hub/build_opt.h is missing or differs from build_opt.h.bench")
+            return 2
+        src = HUB_DIR
     flags = "-DPPE_FW_HUB=0x%08x -DPPE_FW_COMMON=0x%08x -DPPE_FW_DIRTY=0" % ident[:2]
-    os.makedirs(BUILD_DIR, exist_ok=True)
-    cmd = [cli(), "compile", "--clean", "--fqbn", FQBN, "--library", COMMON_DIR, "--build-path", BUILD_DIR,
-           "--build-property", "compiler.cpp.extra_flags=" + flags, HUB_DIR]
+    os.makedirs(build_dir, exist_ok=True)
+    cmd = [cli(), "compile", "--clean", "--fqbn", FQBN, "--library", COMMON_DIR, "--build-path", build_dir,
+           "--build-property", "compiler.cpp.extra_flags=" + flags, src]
     r = subprocess.run(cmd)
     if r.returncode != 0:
         print("ERROR: compile failed (exit %d)" % r.returncode)
         return 1
-    with open(ID_FILE, "w") as f:
+    with open(id_file, "w") as f:
         f.write(fmt(ident) + "\n")
-    print("build ok:", BUILD_DIR, "->", fmt(ident))
+    print("build ok:", build_dir, "->", fmt(ident))
     return 0
 
 
 def cmd_upload(a):
+    release = getattr(a, "release", False)
+    build_dir, id_file = paths(release)
     if a.port.upper() not in HUB_PORTS:
         print("ERROR: %s is not the hub port (%s): refused" % (a.port, ", ".join(HUB_PORTS)))
         return 2
     ident = fw_identity()
     try:
-        built = open(ID_FILE).read().strip()
+        built = open(id_file).read().strip()
     except OSError:
         built = ""
     if built != fmt(ident) or ident[2]:
         print("ERROR: the build (%s) is not the one of HEAD (%s): run build first" % (built or "none", fmt(ident)))
         return 2
-    r = subprocess.run([cli(), "upload", "-p", a.port, "--fqbn", FQBN, "--input-dir", BUILD_DIR])
+    r = subprocess.run([cli(), "upload", "-p", a.port, "--fqbn", FQBN, "--input-dir", build_dir])
     if r.returncode != 0:
         print("ERROR: upload failed (exit %d)" % r.returncode)
         return 1
-    print("flashed %s with %s; the hub prints 'FW %s hooks=1' at boot and before every dump" % (a.port, fmt(ident), fmt(ident)))
+    print("flashed %s with %s; the hub prints 'FW %s hooks=%d' at boot%s" % (a.port, fmt(ident), fmt(ident), 0 if release else 1,
+          "" if release else " and before every dump"))
     return 0
 
 
@@ -117,8 +145,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("id").set_defaults(fn=cmd_id)
-    sub.add_parser("build").set_defaults(fn=cmd_build)
-    p = sub.add_parser("upload"); p.add_argument("--port", required=True); p.set_defaults(fn=cmd_upload)
+    p = sub.add_parser("build"); p.add_argument("--release", action="store_true"); p.set_defaults(fn=cmd_build)
+    p = sub.add_parser("upload"); p.add_argument("--port", required=True); p.add_argument("--release", action="store_true")
+    p.set_defaults(fn=cmd_upload)
     a = ap.parse_args(argv)
     return a.fn(a)
 
