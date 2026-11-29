@@ -779,7 +779,10 @@ def cmd_rerun(a):
     th = threading.Thread(target=srv.serve_forever, daemon=True)
     th.start()
     rest = [x for x in a.rest if x != "--"]
-    if "--tc" not in rest or rest[rest.index("--tc") + 1] != a.tc:
+    if a.tool == "s6_bench":                               # s6_bench names the log after its subcommand (tc43 -> TC-43)
+        if not rest or "TC-" + rest[0][2:] != a.tc:
+            raise Fail("the s6_bench subcommand must match --tc %s" % a.tc)
+    elif "--tc" not in rest or rest[rest.index("--tc") + 1] != a.tc:
         raise Fail("the driver arguments must carry the same --tc %s" % a.tc)
     cmd = [sys.executable, os.path.join(HERE, a.tool + ".py"), "--sprint", SPRINT] + rest
     print("stub on :%d -> %s; running: %s" % (a.port, gw_path, " ".join(cmd[1:])))
