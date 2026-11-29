@@ -49,6 +49,10 @@ class Args(unittest.TestCase):
         self.assertEqual(seen, ["S7"])
         s5_bench.SPRINT = "S5"
 
+    def test_soak_needs_injector(self):
+        with self.assertRaises(SystemExit):
+            sb.main(["soak", "--hub", "COM3"])
+
     def test_flags(self):
         self.assertEqual((sb.FLAG_HB, sb.FLAG_EV, sb.FLAG_EV_BOOT), (0x40, 0x60, 0x70))   # spec 3.1, version 1
 

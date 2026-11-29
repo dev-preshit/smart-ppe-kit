@@ -15,6 +15,7 @@ test key, the Wi-Fi network, gw = this PC's LAN IP and --port, and the same toke
   py tools/s7_bench.py tc46rel --hub COM3 --rec COM8 [--inj COM4]                   # release hub factory reset (TC-46-rel)
   py tools/s7_bench.py tc52  --hub COM3 --inj COM8 --token-file ... --outage stub|ap --events 60|120   # 30 min outage, ~35 min
   py tools/s7_bench.py beacon --tc TC-20 --hub COM3 --inj COM4 --wifi connected --token-file ...   # 1 h beacon (TC-20; TC-53b --wifi failing)
+  py tools/s7_bench.py soak --hub COM3 --inj COM4 --token-file ... --hours 4                   # TC-77 soak (SC-11 analyzer)
   py tools/s7_bench.py result --tc TC-54 --result PASS [--sha 666de79]                 # one summary_s7.csv row from the log
 Add --rehearsal for a trial (log under test_logs/scratch, "not evidence").
 """
@@ -707,6 +708,47 @@ def cmd_beacon(a):
         return r.close("FAIL", str(e))
 
 
+def cmd_soak(a):
+    """TC-77 (S7: 4 h preliminary, S9: 24 h): the rig running normally. Nodes 1-5 by the injector, one heartbeat each per
+    minute and a state change every 10 min per node (staggered), gateway stub storing everything, Wi-Fi connected.
+    Analyzer: tools/soak_monitor.py (SC-11): 0 unplanned hub resets, 0 unplanned node reboots, heap low-water >= 99 %."""
+    import soak_monitor
+    import contextlib
+    import io
+    r = Run(a, a.tc, ["plan: %g h; injector nodes 1-5 heartbeat every 60 s, WORN/NOT_WORN change every 10 min per node "
+                      "(staggered 2 min); hub HEAP line every 60 s; analyzer soak_monitor --hours %g" % (a.hours, a.hours)])
+    try:
+        r.open_injector()
+        r.fresh_boot()
+        ctr = {n: c + 1000 for n, c in r.dump_counters().items()}
+        state = {n: 1 for n in range(1, 6)}
+        t0 = time.time()
+        end = t0 + a.hours * 3600.0
+        minute = 0
+        while time.time() < end:
+            for n in range(1, 6):
+                ctr[n] = ctr.get(n, 1000) + 1
+                change = minute % 10 == (2 * (n - 1)) % 10 and minute > 0
+                if change:
+                    state[n] ^= 1
+                r.send(n, ctr[n], state[n], FLAG_EV if change else FLAG_HB)
+            minute += 1
+            if minute % 30 == 0:
+                r.note("STEP soak progress: %d min of %d" % (minute, int(a.hours * 60)))
+            while time.time() < t0 + minute * 60.0 and time.time() < end:
+                time.sleep(0.5)
+        r.wait_empty(60)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = soak_monitor.main(["--serial", r.path, "--gateway", r.gw_path, "--hours", str(a.hours)])
+        for ln in buf.getvalue().splitlines():
+            r.note("ANALYZE " + ln)
+        last = buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else "no analyzer output"
+        return r.close("PASS" if rc == 0 else "FAIL", last)
+    except Fail as e:
+        return r.close("FAIL", str(e))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -739,6 +781,11 @@ def main(argv=None):
     p.add_argument("--node", type=int, default=3); p.add_argument("--minutes", type=float, default=60.0)
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_beacon)
+    p = sub.add_parser("soak")
+    p.add_argument("--tc", default="TC-77"); p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
+    p.add_argument("--hours", type=float, default=4.0)
+    p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
+    p.set_defaults(fn=cmd_soak)
     p = sub.add_parser("result")
     p.add_argument("--tc", required=True); p.add_argument("--result", required=True, choices=("PASS", "FAIL", "BLOCKED", "INCOMPLETE"))
     p.add_argument("--sha", help="sha7 of the run (default HEAD)"); p.add_argument("--note")
