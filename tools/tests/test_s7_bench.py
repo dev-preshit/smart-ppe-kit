@@ -33,6 +33,22 @@ class Args(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 sb.main([cmd, "--hub", "COM3"])
 
+    def test_beacon_needs_wifi_choice(self):
+        with self.assertRaises(SystemExit):
+            sb.main(["beacon", "--tc", "TC-20", "--hub", "COM3", "--inj", "COM4"])
+        with self.assertRaises(SystemExit):
+            sb.main(["beacon", "--tc", "TC-20", "--hub", "COM3", "--inj", "COM4", "--wifi", "off"])
+
+    def test_s5_motor_sprint_option(self):
+        import s5_bench
+        import s5_motor
+        from unittest import mock
+        seen = []
+        with mock.patch.object(s5_motor, "run_tc29a", side_effect=lambda a: seen.append(s5_bench.SPRINT) or 0):
+            s5_motor.main(["--sprint", "S7", "tc29a", "--tc", "TC-53a", "--hub", "COM3", "--rec", "COM8"])
+        self.assertEqual(seen, ["S7"])
+        s5_bench.SPRINT = "S5"
+
     def test_flags(self):
         self.assertEqual((sb.FLAG_HB, sb.FLAG_EV, sb.FLAG_EV_BOOT), (0x40, 0x60, 0x70))   # spec 3.1, version 1
 

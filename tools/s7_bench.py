@@ -14,6 +14,7 @@ test key, the Wi-Fi network, gw = this PC's LAN IP and --port, and the same toke
   py tools/s7_bench.py tc50  --hub COM3 --inj COM8 --token-file ...                  # mixed events, lost response, hub reset, ~8 min
   py tools/s7_bench.py tc46rel --hub COM3 --rec COM8 [--inj COM4]                   # release hub factory reset (TC-46-rel)
   py tools/s7_bench.py tc52  --hub COM3 --inj COM8 --token-file ... --outage stub|ap --events 60|120   # 30 min outage, ~35 min
+  py tools/s7_bench.py beacon --tc TC-20 --hub COM3 --inj COM4 --wifi connected --token-file ...   # 1 h beacon (TC-20; TC-53b --wifi failing)
   py tools/s7_bench.py result --tc TC-54 --result PASS [--sha 666de79]                 # one summary_s7.csv row from the log
 Add --rehearsal for a trial (log under test_logs/scratch, "not evidence").
 """
@@ -625,6 +626,87 @@ def cmd_result(a, root=None):
     return 0
 
 
+def dump_nodes(r):
+    """{node: {'accepted': n, 'last_counter': c}} and the UPLINK wifi state from one dump."""
+    m = r.mark()
+    r.cap.send("dump")
+    if r.wait_line(r"^DUMP end", m, 6)[0] is None:
+        raise Fail("no dump")
+    nodes, wifi = {}, None
+    time.sleep(0.3)                                        # the UPLINK line follows DUMP end
+    for ln in r.cap.lines[m:]:
+        mm = re.search(r"^DUMP node=(\d) .*last_counter=(\d+) .*accepted=(\d+)", ln)
+        if mm:
+            nodes[int(mm.group(1))] = {"last_counter": int(mm.group(2)), "accepted": int(mm.group(3))}
+        mw = re.search(r"^UPLINK .*\bwifi=(\w+)", ln)
+        if mw:
+            wifi = mw.group(1)
+    return nodes, wifi
+
+
+def cmd_beacon(a):
+    """TC-20 re-run (Wi-Fi connected) or TC-53 beacon part (Wi-Fi association failing): one single-copy packet every
+    10 s for --minutes (60 = 360 packets) on the beacon node, received = accepted delta in the hub dump; pass >= 99 %."""
+    import inject
+    want_wifi = a.wifi
+    n_pkts = int(a.minutes * 6)
+    r = Run(a, a.tc, ["plan: step 1 one packet (5 copies) from each of nodes 1-5, all accepted; step 2 beacon node %d, one "
+                      "single-copy packet every 10 s for %g min (%d packets) with Wi-Fi %s; pass: accepted >= 99 %%"
+                      % (a.node, a.minutes, n_pkts, want_wifi)])
+    try:
+        r.open_injector()                                  # 5 copies for step 1
+        nodes0, wifi0 = dump_nodes(r)
+        ok_wifi = (wifi0 == "CONNECTED") if want_wifi == "connected" else (wifi0 is not None and wifi0 != "CONNECTED")
+        r.note("CHECK Wi-Fi state at start: %s (want %s): %s" % (wifi0, want_wifi, "ok" if ok_wifi else "FAIL"))
+        if not ok_wifi:
+            raise Fail("setup: the hub Wi-Fi state is %s, the run needs Wi-Fi %s" % (wifi0, want_wifi))
+        ctr = {n: v["last_counter"] + 100 for n, v in nodes0.items()}
+        for n in range(1, 6):
+            ctr[n] = ctr.get(n, 100) + 1
+            r.send(n, ctr[n], 1, FLAG_HB)
+        time.sleep(1.0)
+        nodes1, _ = dump_nodes(r)
+        got = [n for n in range(1, 6) if nodes1.get(n, {}).get("accepted", 0) > nodes0.get(n, {}).get("accepted", 0)]
+        ok1 = got == [1, 2, 3, 4, 5]
+        r.note("CHECK step 1: accepted from nodes %s (want 1-5): %s" % (got, "ok" if ok1 else "FAIL"))
+        r.inj.s.close()
+        r.inj = inject.InjectorLink(a.inj, copies=1, spacing_ms=500)
+        acc0 = nodes1[a.node]["accepted"]
+        m0 = r.mark()
+        r.note("STEP 2 beacon: node %d, %d single-copy packets, 10 s apart" % (a.node, n_pkts))
+        t0, sent, unconfirmed = time.time(), 0, 0
+        for i in range(n_pkts):
+            while time.time() < t0 + i * 10.0:
+                time.sleep(0.1)
+            ctr[a.node] += 1
+            pkt = inject.signed(a.node, ctr[a.node], 1, batt=90, flags=FLAG_HB)
+            if r.inj.send(pkt):
+                sent += 1
+            else:
+                unconfirmed += 1
+            if i % 60 == 59:
+                r.note("STEP beacon progress: %d of %d sent" % (i + 1, n_pkts))
+        time.sleep(3.0)
+        nodes2, wifi2 = dump_nodes(r)
+        acc = nodes2[a.node]["accepted"] - acc0
+        wifi_lines = sum(1 for ln in r.cap.lines[m0:] if re.search(r"^WIFI attempt failed", ln))
+        ok_wifi2 = (wifi2 == "CONNECTED") if want_wifi == "connected" else (wifi2 != "CONNECTED" and wifi_lines > 0)
+        pct = 100.0 * acc / n_pkts
+        r.note("RESULT beacon node=%d sent=%d unconfirmed=%d accepted=%d of %d = %.2f %%; Wi-Fi at end %s, failed Wi-Fi attempts "
+               "during the beacon %d" % (a.node, sent, unconfirmed, acc, n_pkts, pct, wifi2, wifi_lines))
+        r.note("CHECK Wi-Fi %s for the whole beacon (end state %s, %d failed attempts): %s" % (want_wifi, wifi2, wifi_lines,
+                                                                                            "ok" if ok_wifi2 else "FAIL"))
+        ok2 = unconfirmed == 0 and pct >= 99.0
+        r.note("CHECK step 2: %.2f %% >= 99 %% with every send confirmed by the injector: %s" % (pct, "ok" if ok2 else "FAIL"))
+        if unconfirmed:
+            return r.close("BLOCKED", "%d sends not confirmed by the injector (setup)" % unconfirmed)
+        ok = ok1 and ok2 and ok_wifi2
+        return r.close("PASS" if ok else "FAIL", "beacon %d/%d = %.2f %% (>= 99 %%), nodes 1-5 %s, Wi-Fi %s" %
+                       (acc, n_pkts, pct, "ok" if ok1 else "MISSING", want_wifi))
+    except Fail as e:
+        return r.close("FAIL", str(e))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -650,6 +732,13 @@ def main(argv=None):
     p.add_argument("--events", type=int, required=True, help="60 (all delivered) or 120 (dropped = generated - superseded - 100)")
     p.add_argument("--minutes", type=float, default=30.0)
     p.set_defaults(fn=cmd_tc52)
+    p = sub.add_parser("beacon")
+    p.add_argument("--tc", required=True, help="TC-20 (Wi-Fi connected) or TC-53b (Wi-Fi association failing)")
+    p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
+    p.add_argument("--wifi", choices=("connected", "failing"), required=True)
+    p.add_argument("--node", type=int, default=3); p.add_argument("--minutes", type=float, default=60.0)
+    p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
+    p.set_defaults(fn=cmd_beacon)
     p = sub.add_parser("result")
     p.add_argument("--tc", required=True); p.add_argument("--result", required=True, choices=("PASS", "FAIL", "BLOCKED", "INCOMPLETE"))
     p.add_argument("--sha", help="sha7 of the run (default HEAD)"); p.add_argument("--note")
