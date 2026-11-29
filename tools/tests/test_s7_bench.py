@@ -37,7 +37,7 @@ class Args(unittest.TestCase):
         with self.assertRaises(SystemExit):
             sb.main(["beacon", "--tc", "TC-20", "--hub", "COM3", "--inj", "COM4"])
         with self.assertRaises(SystemExit):
-            sb.main(["beacon", "--tc", "TC-20", "--hub", "COM3", "--inj", "COM4", "--wifi", "off"])
+            sb.main(["beacon", "--tc", "TC-20", "--hub", "COM3", "--inj", "COM4", "--wifi", "none"])
 
     def test_s5_motor_sprint_option(self):
         import s5_bench
