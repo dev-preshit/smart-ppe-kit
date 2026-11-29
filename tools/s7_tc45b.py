@@ -2,15 +2,17 @@
 """TC-45b (TC-45 step 2, DECISIONS 2026-11-28 S6 report 4 Q1): the hub on Wi-Fi is a station only, and a port scan of its
 IP finds no open port. TEST TOOL.
 
-  py tools/s7_tc45b.py --hub COM3 --ip 192.168.29.40 [--rehearsal]
+  py tools/s7_tc45b.py --hub COM3 --ip 192.168.29.40 --control-ip 192.168.29.1 [--rehearsal]
 
 Steps (one log, test_logs/S7/TC-45b_<sha7>.log):
  1. firmware identity = HEAD (bench build, dump FW line), before anything else (RULES 4)
  2. the hub's station MAC from the PC's ARP table (after a ping), the PC's Wi-Fi scan (netsh wlan show networks
     mode=bssid): no BSSID within +-3 of the hub MAC (an ESP32 soft AP uses base MAC + 1), no SSID that looks like the hub
- 3. nmap -Pn -sT -p- (TCP connect, all 65535 ports) and nmap -Pn -sU --top-ports 100 (UDP, needs Npcap)
+ 3. control: nmap TCP top 20 of --control-ip (the router) must show >= 1 open port (the method sees open ports here);
+    then nmap -Pn -sT -p- (TCP connect, all 65535 ports, --max-retries 1 --min-rate 300: the hub answers no probe
+    to a closed port, 1000 ports took 205 s at the default retries) and nmap -Pn -sU --top-ports 100 (UDP, needs Npcap)
  4. the hub still answers (FW line again) after the scans
-Pass: no hub access point, 0 open TCP ports, 0 UDP ports in state "open" ("open|filtered" is listed, not counted: UDP
+Pass: control sees an open port, no hub access point, 0 open TCP ports ("filtered" = no answer, not open), 0 UDP ports in state "open" ("open|filtered" is listed, not counted: UDP
 gives no answer for a closed-or-filtered port on a host that drops ICMP), hub still running.
 """
 import argparse
@@ -105,7 +107,10 @@ class Log:
 
 
 def run(cmd, timeout):
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, errors="replace")
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, errors="replace")
+    except subprocess.TimeoutExpired:
+        return -1, "TIMEOUT after %d s (the log keeps a VERDICT: the check fails)" % timeout
     return p.returncode, (p.stdout or "") + (p.stderr or "")
 
 
@@ -114,9 +119,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--hub", required=True)
     ap.add_argument("--ip", required=True)
+    ap.add_argument("--control-ip", required=True, help="a host on the same LAN with an open TCP port (the router)")
     ap.add_argument("--rehearsal", action="store_true")
     a = ap.parse_args(argv)
-    if not re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", a.ip):
+    if not all(re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", x) for x in (a.ip, a.control_ip)):
         sys.exit("ERROR: --ip must be an IPv4 address")
     if not a.rehearsal and subprocess.run(["git", "diff", "--quiet", "HEAD"], cwd=os.path.dirname(HERE)).returncode != 0:
         sys.exit("ERROR: tracked files are modified: commit before an evidence run")
@@ -152,15 +158,24 @@ def main(argv=None):
         nm = nmap_exe()
         rc, ver = run([nm, "--version"], 30)
         log.note("STEP %s" % ver.strip().splitlines()[0] if ver.strip() else "STEP nmap version unknown")
+        rc, out = run([nm, "-Pn", "-sT", "--top-ports", "20", "-T4", "--reason", a.control_ip], 600)
+        log.note("STEP control nmap -Pn -sT --top-ports 20 %s (rc %d)\n%s" % (a.control_ip, rc, out.strip()))
+        hard, _ = open_ports(out)
+        ok = rc == 0 and len(hard) >= 1
+        checks.append(ok)
+        log.note("CHECK control: %d open ports on %s %s (the scan method sees an open port): %s"
+                 % (len(hard), a.control_ip, [h[0] for h in hard], "ok" if ok else "FAIL"))
         t0 = time.time()
-        rc, out = run([nm, "-Pn", "-sT", "-p-", "-T4", "--reason", a.ip], 1800)
-        log.note("STEP nmap -Pn -sT -p- -T4 --reason %s (rc %d, %.0f s)\n%s" % (a.ip, rc, time.time() - t0, out.strip()))
+        targs = ["-Pn", "-sT", "-p-", "-T4", "--max-retries", "1", "--min-rate", "300", "--reason", a.ip]
+        rc, out = run([nm] + targs, 5400)
+        log.note("STEP nmap %s (rc %d, %.0f s)\n%s" % (" ".join(targs), rc, time.time() - t0, out.strip()))
         hard, _ = open_ports(out)
         ok = rc == 0 and scanned_all(out, 65535) and not hard
         checks.append(ok)
-        log.note("CHECK TCP: %d open ports %s: %s" % (len(hard), [h[0] for h in hard], "ok" if ok else "FAIL"))
+        states = "; ".join(re.findall(r"(?m)^(?:All 65535 scanned ports.*|Not shown: .*)$", out)) or "states listed above"
+        log.note("CHECK TCP: %d open of 65535 %s (%s): %s" % (len(hard), [h[0] for h in hard], states, "ok" if ok else "FAIL"))
         t0 = time.time()
-        rc, out = run([nm, "-Pn", "-sU", "--top-ports", "100", "-T4", "--reason", a.ip], 1800)
+        rc, out = run([nm, "-Pn", "-sU", "--top-ports", "100", "-T4", "--reason", a.ip], 3600)
         log.note("STEP nmap -Pn -sU --top-ports 100 -T4 --reason %s (rc %d, %.0f s)\n%s" % (a.ip, rc, time.time() - t0, out.strip()))
         hard, soft = open_ports(out)
         ok = rc == 0 and scanned_all(out, 100) and not hard
