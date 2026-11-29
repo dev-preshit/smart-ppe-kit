@@ -383,9 +383,11 @@ def cmd_tc52(a):
         r.fresh_boot()
         m = r.mark()
         r.cap.send("dump")
-        line, _ = r.wait_line(r"heartbeat_s=(\d+)", m, 6)
-        if not line or not re.search(r"heartbeat_s=3600", line):
-            raise Fail("the hub is not at heartbeat_s=3600 (provision: prov hb 3600, prov restart)")
+        line, _ = r.wait_line(r"^DUMP hub .*heartbeat_s=\d+ ", m, 6)
+        hb = re.search(r"heartbeat_s=(\d+) ", line) if line else None
+        r.note("CHECK hub heartbeat for TC-52: %s" % (hb.group(1) if hb else "no DUMP hub line"))
+        if not hb or int(hb.group(1)) != 3600:
+            raise Fail("the hub is not at heartbeat_s=3600 (provision: prov hb 3600, prov restart); line: %r" % (line,))
         ctr = {n: c + 1000 for n, c in r.dump_counters().items()}
         r.send(1, ctr.get(1, 1000) + 1, 0, FLAG_EV)          # node 1 NOT_WORN for the whole run
         r.wait_empty(30)
