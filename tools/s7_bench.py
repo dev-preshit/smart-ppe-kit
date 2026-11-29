@@ -751,7 +751,7 @@ def cmd_soak(a):
         return r.close("FAIL", str(e))
 
 
-RERUN_TOOLS = ("s5_bench", "s5_motor")
+RERUN_TOOLS = ("s5_bench", "s5_motor", "s6_bench")
 
 
 def cmd_rerun(a):
