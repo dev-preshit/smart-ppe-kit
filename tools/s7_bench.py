@@ -35,6 +35,7 @@ import s7_check  # noqa: E402
 SPRINT = "S7"
 EQUIPMENT = ("equipment: EQ-09 = this PC (gateway stub in the driver process); EQ-06 = spare ESP32-C3 with tools/injector; "
              "hub reset by the USB RTS line (A-37)")
+AP_WAIT_S = 600                                        # TC-52 --outage ap: owner switches the router Wi-Fi by phone app
 FLAG_HB, FLAG_EV, FLAG_EV_BOOT = 0x40, 0x60, 0x70      # ver 1; EVENT; EVENT + BOOT (spec 3.1)
 
 
@@ -395,8 +396,8 @@ def cmd_tc52(a):
             m = r.mark()
             r.note("OWNER ACTION: switch the access point OFF now")
             print(">>> switch the access point OFF now")
-            if r.wait_line(r"^WIFI lost", m, 120)[0] is None:
-                raise Fail("the hub did not lose Wi-Fi within 120 s")
+            if r.wait_line(r"^WIFI lost", m, AP_WAIT_S)[0] is None:     # the owner's router app needs time (2026-11-29)
+                raise Fail("the hub did not lose Wi-Fi within %d s" % AP_WAIT_S)
         t_start = hub_time(r)
         r.note("STEP outage_start_hub_ms=%d" % t_start)
         period = minutes * 60.0 / a.events
@@ -417,8 +418,8 @@ def cmd_tc52(a):
         else:
             r.note("OWNER ACTION: switch the access point ON now")
             print(">>> switch the access point ON now")
-            if r.wait_line(r"^WIFI connected", r.mark(), 300)[0] is None:
-                raise Fail("the hub did not reconnect within 300 s")
+            if r.wait_line(r"^WIFI connected", r.mark(), AP_WAIT_S)[0] is None:
+                raise Fail("the hub did not reconnect within %d s" % AP_WAIT_S)
         r.wait_empty(240)
         ep = r.state.epoch
         r.wait_stored(lambda x: x["epoch"] == ep and x["msg"].get("msg_type") == "HUB_STATUS" and
