@@ -16,6 +16,7 @@ test key, the Wi-Fi network, gw = this PC's LAN IP and --port, and the same toke
   py tools/s7_bench.py tc52  --hub COM3 --inj COM8 --token-file ... --outage stub|ap --events 60|120   # 30 min outage, ~35 min
   py tools/s7_bench.py beacon --tc TC-20 --hub COM3 --inj COM4 --wifi connected --token-file ...   # 1 h beacon (TC-20; TC-53b --wifi failing)
   py tools/s7_bench.py soak --hub COM3 --inj COM4 --token-file ... --hours 4                   # TC-77 soak (SC-11 analyzer)
+  py tools/s7_bench.py rerun --tc TC-31 --tool s5_bench --token-file ... --expect HUB_BOOT -- boot --tc TC-31 --hub COM3 --inj COM4
   py tools/s7_bench.py result --tc TC-54 --result PASS [--sha 666de79]                 # one summary_s7.csv row from the log
 Add --rehearsal for a trial (log under test_logs/scratch, "not evidence").
 """
@@ -749,6 +750,72 @@ def cmd_soak(a):
         return r.close("FAIL", str(e))
 
 
+RERUN_TOOLS = ("s5_bench", "s5_motor")
+
+
+def cmd_rerun(a):
+    """S7 re-run of an S5 test with the gateway stub (test plan 6: 'From S7 the gateway stub'). The S5 driver captures
+    the hub serial into test_logs/S7/<TC>_<sha7>.log (--sprint S7) while this process runs the stub into
+    <TC>_<sha7>.gw.jsonl; then s7_check uplink (last boot complete + --expect messages stored). The final VERDICT line
+    appended to the log is PASS only if the S5 analyzer verdict and the uplink check both pass."""
+    if a.tool not in RERUN_TOOLS:
+        raise Fail("--tool must be one of %s" % (RERUN_TOOLS,))
+    if tree_dirty():
+        raise Fail("tracked files are modified: commit before an evidence run (HEAD sha names the log)")
+    sha = logger.git_sha7()
+    path = logger.log_path(a.tc, sprint=SPRINT)
+    gw_path = path[:-4] + ".gw.jsonl"
+    for p in (path, gw_path):
+        if os.path.exists(p):
+            raise Fail("%s exists: a log is one run (move a failed setup to test_logs/invalid/)" % p)
+    v = gws.load_validator()
+    token = gws.read_token(a.token_file) if a.token_file else None
+    if v is None or token is None:
+        raise Fail("the stub needs jsonschema and --token-file for evidence")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    state = gws.State(token=token, validator=v)
+    srv = gws.make_server("0.0.0.0", a.port, gw_path, state)
+    th = threading.Thread(target=srv.serve_forever, daemon=True)
+    th.start()
+    rest = [x for x in a.rest if x != "--"]
+    if "--tc" not in rest or rest[rest.index("--tc") + 1] != a.tc:
+        raise Fail("the driver arguments must carry the same --tc %s" % a.tc)
+    cmd = [sys.executable, os.path.join(HERE, a.tool + ".py"), "--sprint", SPRINT] + rest
+    print("stub on :%d -> %s; running: %s" % (a.port, gw_path, " ".join(cmd[1:])))
+    try:
+        rc = subprocess.run(cmd, cwd=logger.REPO).returncode
+        time.sleep(a.drain)                                        # let the hub deliver its tail before the stub stops
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    if not os.path.exists(path):
+        print("ERROR: the driver wrote no log at %s (rc %d)" % (path, rc))
+        return 2
+    with open(path, encoding="utf-8", errors="replace") as f:
+        text = f.read()
+    vs = re.findall(r"(?m)^(?:\S+ \| )?VERDICT (PASS|FAIL|BLOCKED)\b(.*)$", text)
+    v5 = vs[-1][0] if vs else "NONE"
+    import contextlib
+    import io
+    argv = ["uplink", "--serial", path, "--gateway", gw_path]
+    for e in a.expect or []:
+        argv += ["--expect", e]
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc7 = s7_check.main(argv)
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        f.write("%s | NOTE S7 re-run: gateway stub log %s (token checked, schema on), driver exit %d, S5 verdict %s\n"
+                % (logger.now_iso(), os.path.basename(gw_path), rc, v5))
+        for ln in buf.getvalue().splitlines():
+            f.write("%s | ANALYZE %s\n" % (logger.now_iso(), ln))
+        final = "PASS" if v5 == "PASS" and rc7 == 0 else ("BLOCKED" if v5 == "BLOCKED" else "FAIL")
+        f.write("%s | VERDICT %s S7 re-run: S5 analyzer %s, uplink %s\n" % (logger.now_iso(), final, v5, "PASS" if rc7 == 0 else "FAIL"))
+    if logger.git_sha7() != sha:
+        print("WARNING: HEAD changed during the run")
+    print("VERDICT %s (S5 analyzer %s, uplink %s)" % (final, v5, "PASS" if rc7 == 0 else "FAIL"))
+    return {"PASS": 0, "FAIL": 1}.get(final, 3)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -786,6 +853,12 @@ def main(argv=None):
     p.add_argument("--hours", type=float, default=4.0)
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_soak)
+    p = sub.add_parser("rerun")
+    p.add_argument("--tc", required=True); p.add_argument("--tool", required=True, choices=RERUN_TOOLS)
+    p.add_argument("--expect", action="append"); p.add_argument("--drain", type=float, default=20.0)
+    p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file", required=True)
+    p.add_argument("rest", nargs=argparse.REMAINDER, help="-- <driver subcommand and its arguments>")
+    p.set_defaults(fn=cmd_rerun)
     p = sub.add_parser("result")
     p.add_argument("--tc", required=True); p.add_argument("--result", required=True, choices=("PASS", "FAIL", "BLOCKED", "INCOMPLETE"))
     p.add_argument("--sha", help="sha7 of the run (default HEAD)"); p.add_argument("--note")

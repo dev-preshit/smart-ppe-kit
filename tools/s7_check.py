@@ -12,6 +12,8 @@ and the gateway stub JSONL (tools/gateway_stub.py) of the same run. Prints the n
       missing count = dropped + superseded of the first HUB_STATUS generated after the restore; with N given: all N
       events delivered (N <= 100) or dropped = generated in the outage - superseded - 100; backoff 1 s doubling to 30 s
       in the hub UPL lines, HTTP time <= 2 s + 0.5 s margin per attempt
+  py tools/s7_check.py uplink --serial hub.log --gateway gw.jsonl [--expect HUB_BOOT --expect HUB_FAULT:code=GUARD ...]
+      S7 re-runs of older tests: the last boot arrives complete (each MSG stored once, same fields), each --expect stored
   py tools/s7_check.py tc54 --gateway gw.jsonl
       11 consecutive HUB_STATUS of one epoch: 10 arrival intervals 60 +/- 3 s; content fields present
 """
@@ -297,6 +299,67 @@ def cmd_tc54(a):
     return 0 if not problems else 1
 
 
+def expect_match(spec, rec):
+    """spec 'TYPE' or 'TYPE:key=value' (key in the message or in its detail; values compared as text)."""
+    t, _, kvs = spec.partition(":")
+    m = rec.get("msg", {})
+    if m.get("msg_type") != t:
+        return False
+    if kvs:
+        k, _, v = kvs.partition("=")
+        have = m.get(k, m.get("detail", {}).get(k))
+        return str(have) == v
+    return True
+
+
+def cmd_uplink(a):
+    """S7 re-runs of S3/S5/S6 tests with the gateway stub: the LAST hub boot of the capture arrives complete (every MSG
+    line of that boot stored exactly once with the same fields, its epoch starting with HUB_BOOT hub_seq 0), and every
+    --expect message is stored at least once in the run. Earlier boots may lose their unsent tail at the reset (RAM buffer)."""
+    boots, _ = read_serial(a.serial)
+    recs = read_gateway(a.gateway)
+    ep = stored_by_epoch(recs)
+    problems, summary = [], {"boots_in_log": len(boots), "epochs": sorted(ep), "stored": sum(len(v) for v in ep.values())}
+    if not boots:
+        problems.append("no HUB_BOOT (hub_seq 0) in the capture")
+    elif not ep:
+        problems.append("nothing stored at the gateway")
+    else:
+        last, e = boots[-1], max(ep)
+        got = {}
+        for r in ep[e]:
+            got.setdefault(r["hub_seq"], []).append(r["msg"])
+        if ep[e][0]["msg"].get("msg_type") != "HUB_BOOT" or ep[e][0]["hub_seq"] != 0:
+            problems.append("the last epoch does not start with HUB_BOOT hub_seq 0")
+        for m in last:
+            js = got.get(m["seq"], [])
+            if len(js) != 1:
+                problems.append("last boot hub_seq %d (%s) stored %d times" % (m["seq"], m["type"], len(js)))
+                continue
+            bad = compare(m, js[0])
+            if bad:
+                problems.append("last boot hub_seq %d (%s) fields differ: %s" % (m["seq"], m["type"], ",".join(bad)))
+        extra = set(got) - {m["seq"] for m in last}
+        if extra:
+            problems.append("%d stored messages of the last epoch are not in the capture" % len(extra))
+        summary["last_boot_messages"] = len(last)
+    stored = [r for r in recs if r.get("stored")]
+    exp = {}
+    for spec in a.expect or []:
+        exp[spec] = sum(1 for r in stored if expect_match(spec, r))
+        if not exp[spec]:
+            problems.append("expected message %s not stored at the gateway" % spec)
+    summary["expected"] = exp
+    summary["schema_not_ok"] = sum(1 for r in stored if r.get("schema") not in ("ok", None))
+    if summary["schema_not_ok"]:
+        problems.append("%d stored messages failed the schema" % summary["schema_not_ok"])
+    print(json.dumps(summary, indent=1))
+    for p in problems:
+        print("PROBLEM", p)
+    print("VERDICT %s" % ("PASS" if not problems else "FAIL"))
+    return 0 if not problems else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -309,6 +372,9 @@ def main(argv=None):
     p.add_argument("--events", type=int); p.set_defaults(fn=cmd_tc52)
     p = sub.add_parser("tc54"); p.add_argument("--gateway", required=True); p.add_argument("--count", type=int, default=11)
     p.set_defaults(fn=cmd_tc54)
+    p = sub.add_parser("uplink"); p.add_argument("--serial", required=True); p.add_argument("--gateway", required=True)
+    p.add_argument("--expect", action="append", help="TYPE or TYPE:key=value that must be stored (repeatable)")
+    p.set_defaults(fn=cmd_uplink)
     a = ap.parse_args(argv)
     return a.fn(a)
 

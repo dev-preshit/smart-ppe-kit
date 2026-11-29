@@ -180,5 +180,49 @@ class Tc52(unittest.TestCase):
         self.assertEqual(sc.main(self.args(s, g)), 1)
 
 
+def fault_json(seq, code):
+    return {"msg_type": "HUB_FAULT", "vest_id": 1, "hub_seq": seq, "age_ms": 0, "detail": {"code": code}}
+
+
+class Uplink(unittest.TestCase):
+    """s7_check uplink: last boot complete at the gateway, --expect messages stored; earlier boots may lose a tail."""
+
+    def run_it(self, ser, gw, expect=()):
+        s, g = files(ser, gw)
+        argv = ["uplink", "--serial", s, "--gateway", g]
+        for e in expect:
+            argv += ["--expect", e]
+        return sc.main(argv)
+
+    def base(self):
+        ser = [boot_line()] + [pkt_line(1, 100, 100), pkt_line(2, 101, 200)]            # boot 1: seq 2 lost at the reset
+        ser += [boot_line(3), "MSG msg_type=HUB_FAULT vest_id=1 code=WDT_RESET t_ms=30 hub_seq=1", pkt_line(2, 300, 60)]
+        gw = [rec(boot_json(), 1), rec(pkt_json(1, 100), 1),
+              rec(boot_json("SW"), 2), rec(fault_json(1, "WDT_RESET"), 2), rec(pkt_json(2, 300), 2)]
+        return ser, gw
+
+    def test_pass_with_lost_tail_of_an_earlier_boot(self):
+        ser, gw = self.base()
+        self.assertEqual(self.run_it(ser, gw, ["HUB_BOOT", "HUB_FAULT:code=WDT_RESET"]), 0)
+
+    def test_missing_message_of_the_last_boot_fails(self):
+        ser, gw = self.base()
+        self.assertEqual(self.run_it(ser, gw[:-1]), 1)
+
+    def test_missing_expected_fails(self):
+        ser, gw = self.base()
+        self.assertEqual(self.run_it(ser, gw, ["HUB_FAULT:code=GUARD"]), 1)
+
+    def test_field_mismatch_fails(self):
+        ser, gw = self.base()
+        gw[-1]["msg"]["counter"] = 301
+        self.assertEqual(self.run_it(ser, gw), 1)
+
+    def test_schema_failure_fails(self):
+        ser, gw = self.base()
+        gw[1]["schema"] = "bad"
+        self.assertEqual(self.run_it(ser, gw), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
