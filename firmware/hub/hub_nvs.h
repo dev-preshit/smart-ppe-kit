@@ -5,6 +5,7 @@
 #include "src/hub_pipeline.h"
 #include "src/hub_persist.h"
 #include "ppe_prov.h"
+#include "hub_uplink_task.h"
 
 // S6 provisioning data (FR-41), same namespace. Keys: vest, key (32 bytes), ssid, pass, gw_ip (4 bytes), gw_port, token,
 // hb_s, margin_s. Secrets (key, pass, token) are never printed: show reports only whether they are set.
@@ -35,6 +36,8 @@ class HubNvsStore : public HubStore {
   bool read_params(uint32_t* heartbeat_s, uint32_t* margin_s, bool* found);
   // S6 provisioning. read_prov never fails on a missing key (fields stay unset); false = NVS not open.
   bool read_prov(HubProvData* d);
+  // S7: Wi-Fi and gateway fields for the uplink task (pass and token included: never printed). false = NVS not open.
+  bool read_uplink(HubUplinkCfg* c);
   bool write_field(const ppe_prov_cmd_t& c);   // one validated field (PPE_PROV_SET); false = NVS write failed
   bool zero_last_counter(uint8_t node_id);    // reset-counter: lcN = 0 at once (the persist queue also gets a reset item)
   bool erase_all();                            // factory-reset: every key of the namespace (provisioning, registry, params)

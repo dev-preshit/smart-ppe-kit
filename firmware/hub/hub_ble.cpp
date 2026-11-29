@@ -7,6 +7,7 @@
 #include "esp_task_wdt.h"
 #include "src/hub_scan_supervisor.h"
 #include "src/hub_msg.h"
+#include "hub_uplink_task.h"
 #ifdef PPE_TEST_HOOKS
 #include "src/hub_dump.h"
 #endif
@@ -32,27 +33,20 @@ static volatile uint32_t g_queue_full = 0, g_queue_max = 0;
 static HubRxStats g_rx;
 static HubScanSupervisor g_sup;
 
-// ---- hub messages (S5): serial line per message; the S7 uplink queue replaces the sink ---------------------------
-class SerialSink : public HubSink {
- public:
-  void emit(const HubMsg& m) override {
-    char b[200];
-    hub_msg_format(m, b, sizeof b);
-    Serial.printf("%s\r\n", b);        // one write call: lines of two tasks never interleave
-  }
-};
-static SerialSink g_serial_sink;
-static HubSink* g_sink = &g_serial_sink;
-void hub_set_sink(HubSink* sink) { g_sink = sink ? sink : &g_serial_sink; }
-
-// Take the pending messages under the lock, emit them after releasing it (serial output takes milliseconds and
-// holding the lock made the receive task wait, bench finding 2026-10-20).
+// ---- hub messages: S7 moves them into the uplink buffer under the pipeline lock (hub_seq in generation order, FR-50)
+// and prints one serial line each (with hub_seq) after the lock is released (serial output takes milliseconds and holding
+// the lock made the receive task wait, bench finding 2026-10-20).
+struct MsgBatch { HubMsg m[HUB_UPLINK_COLLECT_MAX]; uint32_t seq[HUB_UPLINK_COLLECT_MAX]; uint32_t n; };
+static void collect_locked(const HubResult* r, uint32_t now_ms, MsgBatch* b) {   // caller holds g_pipe_mx
+  const uint32_t n = hub_uplink_collect_locked(g_pipe, r, now_ms, b->m, b->seq, HUB_UPLINK_COLLECT_MAX);
+  b->n = n < HUB_UPLINK_COLLECT_MAX ? n : HUB_UPLINK_COLLECT_MAX;
+}
 static void emit_pending() {
-  HubMsg m[HUB_MSG_QUEUE_DEPTH];
+  static MsgBatch b;                     // only from setup() and the serial handler (loop task)
   xSemaphoreTake(g_pipe_mx, portMAX_DELAY);
-  uint32_t n = g_pipe.take_messages(m, HUB_MSG_QUEUE_DEPTH);
+  collect_locked(nullptr, (uint32_t)(esp_timer_get_time() / 1000), &b);
   xSemaphoreGive(g_pipe_mx);
-  for (uint32_t i = 0; i < n; i++) g_sink->emit(m[i]);
+  hub_uplink_print(b.m, b.seq, b.n);
 }
 static volatile uint32_t g_scan_end_reason = 0, g_scan_end_count = 0;
 #ifdef PPE_TEST_HOOKS
@@ -118,9 +112,11 @@ static void process_entry(const RxEntry& e) {
   }
 #endif
   uint32_t now_ms = (uint32_t)(esp_timer_get_time() / 1000);
+  static MsgBatch batch;                 // rx task only
   xSemaphoreTake(g_pipe_mx, portMAX_DELAY);
   HubResult r = g_pipe.process(e.data, e.len, e.nonconn != 0, now_ms);
   const bool alert = g_pipe.alert_active();
+  collect_locked(&r, now_ms, &batch);    // S7: PACKET (+ NODE_REBOOT), COUNTER_ANOMALY, then COMPLIANCE, in hub_seq order
   xSemaphoreGive(g_pipe_mx);
 #ifdef PPE_TEST_HOOKS
   if (r.verdict == HUB_V_ACCEPT) hub_marker_pulse();                           // bench marker: the accepted-packet point
@@ -134,13 +130,15 @@ static void process_entry(const RxEntry& e) {
   if (dt > 10000u) g_rx.over_10ms = g_rx.over_10ms + 1;
   g_rx.sum_us = g_rx.sum_us + dt;
   log_result(e, r, now_ms);
-  if (r.verdict == HUB_V_ACCEPT) emit_pending();       // COMPLIANCE on a vest-level change; after the timing above (TC-72)
+  hub_uplink_print(batch.m, batch.seq, batch.n);      // serial lines after the timing above (TC-72)
 }
 
 // ---- offline tick (FR-27, spec 8.2): evaluated every HUB_TICK_MS, independent of the scan and of Wi-Fi ----------
 static void tick_task(void*) {
   esp_task_wdt_add(NULL);                              // X-02
   uint32_t reported_write_fails = 0;
+  static MsgBatch batch;                               // tick task only
+  uint32_t next_status_ms = (uint32_t)(esp_timer_get_time() / 1000) + HUB_STATUS_PERIOD_MS;   // U-08: every 60 s from start
   TickType_t last = xTaskGetTickCount();
   for (;;) {
     vTaskDelayUntil(&last, pdMS_TO_TICKS(HUB_TICK_MS));
@@ -152,9 +150,22 @@ static void tick_task(void*) {
     const uint32_t wf = hub_persist_writes_failed();                                  // X-05: counted, RAM counters stay authoritative
     if (wf > reported_write_fails) { reported_write_fails = wf; g_pipe.note_fault(HUB_FAULT_NVS_WRITE, now_ms); }
     const bool alert = g_pipe.alert_active();
+    collect_locked(nullptr, now_ms, &batch);           // NODE_OFFLINE, COMPLIANCE, HUB_FAULT
+    uint32_t status_seq = 0;
+    const bool status_now = (int32_t)(now_ms - next_status_ms) >= 0;
+    if (status_now) {                                  // FR-54 / U-08: content taken now, independent of the Wi-Fi state
+      static HubStatusSnap snap;
+      hub_status_snapshot(g_pipe, now_ms, &snap);
+      status_seq = hub_uplink_push_status_locked(snap, g_pipe.vest_id(), now_ms);
+      next_status_ms += HUB_STATUS_PERIOD_MS;          // fixed 60 s grid, no drift from the tick
+    }
     xSemaphoreGive(g_pipe_mx);
     hub_motor_set_alert(alert);                        // OFFLINE starts the alert, a node that recovered stops it
-    emit_pending();                                    // NODE_OFFLINE, COMPLIANCE and HUB_FAULT lines
+    hub_uplink_print(batch.m, batch.seq, batch.n);
+    if (status_now) Serial.printf("MSG msg_type=HUB_STATUS vest_id=%u t_ms=%lu hub_seq=%lu\r\n", (unsigned)g_pipe.vest_id(),
+                                  (unsigned long)now_ms, (unsigned long)status_seq);
+    if (status_now) Serial.printf("HEAP free=%lu min=%lu t_ms=%lu\r\n", (unsigned long)esp_get_free_heap_size(),   // NFR-08, SC-11
+                                  (unsigned long)esp_get_minimum_free_heap_size(), (unsigned long)now_ms);
   }
 }
 
@@ -239,6 +250,7 @@ bool hub_ble_start(uint8_t vest_id, const uint8_t* key32, HubStore* store, bool 
                   hub_node_state_name(g_pipe.node(i).state));
 
   const uint32_t boot_ms = (uint32_t)(esp_timer_get_time() / 1000);
+  hub_uplink_init();                                   // S7: the buffer exists before HUB_BOOT (hub_seq 0)
   g_pipe.note_boot((uint32_t)rr, boot_ms);              // B-05: HUB_BOOT first, then the faults of this start in the B-05 order
   HubBootInfo bi = {rtc_fault, wdt_reset, key_ok, reg, params_ok};
   uint8_t faults[4];
@@ -336,6 +348,7 @@ void hub_hook_dump() {
   snap = g_pipe;
   xSemaphoreGive(g_pipe_mx);
   hub_dump_emit(snap, x, dump_emit, nullptr);
+  hub_uplink_print_state();
 }
 
 static void set_timing(bool margin, uint32_t v) {

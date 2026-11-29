@@ -20,12 +20,10 @@ struct HubRxStats {              // callback entry -> processing finished, per a
 bool hub_ble_start(uint8_t vest_id, const uint8_t* key32, HubStore* store, bool params_ok = true);
 void hub_apply_params(uint32_t heartbeat_s, uint32_t margin_s);   // provisioned timing read from NVS at boot (bounds are checked)
 
-// Where hub messages (COMPLIANCE, NODE_OFFLINE, HUB_BOOT, HUB_FAULT) go. Default: one serial line each (S5).
-// S7 plugs its uplink queue in here; nothing else in S5 changes.
-void hub_set_sink(HubSink* sink);
+// Hub messages go into the S7 uplink buffer (hub_uplink_task.h) and one serial "MSG ... hub_seq=N" line each.
 
 // reset-counter <1..5|all> (FR-43, S6): last_counter = 0 in RAM (under the lock) and in NVS (persist queue, FIFO after
-// every earlier accepted packet), then COUNTER_RESET goes to the sink. node_id 0 = all. False when the hub is not started.
+// every earlier accepted packet), then COUNTER_RESET goes to the uplink buffer. node_id 0 = all. False when the hub is not started.
 bool hub_reset_counter(uint8_t node_id);
 
 HubPipeline& hub_pipeline();                 // the one pipeline instance (dump reads it under the lock)
