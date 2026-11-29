@@ -17,6 +17,7 @@ test key, the Wi-Fi network, gw = this PC's LAN IP and --port, and the same toke
   py tools/s7_bench.py beacon --tc TC-20 --hub COM3 --inj COM4 --wifi connected --token-file ...   # 1 h beacon (TC-20; TC-53b --wifi failing)
   py tools/s7_bench.py soak --hub COM3 --inj COM4 --token-file ... --hours 4                   # TC-77 soak (SC-11 analyzer)
   py tools/s7_bench.py rerun --tc TC-31 --tool s5_bench --token-file ... --expect HUB_BOOT -- boot --tc TC-31 --hub COM3 --inj COM4
+  py tools/s7_bench.py tc24|tc32|tc72 --hub COM3 --token-file ...                         # S7 re-runs of the S3 bench tests (hub inject hook)
   py tools/s7_bench.py result --tc TC-54 --result PASS [--sha 666de79]                 # one summary_s7.csv row from the log
 Add --rehearsal for a trial (log under test_logs/scratch, "not evidence").
 """
@@ -816,10 +817,216 @@ def cmd_rerun(a):
     return {"PASS": 0, "FAIL": 1}.get(final, 3)
 
 
+def snap(r):
+    """inject.parse_dump of one fresh dump: {'g': {...}, 'n': {node: {...}}}."""
+    import inject
+    m = r.mark()
+    r.cap.send("dump")
+    if r.wait_line(r"^DUMP end", m, 6)[0] is None:
+        raise Fail("no dump")
+    return inject.parse_dump(r.cap.lines[m:])
+
+
+def hook_inject(r, pkts, pace_s=0.03):
+    """Packets through the hub serial hook 'inject <hex>' (same queue as the radio callback)."""
+    for p in pkts:
+        r.cap.send("inject " + p.hex())
+        time.sleep(pace_s)
+    time.sleep(0.5)
+
+
+def hub_ms(r):
+    return hub_time(r)
+
+
+def cmd_tc24(a):
+    """TC-24 bench re-run (counter rule and persistence) with the S7 gateway: COUNTER_ANOMALY stored at the gateway.
+    Packets through the hub inject hook (deterministic copies; same queue and pipeline as the radio path)."""
+    import inject
+    node = 1
+    r = Run(a, "TC-24", ["plan: node %d via the hub inject hook; step 1 five copies of one packet 300 ms apart: accepted +1, "
+                         "dup +4, last_seen set by the first copy only; step 2 100 older packets after it: replay +100, "
+                         "accepted +0, COUNTER_ANOMALY on serial and stored at the gateway; step 3 wait 3 s, reset the hub, "
+                         "replay the last accepted packet: not accepted, last_counter kept" % node])
+    checks = []
+    try:
+        r.fresh_boot()
+        s0 = snap(r)
+        c = s0["n"][node]["last_counter"] + 1000
+        pkt = inject.signed(node, c, 1)
+        t_first = hub_ms(r)
+        for i in range(5):
+            r.cap.send("inject " + pkt.hex())
+            time.sleep(0.3)
+        time.sleep(0.5)
+        s1 = snap(r)
+        d = inject.diff(s0, s1)
+        ls = s1["n"][node]["last_seen_ms"]
+        ok = d.get("n%d.accepted" % node) == 1 and d.get("n%d.dup" % node) == 4 and t_first <= ls <= t_first + 250
+        checks.append(ok)
+        r.note("CHECK step 1: diff %s, last_seen_ms %d (first copy sent at hub %d ms, the last at ~%d ms): %s"
+               % (d, ls, t_first, t_first + 1200, "ok" if ok else "FAIL"))
+        m2 = r.mark()
+        hook_inject(r, [inject.signed(node, c - 1 - i, 1) for i in range(100)])
+        s2 = snap(r)
+        d = inject.diff(s1, s2)
+        anomalies = [ln for ln in r.cap.lines[m2:] if re.search(r"MSG msg_type=COUNTER_ANOMALY vest_id=1 node_id=%d " % node, ln)]
+        ok = d.get("n%d.replay" % node) == 100 and not d.get("n%d.accepted" % node) and len(anomalies) >= 1
+        checks.append(ok)
+        r.note("CHECK step 2: diff %s, COUNTER_ANOMALY lines %d: %s" % (d, len(anomalies), "ok" if ok else "FAIL"))
+        r.wait_empty(30)
+        stored = r.stored(lambda x: x["msg"].get("msg_type") == "COUNTER_ANOMALY" and x["msg"].get("node_id") == node)
+        ok = len(stored) >= 1 and len(stored) == len(anomalies)
+        checks.append(ok)
+        r.note("CHECK S7: COUNTER_ANOMALY stored at the gateway %d (serial %d): %s" % (len(stored), len(anomalies), "ok" if ok else "FAIL"))
+        time.sleep(3.0)                                       # >= 2 s after the last copy: the persist task wrote it
+        r.fresh_boot()
+        s3 = snap(r)
+        r.cap.send("inject " + pkt.hex())
+        time.sleep(1.0)
+        s4 = snap(r)
+        d = inject.diff(s3, s4)
+        n4 = s4["n"][node]
+        ok = s3["n"][node]["last_counter"] == c and not d.get("n%d.accepted" % node) and (d.get("n%d.dup" % node, 0) + d.get("n%d.replay" % node, 0)) == 1
+        checks.append(ok)
+        r.note("CHECK step 3: after the reset last_counter %d (want %d), replayed packet diff %s, node now %s: %s"
+               % (s3["n"][node]["last_counter"], c, d, n4, "ok" if ok else "FAIL"))
+        r.wait_empty(30)
+        return r.close("PASS" if all(checks) else "FAIL", "checks %s" % checks)
+    except Fail as e:
+        return r.close("FAIL", str(e))
+
+
+def tc32_cases_at(node, base):
+    """inject.tc32_cases with every counter moved up by base (the hub's node keeps its earlier last_counter)."""
+    import inject
+    import gen_vectors as gv
+    good = inject.signed(node, base + 1)
+    cases = []
+    cases += [inject.signed(node, base + i + 1) for i in range(30)]
+    cases += [inject.signed(node, base + 30) for _ in range(20)]
+    cases += [inject.signed(node, base + i + 1) for i in range(8)]
+    for _ in range(5):
+        cases += [good[:20], good + b"\x00"]
+    cases += [gv.adv(gv.payload((v << 6) | 0x20, 1, node, 1, 90, base + 40)) for v in [0, 2, 3, 0, 2, 3, 0]]
+    cases += [gv.adv(gv.payload(0x60, 2 + i, node, 1, 90, base + 40)) for i in range(12)]
+    cases += [gv.adv(gv.payload(0x60, 1, n, 1, 90, base + 40)) for n in [0, 6, 0xFF] * 3]
+    for i in range(15):
+        bad = bytearray(inject.signed(node, base + 41 + i))
+        bad[-1 - (i % 8)] ^= 0x01
+        cases.append(bytes(bad))
+    cases += [gv.adv(gv.payload(0x60, 1, node, st, 90, base + 40)) for st in [2, 0xFF, 3, 0x80, 2, 0xFF]]
+    return cases
+
+
+def cmd_tc32(a):
+    """TC-32 re-run with the S7 step 3: the diag counters of the next HUB_STATUS equal the dump taken right after it."""
+    import inject
+    node = 2
+    want = {"g.drop_ver": 7, "g.drop_vest": 12, "g.drop_node": 9, "g.drop_state": 6, "n%d.accepted" % node: 30,
+            "n%d.dup" % node: 20, "n%d.replay" % node: 8, "n%d.hmac_fail" % node: 15}
+    r = Run(a, "TC-32", ["plan: 117 crafted packets via the hub inject hook (10 bad length, 7 version, 12 vest, 9 node, 15 HMAC, "
+                         "6 state, 20 dup, 8 replay, 30 accepted on node %d); dump deltas = the injected numbers (rx_total and "
+                         "drop_len also count room traffic: >= 117 and >= 10); S7: next HUB_STATUS diag = dump right after it" % node])
+    checks = []
+    try:
+        r.fresh_boot()                                        # a known gateway epoch for the HUB_STATUS lookup
+        s0 = snap(r)
+        base = s0["n"][node]["last_counter"] + 1000
+        cases = tc32_cases_at(node, base)
+        r.note("STEP inject %d packets" % len(cases))
+        hook_inject(r, cases)
+        s1 = snap(r)
+        d = inject.diff(s0, s1)
+        got = {k: d.get(k, 0) for k in want}
+        rx, dl = d.get("g.rx_total", 0), d.get("g.drop_len", 0)
+        ok = got == want and rx >= 117 and dl >= 10
+        checks.append(ok)
+        r.note("CHECK step 2: deltas %s (want %s); rx_total +%d (>= 117, room traffic +%d), drop_len +%d (>= 10): %s"
+               % (got, want, rx, rx - 117, dl, "ok" if ok else "FAIL"))
+        m = r.mark()
+        line, _ = r.wait_line(r"MSG msg_type=HUB_STATUS .* hub_seq=(\d+)", m, 75)
+        if not line:
+            raise Fail("no HUB_STATUS within 75 s")
+        s2 = snap(r)
+        seq = int(re.search(r"hub_seq=(\d+)", line).group(1))
+        r.wait_empty(30)
+        st = r.stored(lambda x: x["epoch"] == r.state.epoch and x["hub_seq"] == seq and x["msg"].get("msg_type") == "HUB_STATUS")
+        if not st:
+            raise Fail("HUB_STATUS hub_seq %d not stored at the gateway" % seq)
+        diag = st[-1]["msg"]["detail"]["diag"]
+        bad = []
+        for k in ("drop_ver", "drop_vest", "drop_node", "drop_state"):
+            if diag[k] != s2["g"][k]:
+                bad.append("%s %d != dump %d" % (k, diag[k], s2["g"][k]))
+        for k in ("rx_total", "drop_len"):
+            if not (0 <= s2["g"][k] - diag[k] <= 100):
+                bad.append("%s %d vs dump %d (room traffic margin 100)" % (k, diag[k], s2["g"][k]))
+        names = {"hmac_fail": "hmac_fail", "dup_count": "dup", "replay_count": "replay", "gap_count": "gap", "accepted": "accepted"}
+        for nd in diag["nodes"]:
+            for jk, dk in names.items():
+                if nd[jk] != s2["n"][nd["node_id"]][dk]:
+                    bad.append("node %d %s %d != dump %d" % (nd["node_id"], jk, nd[jk], s2["n"][nd["node_id"]][dk]))
+        ok = not bad
+        checks.append(ok)
+        r.note("CHECK S7 step 3: HUB_STATUS hub_seq %d diag vs dump: %s" % (seq, "ok (all equal)" if ok else "; ".join(bad)))
+        return r.close("PASS" if all(checks) else "FAIL", "checks %s" % checks)
+    except Fail as e:
+        return r.close("FAIL", str(e))
+
+
+def cmd_tc72(a):
+    """TC-72 re-run step 4: processing time with Wi-Fi active (uplink posting while packets are injected)."""
+    import inject
+    r = Run(a, "TC-72", ["plan: fresh boot; 1000 valid packets (nodes 1-5) via the hub inject hook at ~30/s while the uplink "
+                         "posts (Wi-Fi connected); then a burst of 25 (5 nodes x 5 copies) written in one go; pass: proc max <= "
+                         "10 ms, over_10ms 0, queue_full 0, burst 25/25 processed (accepted +1, dup +4 per node), UPL ok lines seen"])
+    try:
+        r.fresh_boot()
+        s0 = snap(r)
+        ctr = {n: s0["n"][n]["last_counter"] + 1000 for n in range(1, 6)}
+        m = r.mark()
+        pk = []
+        for i in range(1000):
+            n = 1 + i % 5
+            ctr[n] += 1
+            pk.append(inject.signed(n, ctr[n], i % 2))
+        r.note("STEP inject 1000 packets")
+        hook_inject(r, pk, pace_s=0.033)
+        s1 = snap(r)
+        burst = []
+        for n in range(1, 6):
+            ctr[n] += 1
+            burst += [inject.signed(n, ctr[n], 1)] * 5
+        r.note("STEP burst of 25 in one write")
+        r.cap.ser.write("".join("inject %s\n" % p.hex() for p in burst).encode())
+        time.sleep(3.0)
+        s2 = snap(r)
+        d = inject.diff(s1, s2)
+        burst_ok = all(d.get("n%d.accepted" % n) == 1 and d.get("n%d.dup" % n) == 4 for n in range(1, 6))
+        upl_ok = sum(1 for ln in r.cap.lines[m:] if ln.startswith("UPL ok"))
+        mm = r.mark()
+        r.cap.send("dump")
+        r.wait_line(r"^DUMP end", mm, 6)
+        text = "\n".join(r.cap.lines[mm:])
+        p = re.search(r"DUMP proc count=(\d+) last_us=(\d+) max_us=(\d+) avg_us=(\d+) over_10ms=(\d+)", text)
+        q = re.search(r"DUMP queue fill=\d+ depth=\d+ max_fill=(\d+) queue_full=(\d+)", text)
+        count, mx, avg, over = int(p.group(1)), int(p.group(3)), int(p.group(4)), int(p.group(5))
+        qfull = int(q.group(2))
+        ok = count >= 1025 and mx <= 10000 and over == 0 and qfull == 0 and burst_ok and upl_ok > 0
+        r.note("RESULT processed %d, max %d us, avg %d us, over_10ms %d, queue max_fill %s, queue_full %d; burst diff %s; "
+               "UPL ok lines during the run %d" % (count, mx, avg, over, q.group(1), qfull, d, upl_ok))
+        return r.close("PASS" if ok else "FAIL", "max %d us over %d packets, over_10ms %d, queue_full %d, burst %s, Wi-Fi uplink active (%d posts ok)"
+                       % (mx, count, over, qfull, "25/25" if burst_ok else "INCOMPLETE", upl_ok))
+    except Fail as e:
+        return r.close("FAIL", str(e))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn, inj in (("check", cmd_check, False), ("tc54", cmd_tc54, False), ("tc76", cmd_tc76, True), ("tc50", cmd_tc50, True)):
+    for name, fn, inj in (("check", cmd_check, False), ("tc54", cmd_tc54, False), ("tc76", cmd_tc76, True), ("tc50", cmd_tc50, True),
+                          ("tc24", cmd_tc24, False), ("tc32", cmd_tc32, False), ("tc72", cmd_tc72, False)):
         p = sub.add_parser(name)
         p.add_argument("--hub", required=True)
         if inj:
