@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""S7 uplink bench driver (TC-50, TC-52, TC-54, TC-76; 'check' = setup check). TEST TOOL, public Appendix A test key only.
+
+One process runs the gateway stub (tools/gateway_stub.py, in a thread), captures the hub serial port
+(tools/logger.py format) and drives the injector C3 (tools/injector, on air, 5 copies 500 ms apart). Stub arrival times
+and injector send times come from the same PC monotonic clock (TC-76).
+Logs: test_logs/S7/<TC>_<sha7>.log (hub serial + driver notes) and test_logs/S7/<TC>_<sha7>.gw.jsonl (stub).
+The hub must run the bench build of HEAD (FW line checked before any log is opened, RULES 4), be provisioned with the
+test key, the Wi-Fi network, gw = this PC's LAN IP and --port, and the same token as --token-file (tools/provision.py).
+
+  py tools/s7_bench.py check --hub COM3 --token-file C:\\keys\\gw_token.txt          # Wi-Fi + firewall + token, not evidence
+  py tools/s7_bench.py tc54  --hub COM3 --token-file ...                             # ~12.5 min, no injector
+  py tools/s7_bench.py tc76  --hub COM3 --inj COM8 --token-file ...                  # 50 packets ~2.5 s apart, ~3 min
+  py tools/s7_bench.py tc50  --hub COM3 --inj COM8 --token-file ...                  # mixed events, lost response, hub reset, ~8 min
+  py tools/s7_bench.py tc52  --hub COM3 --inj COM8 --token-file ... --outage stub|ap --events 60|120   # 30 min outage, ~35 min
+Add --rehearsal for a trial (log under test_logs/scratch, "not evidence").
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import gateway_stub as gws  # noqa: E402
+import logger  # noqa: E402
+import s7_check  # noqa: E402
+
+SPRINT = "S7"
+EQUIPMENT = ("equipment: EQ-09 = this PC (gateway stub in the driver process); EQ-06 = spare ESP32-C3 with tools/injector; "
+             "hub reset by the USB RTS line (A-37)")
+FLAG_HB, FLAG_EV, FLAG_EV_BOOT = 0x40, 0x60, 0x70      # ver 1; EVENT; EVENT + BOOT (spec 3.1)
+
+
+class Fail(Exception):
+    pass
+
+
+def tree_dirty():
+    r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=logger.REPO, capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
+class Run:
+    """Stub + hub capture (+ injector) for one TC. Closing writes the VERDICT note."""
+
+    def __init__(self, a, tc, extra=()):
+        import s5_bench
+        self.a, self.tc = a, tc
+        sprint = "scratch" if a.rehearsal else SPRINT
+        self.path = logger.log_path(tc, sprint=sprint)
+        self.gw_path = self.path[:-4] + ".gw.jsonl"
+        for p in (self.path, self.gw_path):
+            if os.path.exists(p):
+                raise Fail("%s exists: a log is one run (move a failed setup to test_logs/invalid/)" % p)
+        if not a.rehearsal and tree_dirty():
+            raise Fail("tracked files are modified: commit before an evidence run (HEAD sha names the log)")
+        self.sha = logger.git_sha7()
+        fw = s5_bench.fw_check(a.hub)                       # exits before any log on a mismatch
+        v = gws.load_validator()
+        if v is None and not a.rehearsal:
+            raise Fail("jsonschema is not installed: the stub cannot validate (TC-51), evidence refused")
+        token = gws.read_token(a.token_file) if a.token_file else None
+        if token is None and not a.rehearsal:
+            raise Fail("--token-file is required for evidence (the token check is part of SC-05)")
+        self.state = gws.State(token=token, validator=v)
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        self.srv = gws.make_server("0.0.0.0", a.port, self.gw_path, self.state)
+        self.srv_t = threading.Thread(target=self.srv.serve_forever, daemon=True)
+        self.srv_t.start()
+        header = [h for h in logger.header_lines(tc, False) if not h.startswith("tool=")]
+        header += ["tool=s7_bench.py (capture through tools/logger.py, gateway stub in process)",
+                   "mode=%s" % ("rehearsal (not evidence)" if a.rehearsal else "evidence"), EQUIPMENT, fw,
+                   "gateway_log=%s" % os.path.basename(self.gw_path), "stub_port=%d token=%s schema=%s" %
+                   (a.port, "checked" if token else "unchecked", "on" if v else "unchecked")] + list(extra)
+        self.cap = logger.Capture(a.hub, 115200, self.path, header)
+        self.inj = None
+        print("log:", self.path)
+        print("gateway log:", self.gw_path)
+
+    # ---- helpers
+    def note(self, text):
+        self.cap.note(text)
+        print(text)
+
+    def mark(self):
+        return len(self.cap.lines)
+
+    def wait_line(self, regex, since, timeout_s):
+        rx = re.compile(regex)
+        end, pos = time.time() + timeout_s, since
+        while time.time() < end:
+            n = len(self.cap.lines)
+            while pos < n:
+                if rx.search(self.cap.lines[pos]):
+                    return self.cap.lines[pos], pos
+                pos += 1
+            time.sleep(0.05)
+        return None, pos
+
+    def command(self, text, answer, timeout_s=5):
+        m = self.mark()
+        self.cap.send(text)
+        line, _ = self.wait_line(answer, m, timeout_s)
+        if line is None:
+            raise Fail("no answer to '%s'" % text)
+        return line
+
+    def usb_reset(self):
+        self.note("STEP reset the hub by the USB RTS line")
+        self.cap.ser.dtr = False
+        self.cap.ser.rts = True
+        time.sleep(0.1)
+        self.cap.ser.rts = False
+
+    def stored(self, pred=lambda r: True):
+        out = []
+        if not os.path.exists(self.gw_path):
+            return out
+        with open(self.gw_path, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    r = json.loads(line)
+                    if r.get("stored") and pred(r):
+                        out.append(r)
+        return out
+
+    def wait_stored(self, pred, timeout_s, label):
+        end = time.time() + timeout_s
+        while time.time() < end:
+            got = self.stored(pred)
+            if got:
+                return got[-1]
+            time.sleep(0.2)
+        raise Fail("timeout (%d s) waiting for %s at the gateway" % (timeout_s, label))
+
+    def fresh_boot(self):
+        """USB reset; wait for HUB_BOOT on serial, Wi-Fi up and the HUB_BOOT stored at the stub (a new epoch)."""
+        ep0 = self.state.epoch
+        m = self.mark()
+        self.usb_reset()
+        if self.wait_line(r"MSG msg_type=HUB_BOOT .* hub_seq=0", m, 30)[0] is None:
+            raise Fail("no HUB_BOOT after the reset")
+        if self.wait_line(r"^WIFI connected", m, 60)[0] is None:
+            raise Fail("Wi-Fi did not connect within 60 s after boot (network, password or AP)")
+        self.wait_stored(lambda r: r.get("epoch", 0) > ep0 and r["msg"].get("msg_type") == "HUB_BOOT", 30, "HUB_BOOT")
+        self.note("STEP boot epoch %d at the gateway" % self.state.epoch)
+
+    def dump_counters(self):
+        m = self.mark()
+        self.cap.send("dump")
+        if self.wait_line(r"^DUMP end", m, 6)[0] is None:
+            raise Fail("no dump")
+        ctr = {}
+        for ln in self.cap.lines[m:]:
+            mm = re.search(r"node=(\d) .*last_counter=(\d+)", ln) or re.search(r"node (\d) .*last_counter=(\d+)", ln)
+            if mm:
+                ctr[int(mm.group(1))] = int(mm.group(2))
+        return ctr
+
+    def wait_empty(self, timeout_s=30):
+        """Until the dump's UPLINK line shows fill=0 and nothing in flight (so a reset loses no generated message)."""
+        end = time.time() + timeout_s
+        while time.time() < end:
+            m = self.mark()
+            self.cap.send("dump")
+            line, _ = self.wait_line(r"^UPLINK fill=", m, 6)
+            if line and " fill=0 " in line and "in_flight=0" in line:
+                return
+            time.sleep(1.0)
+        raise Fail("the uplink buffer did not empty within %d s" % timeout_s)
+
+    def open_injector(self):
+        import inject
+        self.inj = inject.InjectorLink(self.a.inj, copies=5, spacing_ms=500)
+
+    def send(self, node, ctr, state=1, flags=FLAG_EV, batt=90):
+        import inject
+        pkt = inject.signed(node, ctr, state, batt=batt, flags=flags)
+        t = time.monotonic()
+        self.note("INJ node=%d ctr=%d state=%d flags=0x%02X t_send_mono_ms=%d hex=%s" % (node, ctr, state, flags,
+                                                                                       int((t - gws.T0) * 1000), pkt.hex()))
+        if not self.inj.send(pkt):
+            raise Fail("injector did not confirm the burst")
+        return t
+
+    def close(self, verdict, msg):
+        if not self.a.rehearsal and logger.git_sha7() != self.sha:
+            verdict, msg = "BLOCKED", "HEAD changed during the run: " + msg
+        self.note("VERDICT %s %s" % (verdict, msg))
+        self.cap.close()
+        if self.inj:
+            self.inj.s.close()
+        self.srv.shutdown()
+        self.srv.server_close()
+        if self.a.rehearsal:
+            print("(rehearsal: not evidence, no row)")
+        return {"PASS": 0, "FAIL": 1}.get(verdict, 3)
+
+
+def analyzer(run, argv):
+    """Runs s7_check with its output in the hub log too. Returns (verdict, last line)."""
+    import contextlib
+    import io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = s7_check.main(argv)
+    for ln in buf.getvalue().splitlines():
+        run.note("ANALYZE " + ln)
+    return ("PASS" if rc == 0 else "FAIL"), buf.getvalue().strip().splitlines()[-1]
+
+
+# ------------------------------------------------------------------------------------------------ runs
+def cmd_check(a):
+    a.rehearsal = True
+    r = Run(a, "S7-check")
+    try:
+        r.fresh_boot()
+        r.wait_stored(lambda x: x["msg"].get("msg_type") == "HUB_STATUS", 75, "the first HUB_STATUS")
+        rec = r.stored()
+        return r.close("PASS", "setup ok: Wi-Fi up, token %s, %d messages stored" % (rec[-1].get("auth"), len(rec)))
+    except Fail as e:
+        bad = [x for x in open(r.gw_path, encoding="utf-8")] if os.path.exists(r.gw_path) else []
+        return r.close("FAIL", "%s (stub saw %d requests)" % (e, len(bad)))
+
+
+def cmd_tc54(a):
+    r = Run(a, "TC-54", ["plan: fresh hub boot, then 11 consecutive HUB_STATUS (10 intervals 60 +/- 3 s by gateway arrival)"])
+    try:
+        r.fresh_boot()
+        end = time.time() + 13.5 * 60
+        while time.time() < end:
+            n = len(r.stored(lambda x: x["epoch"] == r.state.epoch and x["msg"].get("msg_type") == "HUB_STATUS"))
+            if n >= 11:
+                break
+            time.sleep(5)
+        v, last = analyzer(r, ["tc54", "--gateway", r.gw_path])
+        return r.close(v, last)
+    except Fail as e:
+        return r.close("FAIL", str(e))
+
+
+def cmd_tc76(a):
+    r = Run(a, "TC-76", ["plan: 50 packets on air (node 2, alternating WORN/NOT_WORN events), latency = stub arrival - "
+                         "injector send start (same PC clock, radio time not subtracted), pass: all <= 5 s"])
+    try:
+        r.open_injector()
+        ctr0 = r.dump_counters().get(2, 0) + 100
+        sends = []
+        for i in range(50):
+            ctr = ctr0 + i
+            t = r.send(2, ctr, state=i % 2)
+            sends.append((ctr, t))
+            time.sleep(0.3)
+        time.sleep(6)
+        lat = []
+        for ctr, t in sends:
+            got = r.stored(lambda x: x["msg"].get("msg_type") == "PACKET" and x["msg"].get("node_id") == 2 and x["msg"].get("counter") == ctr)
+            if not got:
+                lat.append(None)
+                continue
+            arrival = gws.T0 + got[0]["mono_ms"] / 1000.0
+            lat.append(round(arrival - t, 3))
+        missing = [sends[i][0] for i, x in enumerate(lat) if x is None]
+        vals = [x for x in lat if x is not None]
+        over = [x for x in vals if x > 5.0]
+        r.note("RESULT latencies_s=%s" % lat)
+        r.note("RESULT n=%d max_s=%.3f mean_s=%.3f over_5s=%d missing=%s" % (len(vals), max(vals) if vals else -1,
+                                                                            sum(vals) / len(vals) if vals else -1, len(over), missing))
+        ok = len(vals) == 50 and not over
+        return r.close("PASS" if ok else "FAIL", "%d of 50 within 5 s, max %.3f s%s" % (len(vals) - len(over), max(vals) if vals else -1,
+                                                                                      ", missing ctr %s" % missing if missing else ""))
+    except Fail as e:
+        return r.close("FAIL", str(e))
+
+
+def cmd_tc50(a):
+    r = Run(a, "TC-50", ["plan: boot 1 = hub reset, heartbeat 60 / margin 0 by hook (OFFLINE after 120 s), PACKET events and "
+                         "heartbeats on nodes 1-5, COMPLIANCE changes, BOOT=1 packet (NODE_REBOOT), replay (COUNTER_ANOMALY), "
+                         "reset-counter 5 (COUNTER_RESET), fault nvs-write (HUB_FAULT), node 5 silent (NODE_OFFLINE), "
+                         "HUB_STATUS every 60 s, one lost response; boot 2 = hub reset by RTS, more packets; "
+                         "pass: every hub message stored exactly once with the same fields, lost response stored once"])
+    try:
+        r.open_injector()
+        r.fresh_boot()
+        ctr = {n: c + 1000 for n, c in r.dump_counters().items()}
+        for n in range(1, 6):
+            ctr.setdefault(n, 1000)
+        r.command("set heartbeat 60", r"PPE_HOOK set heartbeat 60 ok")
+        r.command("set margin 0", r"PPE_HOOK set margin 0 ok")
+
+        def nxt(n, step=1):
+            ctr[n] += step
+            return ctr[n]
+        for n in range(1, 6):                                   # all WORN: COMPLIANCE COMPLIANT
+            r.send(n, nxt(n), 1, FLAG_EV)
+        r.send(3, nxt(3), 0, FLAG_EV)                           # NON_COMPLIANT
+        r.state.ctl({"lose": 1})                                # step 3: the next message is stored, its answer lost
+        r.note("STEP stub: lose the answer of the next stored message")
+        r.send(3, nxt(3), 1, FLAG_EV)                           # COMPLIANT again
+        r.send(4, nxt(4, 70), 1, FLAG_EV_BOOT)                  # node 4 rebooted: PACKET + NODE_REBOOT (missed 69)
+        r.send(2, ctr[2] - 5, 1, FLAG_EV)                       # replay: COUNTER_ANOMALY
+        r.command("reset-counter 5", r"OK reset-counter node=5")  # COUNTER_RESET
+        ctr[5] = 10
+        r.send(5, nxt(5), 1, FLAG_HB)
+        r.command("fault nvs-write", r"PPE_HOOK fault nvs-write")  # HUB_FAULT NVS_WRITE
+        t_last5 = time.time()
+        k = 0
+        while time.time() - t_last5 < 135:                      # node 5 silent: NODE_OFFLINE after 120 s; 1-4 keep sending
+            n = 1 + k % 4
+            r.send(n, nxt(n), 1, FLAG_HB if k % 3 else FLAG_EV)
+            k += 1
+        r.wait_line(r"MSG msg_type=NODE_OFFLINE .*node_id=5", 0, 5)
+        r.wait_empty(30)
+        r.fresh_boot()                                          # step 4: second boot
+        for i in range(8):
+            n = 1 + i % 5
+            r.send(n, nxt(n), 1, FLAG_EV)
+        r.wait_empty(30)
+        n_msgs = sum(1 for ln in r.cap.lines if re.search(r"^MSG msg_type=\w+ .* hub_seq=\d+", ln))
+        r.note("STEP hub messages logged: %d" % n_msgs)
+        v, last = analyzer(r, ["tc50", "--serial", r.path, "--gateway", r.gw_path, "--events", "50", "--boots", "2"])
+        v51, last51 = analyzer(r, ["tc51", "--gateway", r.gw_path])
+        r.note("RESULT TC-51 step 2/3 on this run: %s" % last51)
+        return r.close(v, last)
+    except Fail as e:
+        return r.close("FAIL", str(e))
+
+
+def hub_time(r):
+    line = r.command("time", r"PPE_HOOK time t_ms=(\d+)")
+    return int(re.search(r"t_ms=(\d+)", line).group(1))
+
+
+def cmd_tc52(a):
+    minutes = a.minutes
+    r = Run(a, "TC-52" if a.events <= 100 else "TC-52b", [
+        "plan: controlled setup (hub provisioned hb_s=3600, injected nodes send no heartbeats), node 1 held NOT_WORN, "
+        "fresh boot, outage %d min by %s with %d events on node 2 (alternating states, so no COMPLIANCE), restore, "
+        "analyzer tc52 (order, oldest missing, dropped + superseded, backoff, 2 s timeout)" %
+        (minutes, "the stub answering 503" if a.outage == "stub" else "the access point switched off by the owner", a.events)])
+    try:
+        r.open_injector()
+        r.fresh_boot()
+        m = r.mark()
+        r.cap.send("dump")
+        line, _ = r.wait_line(r"heartbeat_s=(\d+)", m, 6)
+        if not line or not re.search(r"heartbeat_s=3600", line):
+            raise Fail("the hub is not at heartbeat_s=3600 (provision: prov hb 3600, prov restart)")
+        ctr = {n: c + 1000 for n, c in r.dump_counters().items()}
+        r.send(1, ctr.get(1, 1000) + 1, 0, FLAG_EV)          # node 1 NOT_WORN for the whole run
+        r.wait_empty(30)
+        if a.outage == "stub":
+            r.state.ctl({"mode": "fail"})
+            r.note("STEP outage start: stub answers 503")
+        else:
+            m = r.mark()
+            r.note("OWNER ACTION: switch the access point OFF now")
+            print(">>> switch the access point OFF now")
+            if r.wait_line(r"^WIFI lost", m, 120)[0] is None:
+                raise Fail("the hub did not lose Wi-Fi within 120 s")
+        t_start = hub_time(r)
+        r.note("STEP outage_start_hub_ms=%d" % t_start)
+        period = minutes * 60.0 / a.events
+        t0 = time.time()
+        c2 = ctr.get(2, 1000)
+        for i in range(a.events):
+            while time.time() < t0 + i * period:
+                time.sleep(0.2)
+            c2 += 1
+            r.send(2, c2, i % 2, FLAG_EV)
+        while time.time() < t0 + minutes * 60.0:
+            time.sleep(0.5)
+        t_end = hub_time(r)
+        r.note("STEP outage_end_hub_ms=%d" % t_end)
+        if a.outage == "stub":
+            r.state.ctl({"mode": "ok"})
+            r.note("STEP restore: stub answers 200")
+        else:
+            r.note("OWNER ACTION: switch the access point ON now")
+            print(">>> switch the access point ON now")
+            if r.wait_line(r"^WIFI connected", r.mark(), 300)[0] is None:
+                raise Fail("the hub did not reconnect within 300 s")
+        r.wait_empty(240)
+        ep = r.state.epoch
+        r.wait_stored(lambda x: x["epoch"] == ep and x["msg"].get("msg_type") == "HUB_STATUS" and
+                      x["msg"]["detail"].get("uptime_s", 0) * 1000 > t_end, 90, "a HUB_STATUS generated after the restore")
+        r.wait_empty(30)
+        v, last = analyzer(r, ["tc52", "--serial", r.path, "--gateway", r.gw_path, "--outage-start", str(t_start),
+                               "--outage-end", str(t_end), "--events", str(a.events)])
+        v51, last51 = analyzer(r, ["tc51", "--gateway", r.gw_path, "--allow-gaps"])
+        r.note("RESULT TC-51 step 2 (schema) on this run: %s" % last51)
+        return r.close(v, last)
+    except Fail as e:
+        return r.close("FAIL", str(e))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name, fn, inj in (("check", cmd_check, False), ("tc54", cmd_tc54, False), ("tc76", cmd_tc76, True), ("tc50", cmd_tc50, True)):
+        p = sub.add_parser(name)
+        p.add_argument("--hub", required=True)
+        if inj:
+            p.add_argument("--inj", required=True)
+        p.add_argument("--port", type=int, default=8080, help="stub TCP port (the hub's provisioned gw port)")
+        p.add_argument("--token-file")
+        p.add_argument("--rehearsal", action="store_true")
+        p.set_defaults(fn=fn)
+    p = sub.add_parser("tc52")
+    p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
+    p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
+    p.add_argument("--outage", choices=("stub", "ap"), required=True)
+    p.add_argument("--events", type=int, required=True, help="60 (all delivered) or 120 (dropped = generated - superseded - 100)")
+    p.add_argument("--minutes", type=float, default=30.0)
+    p.set_defaults(fn=cmd_tc52)
+    a = ap.parse_args(argv)
+    try:
+        return a.fn(a)
+    except Fail as e:
+        print("ERROR:", e)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
