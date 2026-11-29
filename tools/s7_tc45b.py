@@ -9,8 +9,9 @@ Steps (one log, test_logs/S7/TC-45b_<sha7>.log):
  2. the hub's station MAC from the PC's ARP table (after a ping), the PC's Wi-Fi scan (netsh wlan show networks
     mode=bssid): no BSSID within +-3 of the hub MAC (an ESP32 soft AP uses base MAC + 1), no SSID that looks like the hub
  3. control: nmap TCP top 20 of --control-ip (the router) must show >= 1 open port (the method sees open ports here);
-    then nmap -Pn -sT -p- (TCP connect, all 65535 ports, --max-retries 1 --min-rate 300: the hub answers no probe
-    to a closed port, 1000 ports took 205 s at the default retries) and nmap -Pn -sU --top-ports 100 (UDP, needs Npcap)
+    then nmap -Pn -sS -p- (TCP SYN through Npcap, all 65535 ports; the Windows connect scan -sT saw every hub port as
+    "filtered" and took 205 s per 1000 ports, the SYN scan sees the hub's resets = closed, 1000 ports in ~13 s)
+    and nmap -Pn -sU --top-ports 100 (UDP, needs Npcap)
  4. the hub still answers (FW line again) after the scans
 Pass: control sees an open port, no hub access point, 0 open TCP ports ("filtered" = no answer, not open), 0 UDP ports in state "open" ("open|filtered" is listed, not counted: UDP
 gives no answer for a closed-or-filtered port on a host that drops ICMP), hub still running.
@@ -158,15 +159,15 @@ def main(argv=None):
         nm = nmap_exe()
         rc, ver = run([nm, "--version"], 30)
         log.note("STEP %s" % ver.strip().splitlines()[0] if ver.strip() else "STEP nmap version unknown")
-        rc, out = run([nm, "-Pn", "-sT", "--top-ports", "20", "-T4", "--reason", a.control_ip], 600)
-        log.note("STEP control nmap -Pn -sT --top-ports 20 %s (rc %d)\n%s" % (a.control_ip, rc, out.strip()))
+        rc, out = run([nm, "-Pn", "-sS", "--top-ports", "20", "-T4", "--reason", a.control_ip], 600)
+        log.note("STEP control nmap -Pn -sS --top-ports 20 %s (rc %d)\n%s" % (a.control_ip, rc, out.strip()))
         hard, _ = open_ports(out)
         ok = rc == 0 and len(hard) >= 1
         checks.append(ok)
         log.note("CHECK control: %d open ports on %s %s (the scan method sees an open port): %s"
                  % (len(hard), a.control_ip, [h[0] for h in hard], "ok" if ok else "FAIL"))
         t0 = time.time()
-        targs = ["-Pn", "-sT", "-p-", "-T4", "--max-retries", "1", "--min-rate", "300", "--reason", a.ip]
+        targs = ["-Pn", "-sS", "-p-", "-T4", "--reason", a.ip]
         rc, out = run([nm] + targs, 5400)
         log.note("STEP nmap %s (rc %d, %.0f s)\n%s" % (" ".join(targs), rc, time.time() - t0, out.strip()))
         hard, _ = open_ports(out)
