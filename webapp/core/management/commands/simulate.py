@@ -1,4 +1,4 @@
-"""Demo hubs: one thread per kit in webapp/var/demo_tokens.json posts uplink messages over HTTP like a real hub
+"""Demo hubs: one thread per kit in <runtime folder>/demo_tokens.json posts uplink messages over HTTP like a real hub
 (token header, hub_seq from 0 at HUB_BOOT, HUB_STATUS every 60 s, retry on failure). DEMO DATA, not evidence.
 
   py manage.py simulate [--url http://127.0.0.1:8000/uplink] [--kits 1,2,3]

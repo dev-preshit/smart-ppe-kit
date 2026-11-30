@@ -1,6 +1,7 @@
 """Demo data: roles, one user per role (random passwords), 3 kits (random tokens), 6 fictional workers, 2 kits assigned.
 
-Passwords and tokens are written only to webapp/var/ (git-ignored): demo_users.txt, demo_tokens.json. Re-running
+Passwords and tokens are written only to the runtime folder outside the repo (settings.VAR_DIR, default
+%LOCALAPPDATA%/SmartPPE/webapp): demo_users.txt, demo_tokens.json. Re-running
 keeps what exists. Demo rule settings make things happen fast: a mistake counts after 30 s, reward after 2 min.
 """
 import json

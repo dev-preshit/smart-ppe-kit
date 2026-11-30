@@ -1,7 +1,8 @@
 """Django settings for the Smart PPE web app (S8 demo, local network only).
 
-Secrets never go into the repo: the Django secret key is generated on first start into webapp/var/secret_key
-(webapp/var/ is git-ignored, like the database and the demo passwords).
+Runtime data never lives in the repo folder (DECISIONS 2026-11-30 S8 report 1 Q2 A): the SQLite database, the
+Django secret key (generated on first start), the demo passwords and the demo hub tokens are kept in
+%LOCALAPPDATA%/SmartPPE/webapp (override with the environment variable PPE_VAR).
 """
 import os
 import secrets
@@ -9,8 +10,9 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent          # webapp/
 REPO_DIR = BASE_DIR.parent
-VAR_DIR = BASE_DIR / "var"
-VAR_DIR.mkdir(exist_ok=True)
+VAR_DIR = Path(os.environ.get("PPE_VAR") or Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "share")
+               / "SmartPPE" / "webapp")
+VAR_DIR.mkdir(parents=True, exist_ok=True)
 FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
 UPLINK_SCHEMA = REPO_DIR / "tools" / "schema" / "uplink.schema.json"
 
