@@ -661,8 +661,9 @@ def cmd_beacon(a):
     if ev:
         plan = ("plan: step 1 one packet (5 copies) from each of nodes 1-5, all accepted; step 2 node %d, one scripted event of %d "
                 "copies %d ms apart every 10 s for %g min (%d events) with Wi-Fi %s; pass (owner deviation, DECISIONS 2026-11-30 "
-                "S7 report 3): events with >= 1 copy accepted >= %g %% AND copies received (accepted + dup) >= %g %%"
-                % (a.node, a.copies, a.spacing, a.minutes, n_pkts, want_wifi, a.event_pass, a.copy_pass))
+                "S7 report 3): events with >= 1 copy accepted >= %g %% AND single packets (one single-copy packet of node %d "
+                "5 s after each event, accepted delta) >= %g %%"
+                % (a.node, a.copies, a.spacing, a.minutes, n_pkts, want_wifi, a.event_pass, a.probe_node, a.copy_pass))
     r = Run(a, a.tc, [plan]
           + (["reduced count, deadline: %d packets instead of 360 (DECISIONS 2026-11-30 fast-track cut list)" % n_pkts]
              if a.minutes < 60 else []))
@@ -685,7 +686,7 @@ def cmd_beacon(a):
         r.inj.s.close()
         r.inj = inject.InjectorLink(a.inj, copies=a.copies, spacing_ms=a.spacing)
         acc0 = nodes1[a.node]["accepted"]
-        dup0 = nodes1[a.node].get("dup", 0)
+        pacc0 = nodes1.get(a.probe_node, {}).get("accepted", 0)
         m0 = r.mark()
         r.note("STEP 2 beacon: node %d, %d %s, 10 s apart" % (a.node, n_pkts, "events of %d copies" % a.copies if ev else "single-copy packets"))
         t0, sent, unconfirmed = time.time(), 0, 0
@@ -698,12 +699,23 @@ def cmd_beacon(a):
                 sent += 1
             else:
                 unconfirmed += 1
+            if ev:                                         # single-packet check: one single-copy packet of the probe node at +5 s
+                while time.time() < t0 + i * 10.0 + 5.0:
+                    time.sleep(0.1)
+                ctr[a.probe_node] += 1
+                r.inj.copies = 1
+                ok_s = r.inj.send(inject.signed(a.probe_node, ctr[a.probe_node], 1, batt=90, flags=FLAG_HB))
+                r.inj.copies = a.copies
+                if not ok_s:
+                    unconfirmed += 1
             if i % 60 == 59:
                 r.note("STEP beacon progress: %d of %d sent" % (i + 1, n_pkts))
         time.sleep(3.0)
         nodes2, wifi2 = dump_nodes(r)
         acc = nodes2[a.node]["accepted"] - acc0
-        copies_rx = acc + nodes2[a.node].get("dup", 0) - dup0
+        # one 5-copy burst is heard several times by the scanner, so 'dup' does not count copies (first try at bf1cfb5,
+        # 1071 of 900, invalid): the single-packet rate is measured on single-copy packets of the probe node instead
+        copies_rx = nodes2.get(a.probe_node, {}).get("accepted", 0) - pacc0
         wifi_lines = sum(1 for ln in r.cap.lines[m0:] if re.search(r"^WIFI attempt failed", ln))
         ok_wifi2 = {"connected": wifi2 == "CONNECTED", "off": wifi2 == "DISABLED" and wifi_lines == 0}.get(
             want_wifi, wifi2 not in ("CONNECTED", "DISABLED") and wifi_lines > 0)
@@ -713,10 +725,10 @@ def cmd_beacon(a):
         r.note("CHECK Wi-Fi %s for the whole beacon (end state %s, %d failed attempts): %s" % (want_wifi, wifi2, wifi_lines,
                                                                                             "ok" if ok_wifi2 else "FAIL"))
         if ev:
-            n_copies = n_pkts * a.copies
+            n_copies = n_pkts
             cpct = 100.0 * copies_rx / n_copies
-            r.note("RESULT copies node=%d received=%d of %d = %.2f %% (accepted %d + dup %d)" % (a.node, copies_rx, n_copies, cpct, acc,
-                                                                                            copies_rx - acc))
+            r.note("RESULT single packets node=%d accepted=%d of %d = %.2f %% (one single-copy packet 5 s after each event)"
+                   % (a.probe_node, copies_rx, n_copies, cpct))
             ok_e = unconfirmed == 0 and pct >= a.event_pass
             ok_c = cpct >= a.copy_pass
             r.note("CHECK step 2 event level: %d of %d events = %.2f %% >= %g %% with every send confirmed: %s"
@@ -1092,6 +1104,7 @@ def main(argv=None):
     p.add_argument("--node", type=int, default=3); p.add_argument("--minutes", type=float, default=60.0)
     p.add_argument("--copies", type=int, default=1, help="5 = scripted events (DECISIONS 2026-11-30 S7 report 3)")
     p.add_argument("--spacing", type=int, default=500, help="ms between copies")
+    p.add_argument("--probe-node", type=int, default=4, help="node of the single-copy packets (event mode)")
     p.add_argument("--event-pass", type=float, default=99.0); p.add_argument("--copy-pass", type=float, default=94.0)
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_beacon)
