@@ -174,6 +174,9 @@ class Bench:
                           headers={"Content-Type": "application/json", gws.TOKEN_HEADER: self.token})
                 status = c.getresponse().status
                 c.close()
+                took = time.monotonic() - t_first
+                if took > 1.0:
+                    self.note("post %s hub_seq %d took %.3f s (PC loopback)" % (msg_type, hs, took))
                 break
             except OSError as e:
                 err = e
@@ -422,7 +425,7 @@ def tc61(b):
 def tc62(b, count=1000, seed=62):
     rng = random.Random(seed)
     v = Vest(b)
-    barr = v.boot()[0]
+    barr, bev = v.boot()
     b.note("STEP 1 inject %d events (EVENT packets + the COMPLIANCE messages they cause, incl. compliance-restored), "
            "seed %d, 20 ms apart" % (count, seed))
     injected = [(b.seq, None)]                   # (hub_seq, expected row) ; HUB_BOOT first
@@ -430,7 +433,7 @@ def tc62(b, count=1000, seed=62):
 
     def add(r, node, typ, state):
         injected.append((b.seq, [show_time(r[1]), "" if node is None else str(node), typ, state, str(b.seq), show_time(r[0])]))
-    injected[0] = (0, [show_time(barr), "", "HUB_BOOT", "", "0", show_time(barr)])
+    injected[0] = (0, [show_time(bev), "", "HUB_BOOT", "", "0", show_time(barr)])
     state = {n: None for n in ROLES}
     while n_events < count:
         if any(s is None for s in state.values()):
@@ -485,11 +488,11 @@ def tc63(b):
     v = Vest(b)
     v.boot()
     all_worn = {n: ("WORN", 80, 5) for n in ROLES}
-    st_arr, _ = v.status(all_worn)
+    arr, _ = v.status(all_worn)
     for n in ROLES:
-        v.packet(n, "WORN", 80)
+        arr, _ = v.packet(n, "WORN", 80)
     r = v.compliance_update()
-    arr = r[0] if r else st_arr
+    arr = r[0] if r else arr                     # latency from the LAST message of the baseline
 
     def alerts_are(keys):
         return lambda rep: sorted(rep.get("alerts", [])) == sorted(keys)

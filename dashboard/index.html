@@ -63,6 +63,14 @@ const NODE_COLS = ["node_id", "role", "state", "battery", "low_batt", "last_seen
 const HIST_COLS = ["time", "node", "type", "state", "seq", "arrival"];
 const CLASSED = new Set(["state", "low_batt", "online"]);
 let shown = -1;
+const TIMEOUT_MS = 2000;   // a request that hangs (stalled connection) is aborted and the poll retried
+
+async function req(url, opts) {
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), TIMEOUT_MS);
+  try { return await fetch(url, Object.assign({cache: "no-store", signal: ac.signal}, opts || {})); }
+  finally { clearTimeout(t); }
+}
 
 function row(obj, cols) {
   const tr = document.createElement("tr");
@@ -108,20 +116,22 @@ async function report(version) {
     alerts: Array.from(document.querySelectorAll("#alertlist li"), li => li.dataset.key),
     nodes: cells(nodes), history: cells(document.getElementById("history")),
   };
-  await fetch("/api/seen", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(rep)});
+  await req("/api/seen", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(rep)});
 }
 
 async function poll() {
+  let next = 1000;
   try {
-    const s = await (await fetch("/api/state", {cache: "no-store"})).json();
+    const s = await (await req("/api/state")).json();
     if (s.version !== shown) {
-      render(s); shown = s.version;
+      render(s);
       if (REPORT) await report(s.version);
+      shown = s.version;
     } else {
       document.getElementById("now").textContent = s.now;
     }
-  } catch (e) { /* server not reachable: keep the last view */ }
-  setTimeout(poll, 1000);
+  } catch (e) { next = 200; /* timeout or server not reachable: keep the last view, retry soon */ }
+  setTimeout(poll, next);
 }
 poll();
 </script>
