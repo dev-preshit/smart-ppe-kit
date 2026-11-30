@@ -778,7 +778,14 @@ def cmd_tc71(a):
         r.note("CHECK Wi-Fi state at start: %s (want CONNECTED): %s" % (wifi0, "ok" if ok_w else "FAIL"))
         if not ok_w:
             raise Fail("setup: the hub Wi-Fi is %s" % wifi0)
-        ncap = logger.Capture(a.node_port, 115200, r.path[:-4] + ".node.log", ["node capture for %s" % r.path])
+        t_wait = time.time() + 150                            # a sleeping node has no USB port: wait for a wake (heartbeat)
+        while ncap is None:
+            try:
+                ncap = logger.Capture(a.node_port, 115200, r.path[:-4] + ".node.log", ["node capture for %s" % r.path])
+            except Exception:
+                if time.time() > t_wait:
+                    raise Fail("setup: node port %s did not appear within 150 s" % a.node_port)
+                time.sleep(0.3)
         ncap.send("sleep off")
         time.sleep(1.0)
         ncap.send("adc 50")                                   # start NOT_WORN
@@ -831,10 +838,11 @@ def cmd_tc71(a):
         return r.close("FAIL", str(e))
     finally:
         if ncap:
-            try:
-                ncap.send("sleep on")
-            except Exception:
-                pass
+            if not a.leave_awake:                              # --leave-awake: the caller factory-resets the node next
+                try:
+                    ncap.send("sleep on")
+                except Exception:
+                    pass
             ncap.close()
 
 
@@ -1249,6 +1257,7 @@ def main(argv=None):
     p.add_argument("--tc", default="TC-71"); p.add_argument("--hub", required=True); p.add_argument("--node-port", required=True)
     p.add_argument("--node", type=int, default=1); p.add_argument("--events", type=int, default=100)
     p.add_argument("--period", type=float, default=8.0, help="s per event (node grace must be shorter)")
+    p.add_argument("--leave-awake", action="store_true", help="do not send 'sleep on' at the end")
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_tc71)
     p = sub.add_parser("soak")
