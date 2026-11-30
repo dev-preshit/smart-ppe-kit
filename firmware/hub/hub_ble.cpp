@@ -92,10 +92,13 @@ static RxScanCb g_cb;
 static void log_result(const RxEntry& e, const HubResult& r, uint32_t now_ms) {
   (void)e;
 #ifdef PPE_TEST_HOOKS
-  if (g_time && r.verdict == HUB_V_ACCEPT)
-    Serial.printf("ACC t_ms=%lu t_us=%llu node=%u ctr=%lu state=%u batt=%u flags=0x%02X missed=%lu prev=%s now=%s\n", (unsigned long)now_ms,
-                  (unsigned long long)esp_timer_get_time(), r.node_id, (unsigned long)r.counter, r.state, r.battery, r.flags,
-                  (unsigned long)r.missed, hub_node_state_name(r.prev_state), r.state ? "WORN" : "NOT_WORN");
+  if (g_time && r.verdict == HUB_V_ACCEPT) {   // BUG-011: formatted here (t_us read now), printed by the printer task
+    char al[200];
+    const int k = snprintf(al, sizeof al, "ACC t_ms=%lu t_us=%llu node=%u ctr=%lu state=%u batt=%u flags=0x%02X missed=%lu prev=%s now=%s\n",
+                           (unsigned long)now_ms, (unsigned long long)esp_timer_get_time(), r.node_id, (unsigned long)r.counter, r.state,
+                           r.battery, r.flags, (unsigned long)r.missed, hub_node_state_name(r.prev_state), r.state ? "WORN" : "NOT_WORN");
+    if (k > 0) hub_uplink_print_text(al, (size_t)k < sizeof al ? (size_t)k : sizeof al - 1);
+  }
 #endif
   if (r.verdict == HUB_V_REPLAY && r.anomaly_report)
     Serial.printf("ANOMALY t_ms=%lu node=%u received=%lu last=%lu\n", (unsigned long)now_ms, r.node_id,
@@ -162,8 +165,12 @@ static void tick_task(void*) {
     xSemaphoreGive(g_pipe_mx);
     hub_motor_set_alert(alert);                        // OFFLINE starts the alert, a node that recovered stops it
     hub_uplink_print(batch.m, batch.seq, batch.n);
-    if (status_now) Serial.printf("MSG msg_type=HUB_STATUS vest_id=%u t_ms=%lu hub_seq=%lu\r\n", (unsigned)g_pipe.vest_id(),
-                                  (unsigned long)now_ms, (unsigned long)status_seq);
+    if (status_now) {                                  // BUG-011: through the printer task, in order with the other MSG lines
+      char sl[80];
+      const int k = snprintf(sl, sizeof sl, "MSG msg_type=HUB_STATUS vest_id=%u t_ms=%lu hub_seq=%lu\r\n", (unsigned)g_pipe.vest_id(),
+                             (unsigned long)now_ms, (unsigned long)status_seq);
+      if (k > 0) hub_uplink_print_text(sl, (size_t)k < sizeof sl ? (size_t)k : sizeof sl - 1);
+    }
     if (status_now) Serial.printf("HEAP free=%lu min=%lu t_ms=%lu\r\n", (unsigned long)esp_get_free_heap_size(),   // NFR-08, SC-11
                                   (unsigned long)esp_get_minimum_free_heap_size(), (unsigned long)now_ms);
   }
