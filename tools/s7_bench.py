@@ -752,6 +752,92 @@ def cmd_beacon(a):
         return r.close("FAIL", str(e))
 
 
+def node_ctr(cap, timeout_s=4.0):
+    """The node's last used counter from its 'show' answer (NODE ... ctr=<n>)."""
+    cap.send("show")
+    ln = cap.wait_for(lambda s: s.startswith("NODE run="), timeout_s)
+    m = re.search(r"\bctr=(\d+)", ln or "")
+    return int(m.group(1)) if m else None
+
+
+def cmd_tc71(a):
+    """TC-71 smoke (S7, DECISIONS 2026-11-30 fast-track: scripted events on a node through the hook, no hands): a real
+    FOOT node with test hooks (sleep off, grace from provisioning) changes state by the 'adc' hook (2000 = WORN, 50 =
+    NOT_WORN); each change is one real event (5 copies 500 ms apart, on air). An event counts as received if the hub has
+    an ACC line of that node with a counter in (counter before, counter after] and the new state. Pass >= 99 %."""
+    r = Run(a, a.tc, ["plan: real FOOT node %s (node %d, test hooks, sleep off) on air, %d state changes by the adc hook, one every "
+                      "%g s, Wi-Fi connected, uplink posting; event received = hub ACC of node %d with a counter between the node's "
+                      "counter before and after the change and the new state; pass >= 99 %% (smoke; full TC-71 in S9)"
+                      % (a.node_port, a.node, a.events, a.period, a.node)]
+            + (["reduced count, deadline: %d events on 1 node instead of 100 per node" % a.events] if a.events < 100 else
+               ["smoke: 100 events on 1 node (S9 runs the full TC-71)"]))
+    ncap = None
+    try:
+        nodes0, wifi0 = dump_nodes(r)
+        ok_w = wifi0 == "CONNECTED"
+        r.note("CHECK Wi-Fi state at start: %s (want CONNECTED): %s" % (wifi0, "ok" if ok_w else "FAIL"))
+        if not ok_w:
+            raise Fail("setup: the hub Wi-Fi is %s" % wifi0)
+        ncap = logger.Capture(a.node_port, 115200, r.path[:-4] + ".node.log", ["node capture for %s" % r.path])
+        ncap.send("sleep off")
+        time.sleep(1.0)
+        ncap.send("adc 50")                                   # start NOT_WORN
+        time.sleep(a.period)
+        c_start = node_ctr(ncap)
+        if c_start is None:
+            raise Fail("setup: the node does not answer 'show'")
+        r.note("STEP node counter at start %d; %d events follow" % (c_start, a.events))
+        events = []
+        state = 0
+        t0 = time.time()
+        for i in range(a.events):
+            while time.time() < t0 + i * a.period:
+                time.sleep(0.05)
+            c0 = node_ctr(ncap)
+            state ^= 1
+            ncap.send("adc %d" % (2000 if state else 50))
+            while time.time() < t0 + (i + 1) * a.period - 1.0:
+                time.sleep(0.05)
+            c1 = node_ctr(ncap)
+            events.append((i, state, c0, c1))
+            if i % 20 == 19:
+                r.note("STEP tc71 progress: %d of %d events" % (i + 1, a.events))
+        time.sleep(3.0)
+        acc = []
+        for ln in r.cap.lines:
+            m = re.search(r"^ACC .*\bnode=(\d) ctr=(\d+) state=(\d)", ln)
+            if m and int(m.group(1)) == a.node:
+                acc.append((int(m.group(2)), int(m.group(3))))
+        got, lost, bad = 0, [], []
+        for i, st, c0, c1 in events:
+            if c0 is None or c1 is None or c1 <= c0:
+                bad.append(i)
+                continue
+            if any(c0 < c <= c1 and s == st for c, s in acc):
+                got += 1
+            else:
+                lost.append(i)
+        n = len(events) - len(bad)
+        pct = 100.0 * got / n if n else 0.0
+        r.note("RESULT tc71 node=%d events=%d judged=%d received=%d = %.2f %%; lost %s; no node counter change (setup) %s"
+               % (a.node, len(events), n, got, pct, lost[:20], bad[:20]))
+        if len(bad) > len(events) // 10:
+            return r.close("BLOCKED", "%d of %d state changes made no node transmission (setup)" % (len(bad), len(events)))
+        ok = pct >= 99.0
+        r.note("CHECK event reception %.2f %% >= 99 %%: %s" % (pct, "ok" if ok else "FAIL"))
+        return r.close("PASS" if ok else "FAIL", "TC-71 smoke %d/%d events = %.2f %% (>= 99 %%), real node %d on air, Wi-Fi connected"
+                       % (got, n, pct, a.node))
+    except Fail as e:
+        return r.close("FAIL", str(e))
+    finally:
+        if ncap:
+            try:
+                ncap.send("sleep on")
+            except Exception:
+                pass
+            ncap.close()
+
+
 def cmd_soak(a):
     """TC-77 (S7: 4 h preliminary, S9: 24 h): the rig running normally. Nodes 1-5 by the injector, one heartbeat each per
     minute and a state change every 10 min per node (staggered), gateway stub storing everything, Wi-Fi connected.
@@ -1108,6 +1194,12 @@ def main(argv=None):
     p.add_argument("--event-pass", type=float, default=99.0); p.add_argument("--copy-pass", type=float, default=94.0)
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_beacon)
+    p = sub.add_parser("tc71")
+    p.add_argument("--tc", default="TC-71"); p.add_argument("--hub", required=True); p.add_argument("--node-port", required=True)
+    p.add_argument("--node", type=int, default=1); p.add_argument("--events", type=int, default=100)
+    p.add_argument("--period", type=float, default=8.0, help="s per event (node grace must be shorter)")
+    p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
+    p.set_defaults(fn=cmd_tc71)
     p = sub.add_parser("soak")
     p.add_argument("--tc", default="TC-77"); p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
     p.add_argument("--hours", type=float, default=4.0, help="judged hours after the warm-up")
