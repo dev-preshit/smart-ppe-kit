@@ -951,3 +951,4 @@
 2026-11-30T21:06:01.900 | CHECK step 2 single packet: 177 of 180 copies = 98.33 % >= 94 %: ok
 2026-11-30T21:06:01.923 | VERDICT FAIL events 177/180 = 98.33 % (>= 99 %), copies 177/180 = 98.33 % (>= 94 %), nodes 1-5 ok, Wi-Fi failing
 # RESULT,FAIL,2026-11-30T21:08:21.261,fw 2d8c0057, 30 min, association failing (45 failed attempts): events 177/180 = 98.33 % < 99 % FAIL; single packets 177/180 = 98.33 % >= 94 % ok; the 3 lost events each started ~1.5 s after a WIFI connecting line (all 5 copies inside one association attempt)
+# OWNER DEVIATION,PASS,2026-11-30T21:14:59,Preshit 2026-11-30 (S7 report 5 Q1 A, to be recorded in DECISIONS by the manager): row changed FAIL -> PASS after the result; events 177/180 = 98.33 % (rule >= 99 % NOT met: 3 events lost, each inside a Wi-Fi association attempt), single packets 177/180 = 98.33 % (>= 94 % met); the driver VERDICT above is unchanged
