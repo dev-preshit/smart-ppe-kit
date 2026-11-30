@@ -285,7 +285,7 @@ def cmd_tc76(a):
         r.open_injector()
         # warm-up (first TC-76 try 2026-11-29, FAIL kept): with no stub before the run the hub sits in its 30 s retry
         # backoff (spec 10.2) and the first packets measure that wait. Measure only after one delivery and an empty buffer.
-        r.wait_stored(lambda x: True, 45, "a first delivery after the stub started (hub retry backoff <= 30 s)")
+        r.wait_stored(lambda x: True, 75, "a first delivery after the stub started (retry backoff <= 30 s, or the next 60 s HUB_STATUS when the buffer is empty)")
         r.wait_empty(30)
         r.note("STEP warm-up done: hub delivered to this stub run, buffer empty")
         ctr0 = r.dump_counters().get(2, 0) + 100

@@ -1,0 +1,2622 @@
+# node capture for D:\application\S7-smart-ppe-kit\test_logs\S7\TC-71_b4ab1ff.log
+2026-11-30T20:10:04.376 | TX sleep off
+2026-11-30T20:10:04.489 | OK sleep off (until the next cold boot)
+2026-11-30T20:10:05.365 | MARK RAW 42171049 state=1 fault=0
+2026-11-30T20:10:05.365 | MARK CAND 42171072 state=1 fault=0
+2026-11-30T20:10:05.365 | MARK GRACE_START 42171397
+2026-11-30T20:10:05.376 | TX adc 50
+2026-11-30T20:10:05.474 | OK adc 50
+2026-11-30T20:10:06.898 | [3058] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:10:06.898 | MARK CONFIRM 45219398 state=1 fault=0
+2026-11-30T20:10:06.898 | TX seq=1 type=event ctr=194 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:10:06.898 | MARK COPY0 45220753
+2026-11-30T20:10:07.447 | MARK COPY1 45720399
+2026-11-30T20:10:07.884 | MARK COPY2 46220399
+2026-11-30T20:10:08.427 | MARK COPY3 46720399
+2026-11-30T20:10:08.973 | MARK COPY4 47220399
+2026-11-30T20:10:13.377 | TX show
+2026-11-30T20:10:13.380 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:13.380 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:13.380 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:10:13.493 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=194 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:13.493 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=51728
+2026-11-30T20:10:13.500 | TX show
+2026-11-30T20:10:13.503 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:13.503 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:13.503 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:10:13.618 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=194 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:13.618 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=51850
+2026-11-30T20:10:13.623 | TX adc 2000
+2026-11-30T20:10:13.728 | OK adc 2000
+2026-11-30T20:10:13.728 | [9858] I node: candidate state=2 fault=0
+2026-11-30T20:10:13.728 | MARK RAW 52019399 state=2 fault=0
+2026-11-30T20:10:13.728 | MARK CAND 52019417 state=2 fault=0
+2026-11-30T20:10:13.728 | MARK GRACE_START 52019623
+2026-11-30T20:10:16.683 | [12858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:10:16.683 | MARK CONFIRM 55019398 state=2 fault=0
+2026-11-30T20:10:16.683 | TX seq=2 type=event ctr=195 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:10:16.683 | MARK COPY0 55020762
+2026-11-30T20:10:17.230 | MARK COPY1 55520399
+2026-11-30T20:10:17.776 | MARK COPY2 56020399
+2026-11-30T20:10:18.215 | MARK COPY3 56520399
+2026-11-30T20:10:18.758 | MARK COPY4 57020399
+2026-11-30T20:10:20.528 | TX show
+2026-11-30T20:10:20.530 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:20.530 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:20.530 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:10:20.646 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=195 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:20.646 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=58877
+2026-11-30T20:10:21.507 | TX show
+2026-11-30T20:10:21.509 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:21.509 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:21.509 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:10:21.614 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=195 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:21.614 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=59856
+2026-11-30T20:10:21.630 | TX adc 50
+2026-11-30T20:10:21.723 | OK adc 50
+2026-11-30T20:10:21.723 | [17858] I node: candidate state=1 fault=0
+2026-11-30T20:10:21.724 | MARK RAW 60019399 state=1 fault=0
+2026-11-30T20:10:21.724 | MARK CAND 60019417 state=1 fault=0
+2026-11-30T20:10:21.724 | MARK GRACE_START 60019626
+2026-11-30T20:10:24.672 | [20858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:10:24.781 | MARK CONFIRM 63019398 state=1 fault=0
+2026-11-30T20:10:24.781 | TX seq=3 type=event ctr=196 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:10:24.781 | MARK COPY0 63020760
+2026-11-30T20:10:25.216 | MARK COPY1 63520399
+2026-11-30T20:10:25.765 | MARK COPY2 64020399
+2026-11-30T20:10:26.205 | MARK COPY3 64520399
+2026-11-30T20:10:26.752 | MARK COPY4 65020399
+2026-11-30T20:10:28.532 | TX show
+2026-11-30T20:10:28.534 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:28.534 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:28.534 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:10:28.641 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=196 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:28.641 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=66881
+2026-11-30T20:10:29.509 | TX show
+2026-11-30T20:10:29.510 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:29.511 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:29.511 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:10:29.622 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=196 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:29.622 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=67858
+2026-11-30T20:10:29.633 | TX adc 2000
+2026-11-30T20:10:29.732 | OK adc 2000
+2026-11-30T20:10:29.732 | [25858] I node: candidate state=2 fault=0
+2026-11-30T20:10:29.732 | MARK RAW 68019398 state=2 fault=0
+2026-11-30T20:10:29.732 | MARK CAND 68019415 state=2 fault=0
+2026-11-30T20:10:29.732 | MARK GRACE_START 68019625
+2026-11-30T20:10:32.675 | [28858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:10:32.675 | MARK CONFIRM 71019398 state=2 fault=0
+2026-11-30T20:10:32.675 | TX seq=4 type=event ctr=197 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:10:32.675 | MARK COPY0 71020761
+2026-11-30T20:10:33.224 | MARK COPY1 71520399
+2026-11-30T20:10:33.774 | MARK COPY2 72020399
+2026-11-30T20:10:34.213 | MARK COPY3 72520399
+2026-11-30T20:10:34.755 | MARK COPY4 73020399
+2026-11-30T20:10:36.536 | TX show
+2026-11-30T20:10:36.538 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:36.538 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:36.538 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:10:36.641 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=197 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:36.641 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=74885
+2026-11-30T20:10:37.514 | TX show
+2026-11-30T20:10:37.516 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:37.516 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:37.516 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:10:37.624 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=197 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:37.624 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=75863
+2026-11-30T20:10:37.636 | TX adc 50
+2026-11-30T20:10:37.733 | OK adc 50
+2026-11-30T20:10:37.733 | [33858] I node: candidate state=1 fault=0
+2026-11-30T20:10:37.733 | MARK RAW 76019397 state=1 fault=0
+2026-11-30T20:10:37.733 | MARK CAND 76019414 state=1 fault=0
+2026-11-30T20:10:37.733 | MARK GRACE_START 76019624
+2026-11-30T20:10:40.682 | [36858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:10:40.682 | MARK CONFIRM 79019398 state=1 fault=0
+2026-11-30T20:10:40.682 | TX seq=5 type=event ctr=198 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:10:40.682 | MARK COPY0 79020762
+2026-11-30T20:10:41.222 | MARK COPY1 79520399
+2026-11-30T20:10:41.768 | MARK COPY2 80020399
+2026-11-30T20:10:42.202 | MARK COPY3 80520399
+2026-11-30T20:10:42.744 | MARK COPY4 81020399
+2026-11-30T20:10:44.540 | TX show
+2026-11-30T20:10:44.542 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:44.542 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:44.542 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:10:44.647 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=198 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:44.647 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=82889
+2026-11-30T20:10:45.518 | TX show
+2026-11-30T20:10:45.519 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:45.519 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:45.519 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:10:45.629 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=198 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:45.629 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=83866
+2026-11-30T20:10:45.640 | TX adc 2000
+2026-11-30T20:10:45.738 | OK adc 2000
+2026-11-30T20:10:45.738 | [41858] I node: candidate state=2 fault=0
+2026-11-30T20:10:45.738 | MARK RAW 84019399 state=2 fault=0
+2026-11-30T20:10:45.738 | MARK CAND 84019416 state=2 fault=0
+2026-11-30T20:10:45.738 | MARK GRACE_START 84019625
+2026-11-30T20:10:48.679 | [44858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:10:48.679 | MARK CONFIRM 87019398 state=2 fault=0
+2026-11-30T20:10:48.679 | TX seq=6 type=event ctr=199 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:10:48.679 | MARK COPY0 87020761
+2026-11-30T20:10:49.227 | MARK COPY1 87520399
+2026-11-30T20:10:49.770 | MARK COPY2 88020399
+2026-11-30T20:10:50.207 | MARK COPY3 88520399
+2026-11-30T20:10:50.752 | MARK COPY4 89020399
+2026-11-30T20:10:52.541 | TX show
+2026-11-30T20:10:52.542 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:52.542 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:52.542 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:10:52.647 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=199 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:52.647 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=90889
+2026-11-30T20:10:53.518 | TX show
+2026-11-30T20:10:53.520 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:10:53.520 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:10:53.520 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:10:53.631 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=199 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:10:53.631 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=91867
+2026-11-30T20:10:53.641 | TX adc 50
+2026-11-30T20:10:53.741 | OK adc 50
+2026-11-30T20:10:53.741 | [49858] I node: candidate state=1 fault=0
+2026-11-30T20:10:53.741 | MARK RAW 92019398 state=1 fault=0
+2026-11-30T20:10:53.741 | MARK CAND 92019415 state=1 fault=0
+2026-11-30T20:10:53.741 | MARK GRACE_START 92019625
+2026-11-30T20:10:56.684 | [52858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:10:56.684 | MARK CONFIRM 95019398 state=1 fault=0
+2026-11-30T20:10:56.684 | TX seq=7 type=event ctr=200 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:10:56.684 | MARK COPY0 95020759
+2026-11-30T20:10:57.230 | MARK COPY1 95520399
+2026-11-30T20:10:57.773 | MARK COPY2 96020399
+2026-11-30T20:10:58.209 | MARK COPY3 96520399
+2026-11-30T20:10:58.752 | MARK COPY4 97020399
+2026-11-30T20:11:00.542 | TX show
+2026-11-30T20:11:00.544 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:00.545 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:00.545 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:11:00.654 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=200 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:00.654 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=98891
+2026-11-30T20:11:01.522 | TX show
+2026-11-30T20:11:01.523 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:01.523 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:01.523 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:11:01.627 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=200 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:01.627 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=99870
+2026-11-30T20:11:01.644 | TX adc 2000
+2026-11-30T20:11:01.736 | OK adc 2000
+2026-11-30T20:11:01.736 | [57858] I node: candidate state=2 fault=0
+2026-11-30T20:11:01.736 | MARK RAW 100019398 state=2 fault=0
+2026-11-30T20:11:01.736 | MARK CAND 100019415 state=2 fault=0
+2026-11-30T20:11:01.736 | MARK GRACE_START 100019625
+2026-11-30T20:11:04.681 | [60858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:11:04.681 | MARK CONFIRM 103019398 state=2 fault=0
+2026-11-30T20:11:04.681 | TX seq=8 type=event ctr=201 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:11:04.681 | MARK COPY0 103020761
+2026-11-30T20:11:05.226 | MARK COPY1 103520399
+2026-11-30T20:11:05.773 | MARK COPY2 104020399
+2026-11-30T20:11:06.209 | MARK COPY3 104520399
+2026-11-30T20:11:06.756 | MARK COPY4 105020399
+2026-11-30T20:11:08.543 | TX show
+2026-11-30T20:11:08.545 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:08.545 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:08.545 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:11:08.658 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=201 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:08.658 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=106891
+2026-11-30T20:11:09.521 | TX show
+2026-11-30T20:11:09.524 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:09.524 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:09.524 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:11:09.625 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=201 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:09.625 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=107870
+2026-11-30T20:11:09.644 | TX adc 50
+2026-11-30T20:11:09.735 | OK adc 50
+2026-11-30T20:11:09.735 | [65858] I node: candidate state=1 fault=0
+2026-11-30T20:11:09.735 | MARK RAW 108019398 state=1 fault=0
+2026-11-30T20:11:09.735 | MARK CAND 108019415 state=1 fault=0
+2026-11-30T20:11:09.735 | MARK GRACE_START 108019625
+2026-11-30T20:11:12.679 | [68858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:11:12.680 | MARK CONFIRM 111019398 state=1 fault=0
+2026-11-30T20:11:12.680 | TX seq=9 type=event ctr=202 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:11:12.680 | MARK COPY0 111020761
+2026-11-30T20:11:13.225 | MARK COPY1 111520399
+2026-11-30T20:11:13.771 | MARK COPY2 112020399
+2026-11-30T20:11:14.208 | MARK COPY3 112520399
+2026-11-30T20:11:14.755 | MARK COPY4 113020399
+2026-11-30T20:11:16.544 | TX show
+2026-11-30T20:11:16.546 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:16.546 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:16.546 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:11:16.653 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=202 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:16.653 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=114892
+2026-11-30T20:11:17.523 | TX show
+2026-11-30T20:11:17.526 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:17.526 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:17.526 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:11:17.634 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=202 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:17.634 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=115872
+2026-11-30T20:11:17.646 | TX adc 2000
+2026-11-30T20:11:17.743 | OK adc 2000
+2026-11-30T20:11:17.743 | [73858] I node: candidate state=2 fault=0
+2026-11-30T20:11:17.743 | MARK RAW 116019399 state=2 fault=0
+2026-11-30T20:11:17.743 | MARK CAND 116019416 state=2 fault=0
+2026-11-30T20:11:17.743 | MARK GRACE_START 116019626
+2026-11-30T20:11:20.686 | [76858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:11:20.686 | MARK CONFIRM 119019398 state=2 fault=0
+2026-11-30T20:11:20.686 | TX seq=10 type=event ctr=203 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:11:20.686 | MARK COPY0 119020766
+2026-11-30T20:11:21.232 | MARK COPY1 119520399
+2026-11-30T20:11:21.779 | MARK COPY2 120020399
+2026-11-30T20:11:22.215 | MARK COPY3 120520399
+2026-11-30T20:11:22.761 | MARK COPY4 121020399
+2026-11-30T20:11:24.542 | TX show
+2026-11-30T20:11:24.544 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:24.544 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:24.544 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:11:24.646 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=203 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:24.646 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=122890
+2026-11-30T20:11:25.521 | TX show
+2026-11-30T20:11:25.523 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:25.523 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:25.523 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:11:25.629 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=203 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:25.629 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=123869
+2026-11-30T20:11:25.643 | TX adc 50
+2026-11-30T20:11:25.738 | OK adc 50
+2026-11-30T20:11:25.738 | [81858] I node: candidate state=1 fault=0
+2026-11-30T20:11:25.738 | MARK RAW 124019399 state=1 fault=0
+2026-11-30T20:11:25.738 | MARK CAND 124019417 state=1 fault=0
+2026-11-30T20:11:25.738 | MARK GRACE_START 124019626
+2026-11-30T20:11:28.685 | [84858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:11:28.686 | MARK CONFIRM 127019398 state=1 fault=0
+2026-11-30T20:11:28.686 | TX seq=11 type=event ctr=204 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:11:28.686 | MARK COPY0 127020765
+2026-11-30T20:11:29.231 | MARK COPY1 127520399
+2026-11-30T20:11:29.781 | MARK COPY2 128020399
+2026-11-30T20:11:30.218 | MARK COPY3 128520399
+2026-11-30T20:11:30.763 | MARK COPY4 129020399
+2026-11-30T20:11:32.540 | TX show
+2026-11-30T20:11:32.542 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:32.542 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:32.542 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:11:32.654 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=204 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:32.654 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=130888
+2026-11-30T20:11:33.518 | TX show
+2026-11-30T20:11:33.520 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:33.520 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:33.520 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:11:33.622 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=204 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:33.622 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=131866
+2026-11-30T20:11:33.641 | TX adc 2000
+2026-11-30T20:11:33.730 | OK adc 2000
+2026-11-30T20:11:33.730 | [89858] I node: candidate state=2 fault=0
+2026-11-30T20:11:33.730 | MARK RAW 132019398 state=2 fault=0
+2026-11-30T20:11:33.730 | MARK CAND 132019415 state=2 fault=0
+2026-11-30T20:11:33.730 | MARK GRACE_START 132019625
+2026-11-30T20:11:36.679 | [92858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:11:36.679 | MARK CONFIRM 135019398 state=2 fault=0
+2026-11-30T20:11:36.679 | TX seq=12 type=event ctr=205 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:11:36.679 | MARK COPY0 135020765
+2026-11-30T20:11:37.226 | MARK COPY1 135520399
+2026-11-30T20:11:37.775 | MARK COPY2 136020399
+2026-11-30T20:11:38.211 | MARK COPY3 136520399
+2026-11-30T20:11:38.755 | MARK COPY4 137020399
+2026-11-30T20:11:40.541 | TX show
+2026-11-30T20:11:40.542 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:40.543 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:40.543 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:11:40.646 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=205 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:40.646 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=138888
+2026-11-30T20:11:41.519 | TX show
+2026-11-30T20:11:41.520 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:41.520 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:41.520 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:11:41.627 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=205 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:41.627 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=139866
+2026-11-30T20:11:41.641 | TX adc 50
+2026-11-30T20:11:41.736 | OK adc 50
+2026-11-30T20:11:41.737 | [97858] I node: candidate state=1 fault=0
+2026-11-30T20:11:41.737 | MARK RAW 140019398 state=1 fault=0
+2026-11-30T20:11:41.737 | MARK CAND 140019415 state=1 fault=0
+2026-11-30T20:11:41.737 | MARK GRACE_START 140019625
+2026-11-30T20:11:44.681 | [100858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:11:44.681 | MARK CONFIRM 143019398 state=1 fault=0
+2026-11-30T20:11:44.681 | TX seq=13 type=event ctr=206 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:11:44.681 | MARK COPY0 143020768
+2026-11-30T20:11:45.225 | MARK COPY1 143520399
+2026-11-30T20:11:45.768 | MARK COPY2 144020399
+2026-11-30T20:11:46.206 | MARK COPY3 144520399
+2026-11-30T20:11:46.752 | MARK COPY4 145020399
+2026-11-30T20:11:48.542 | TX show
+2026-11-30T20:11:48.543 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:48.543 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:48.543 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:11:48.653 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=206 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:48.653 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=146889
+2026-11-30T20:11:49.520 | TX show
+2026-11-30T20:11:49.522 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:49.522 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:49.522 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:11:49.634 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=206 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:49.635 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=147868
+2026-11-30T20:11:49.643 | TX adc 2000
+2026-11-30T20:11:49.741 | OK adc 2000
+2026-11-30T20:11:49.741 | [105858] I node: candidate state=2 fault=0
+2026-11-30T20:11:49.742 | MARK RAW 148019398 state=2 fault=0
+2026-11-30T20:11:49.742 | MARK CAND 148019415 state=2 fault=0
+2026-11-30T20:11:49.742 | MARK GRACE_START 148019628
+2026-11-30T20:11:52.689 | [108858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:11:52.689 | MARK CONFIRM 151019398 state=2 fault=0
+2026-11-30T20:11:52.689 | TX seq=14 type=event ctr=207 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:11:52.689 | MARK COPY0 151020762
+2026-11-30T20:11:53.236 | MARK COPY1 151520399
+2026-11-30T20:11:53.782 | MARK COPY2 152020399
+2026-11-30T20:11:54.217 | MARK COPY3 152520399
+2026-11-30T20:11:54.764 | MARK COPY4 153020399
+2026-11-30T20:11:56.541 | TX show
+2026-11-30T20:11:56.544 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:56.544 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:56.544 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:11:56.650 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=207 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:56.650 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=154889
+2026-11-30T20:11:57.520 | TX show
+2026-11-30T20:11:57.521 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:11:57.522 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:11:57.522 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:11:57.631 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=207 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:11:57.631 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=155867
+2026-11-30T20:11:57.642 | TX adc 50
+2026-11-30T20:11:57.740 | OK adc 50
+2026-11-30T20:11:57.740 | [113858] I node: candidate state=1 fault=0
+2026-11-30T20:11:57.740 | MARK RAW 156019398 state=1 fault=0
+2026-11-30T20:11:57.740 | MARK CAND 156019415 state=1 fault=0
+2026-11-30T20:11:57.740 | MARK GRACE_START 156019628
+2026-11-30T20:12:00.691 | [116858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:12:00.691 | MARK CONFIRM 159019398 state=1 fault=0
+2026-11-30T20:12:00.691 | TX seq=15 type=event ctr=208 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:12:00.691 | MARK COPY0 159020765
+2026-11-30T20:12:01.236 | MARK COPY1 159520399
+2026-11-30T20:12:01.676 | MARK COPY2 160020399
+2026-11-30T20:12:02.222 | MARK COPY3 160520399
+2026-11-30T20:12:02.768 | MARK COPY4 161020399
+2026-11-30T20:12:04.544 | TX show
+2026-11-30T20:12:04.546 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:04.546 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:04.546 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:12:04.656 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=208 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:04.656 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=162892
+2026-11-30T20:12:05.523 | TX show
+2026-11-30T20:12:05.526 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:05.526 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:05.526 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:12:05.638 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=208 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:05.638 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=163871
+2026-11-30T20:12:05.646 | TX adc 2000
+2026-11-30T20:12:05.746 | OK adc 2000
+2026-11-30T20:12:05.746 | [121858] I node: candidate state=2 fault=0
+2026-11-30T20:12:05.746 | MARK RAW 164019399 state=2 fault=0
+2026-11-30T20:12:05.746 | MARK CAND 164019416 state=2 fault=0
+2026-11-30T20:12:05.746 | MARK GRACE_START 164019628
+2026-11-30T20:12:08.693 | [124858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:12:08.693 | MARK CONFIRM 167019398 state=2 fault=0
+2026-11-30T20:12:08.693 | TX seq=16 type=event ctr=209 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:12:08.693 | MARK COPY0 167020766
+2026-11-30T20:12:09.239 | MARK COPY1 167520399
+2026-11-30T20:12:09.680 | MARK COPY2 168020399
+2026-11-30T20:12:10.229 | MARK COPY3 168520399
+2026-11-30T20:12:10.774 | MARK COPY4 169020399
+2026-11-30T20:12:12.547 | TX show
+2026-11-30T20:12:12.550 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:12.550 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:12.550 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:12:12.664 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=209 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:12.664 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=170895
+2026-11-30T20:12:13.526 | TX show
+2026-11-30T20:12:13.527 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:13.527 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:13.527 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:12:13.632 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=209 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:13.632 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=171873
+2026-11-30T20:12:13.649 | TX adc 50
+2026-11-30T20:12:13.742 | OK adc 50
+2026-11-30T20:12:13.742 | [129858] I node: candidate state=1 fault=0
+2026-11-30T20:12:13.742 | MARK RAW 172019398 state=1 fault=0
+2026-11-30T20:12:13.742 | MARK CAND 172019415 state=1 fault=0
+2026-11-30T20:12:13.742 | MARK GRACE_START 172019624
+2026-11-30T20:12:16.683 | [132858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:12:16.684 | MARK CONFIRM 175019398 state=1 fault=0
+2026-11-30T20:12:16.684 | TX seq=17 type=event ctr=210 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:12:16.684 | MARK COPY0 175020765
+2026-11-30T20:12:17.230 | MARK COPY1 175520399
+2026-11-30T20:12:17.780 | MARK COPY2 176020399
+2026-11-30T20:12:18.216 | MARK COPY3 176520399
+2026-11-30T20:12:18.767 | MARK COPY4 177020399
+2026-11-30T20:12:20.502 | TX show
+2026-11-30T20:12:20.504 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:20.504 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:20.504 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:12:20.618 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=210 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:20.618 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=178849
+2026-11-30T20:12:21.530 | TX show
+2026-11-30T20:12:21.532 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:21.532 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:21.532 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:12:21.645 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=210 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:21.645 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=179877
+2026-11-30T20:12:21.652 | TX adc 2000
+2026-11-30T20:12:21.755 | OK adc 2000
+2026-11-30T20:12:21.755 | [137858] I node: candidate state=2 fault=0
+2026-11-30T20:12:21.755 | MARK RAW 180019398 state=2 fault=0
+2026-11-30T20:12:21.755 | MARK CAND 180019415 state=2 fault=0
+2026-11-30T20:12:21.755 | MARK GRACE_START 180019628
+2026-11-30T20:12:24.704 | [140858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:12:24.704 | MARK CONFIRM 183019398 state=2 fault=0
+2026-11-30T20:12:24.704 | TX seq=18 type=event ctr=211 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:12:24.704 | MARK COPY0 183020767
+2026-11-30T20:12:25.251 | MARK COPY1 183520399
+2026-11-30T20:12:25.684 | MARK COPY2 184020399
+2026-11-30T20:12:26.231 | MARK COPY3 184520399
+2026-11-30T20:12:26.779 | MARK COPY4 185020399
+2026-11-30T20:12:28.503 | TX show
+2026-11-30T20:12:28.504 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:28.504 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:28.504 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:12:28.617 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=211 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:28.618 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=186850
+2026-11-30T20:12:29.531 | TX show
+2026-11-30T20:12:29.532 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:29.533 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:29.533 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:12:29.647 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=211 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:29.648 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=187878
+2026-11-30T20:12:29.653 | TX adc 50
+2026-11-30T20:12:29.757 | OK adc 50
+2026-11-30T20:12:29.757 | [145858] I node: candidate state=1 fault=0
+2026-11-30T20:12:29.757 | MARK RAW 188019398 state=1 fault=0
+2026-11-30T20:12:29.757 | MARK CAND 188019415 state=1 fault=0
+2026-11-30T20:12:29.757 | MARK GRACE_START 188019628
+2026-11-30T20:12:32.712 | [148858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:12:32.712 | MARK CONFIRM 191019398 state=1 fault=0
+2026-11-30T20:12:32.712 | TX seq=19 type=event ctr=212 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:12:32.712 | MARK COPY0 191020766
+2026-11-30T20:12:33.258 | MARK COPY1 191520399
+2026-11-30T20:12:33.693 | MARK COPY2 192020399
+2026-11-30T20:12:34.239 | MARK COPY3 192520399
+2026-11-30T20:12:34.784 | MARK COPY4 193020399
+2026-11-30T20:12:36.503 | TX show
+2026-11-30T20:12:36.505 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:36.505 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:36.505 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:12:36.608 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=212 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:36.608 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=194850
+2026-11-30T20:12:37.531 | TX show
+2026-11-30T20:12:37.533 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:37.533 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:37.533 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:12:37.637 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=212 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:37.637 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=195878
+2026-11-30T20:12:37.654 | TX adc 2000
+2026-11-30T20:12:37.745 | OK adc 2000
+2026-11-30T20:12:37.746 | [153858] I node: candidate state=2 fault=0
+2026-11-30T20:12:37.746 | MARK RAW 196019399 state=2 fault=0
+2026-11-30T20:12:37.746 | MARK CAND 196019416 state=2 fault=0
+2026-11-30T20:12:37.746 | MARK GRACE_START 196019628
+2026-11-30T20:12:40.693 | [156858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:12:40.693 | MARK CONFIRM 199019398 state=2 fault=0
+2026-11-30T20:12:40.694 | TX seq=20 type=event ctr=213 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:12:40.694 | MARK COPY0 199020767
+2026-11-30T20:12:41.239 | MARK COPY1 199520399
+2026-11-30T20:12:41.678 | MARK COPY2 200020399
+2026-11-30T20:12:42.222 | MARK COPY3 200520399
+2026-11-30T20:12:42.770 | MARK COPY4 201020399
+2026-11-30T20:12:44.504 | TX show
+2026-11-30T20:12:44.505 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:44.505 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:44.505 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:12:44.608 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=213 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:44.608 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=202850
+2026-11-30T20:12:45.532 | TX show
+2026-11-30T20:12:45.535 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:45.535 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:45.535 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:12:45.638 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=213 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:45.638 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=203879
+2026-11-30T20:12:45.655 | TX adc 50
+2026-11-30T20:12:45.748 | OK adc 50
+2026-11-30T20:12:45.748 | [161858] I node: candidate state=1 fault=0
+2026-11-30T20:12:45.748 | MARK RAW 204019399 state=1 fault=0
+2026-11-30T20:12:45.748 | MARK CAND 204019417 state=1 fault=0
+2026-11-30T20:12:45.748 | MARK GRACE_START 204019628
+2026-11-30T20:12:48.690 | [164858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:12:48.690 | MARK CONFIRM 207019398 state=1 fault=0
+2026-11-30T20:12:48.690 | TX seq=21 type=event ctr=214 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:12:48.690 | MARK COPY0 207020773
+2026-11-30T20:12:49.234 | MARK COPY1 207520399
+2026-11-30T20:12:49.780 | MARK COPY2 208020399
+2026-11-30T20:12:50.215 | MARK COPY3 208520399
+2026-11-30T20:12:50.765 | MARK COPY4 209020399
+2026-11-30T20:12:52.504 | TX show
+2026-11-30T20:12:52.505 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:52.505 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:52.505 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:12:52.620 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=214 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:52.620 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=210850
+2026-11-30T20:12:53.534 | TX show
+2026-11-30T20:12:53.537 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:12:53.537 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:12:53.537 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:12:53.649 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=214 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:12:53.649 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=211881
+2026-11-30T20:12:53.657 | TX adc 2000
+2026-11-30T20:12:53.759 | OK adc 2000
+2026-11-30T20:12:53.759 | [169858] I node: candidate state=2 fault=0
+2026-11-30T20:12:53.759 | MARK RAW 212019399 state=2 fault=0
+2026-11-30T20:12:53.759 | MARK CAND 212019415 state=2 fault=0
+2026-11-30T20:12:53.759 | MARK GRACE_START 212019626
+2026-11-30T20:12:56.705 | [172858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:12:56.705 | MARK CONFIRM 215019398 state=2 fault=0
+2026-11-30T20:12:56.705 | TX seq=22 type=event ctr=215 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:12:56.705 | MARK COPY0 215020770
+2026-11-30T20:12:57.251 | MARK COPY1 215520399
+2026-11-30T20:12:57.684 | MARK COPY2 216020399
+2026-11-30T20:12:58.228 | MARK COPY3 216520399
+2026-11-30T20:12:58.773 | MARK COPY4 217020399
+2026-11-30T20:13:00.515 | TX show
+2026-11-30T20:13:00.518 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:00.518 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:00.518 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:13:00.633 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=215 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:00.633 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=218862
+2026-11-30T20:13:01.545 | TX show
+2026-11-30T20:13:01.547 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:01.547 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:01.547 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:13:01.646 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=215 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:01.646 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=219891
+2026-11-30T20:13:01.647 | TX adc 50
+2026-11-30T20:13:01.755 | OK adc 50
+2026-11-30T20:13:01.755 | [177858] I node: candidate state=1 fault=0
+2026-11-30T20:13:01.755 | MARK RAW 220019398 state=1 fault=0
+2026-11-30T20:13:01.755 | MARK CAND 220019414 state=1 fault=0
+2026-11-30T20:13:01.755 | MARK GRACE_START 220019624
+2026-11-30T20:13:04.710 | [180858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:13:04.710 | MARK CONFIRM 223019398 state=1 fault=0
+2026-11-30T20:13:04.710 | TX seq=23 type=event ctr=216 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:13:04.710 | MARK COPY0 223020756
+2026-11-30T20:13:05.253 | MARK COPY1 223520399
+2026-11-30T20:13:05.690 | MARK COPY2 224020399
+2026-11-30T20:13:06.234 | MARK COPY3 224520399
+2026-11-30T20:13:06.780 | MARK COPY4 225020399
+2026-11-30T20:13:08.502 | TX show
+2026-11-30T20:13:08.504 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:08.504 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:08.504 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:13:08.607 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=216 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:08.607 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=226848
+2026-11-30T20:13:09.532 | TX show
+2026-11-30T20:13:09.534 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:09.534 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:09.534 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:13:09.635 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=216 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:09.635 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=227878
+2026-11-30T20:13:09.654 | TX adc 2000
+2026-11-30T20:13:09.745 | OK adc 2000
+2026-11-30T20:13:09.745 | [185858] I node: candidate state=2 fault=0
+2026-11-30T20:13:09.745 | MARK RAW 228019398 state=2 fault=0
+2026-11-30T20:13:09.745 | MARK CAND 228019414 state=2 fault=0
+2026-11-30T20:13:09.745 | MARK GRACE_START 228019625
+2026-11-30T20:13:12.691 | [188858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:13:12.691 | MARK CONFIRM 231019398 state=2 fault=0
+2026-11-30T20:13:12.691 | TX seq=24 type=event ctr=217 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:13:12.691 | MARK COPY0 231020766
+2026-11-30T20:13:13.235 | MARK COPY1 231520399
+2026-11-30T20:13:13.782 | MARK COPY2 232020399
+2026-11-30T20:13:14.218 | MARK COPY3 232520399
+2026-11-30T20:13:14.767 | MARK COPY4 233020399
+2026-11-30T20:13:16.511 | TX show
+2026-11-30T20:13:16.513 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:16.513 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:16.513 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:13:16.621 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=217 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:16.621 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=234857
+2026-11-30T20:13:17.541 | TX show
+2026-11-30T20:13:17.543 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:17.543 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:17.543 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:13:17.651 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=217 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:17.652 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=235887
+2026-11-30T20:13:17.664 | TX adc 50
+2026-11-30T20:13:17.760 | OK adc 50
+2026-11-30T20:13:17.760 | [193858] I node: candidate state=1 fault=0
+2026-11-30T20:13:17.760 | MARK RAW 236019398 state=1 fault=0
+2026-11-30T20:13:17.760 | MARK CAND 236019414 state=1 fault=0
+2026-11-30T20:13:17.760 | MARK GRACE_START 236019625
+2026-11-30T20:13:20.706 | [196858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:13:20.706 | MARK CONFIRM 239019398 state=1 fault=0
+2026-11-30T20:13:20.706 | TX seq=25 type=event ctr=218 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:13:20.706 | MARK COPY0 239020765
+2026-11-30T20:13:21.250 | MARK COPY1 239520399
+2026-11-30T20:13:21.685 | MARK COPY2 240020399
+2026-11-30T20:13:22.231 | MARK COPY3 240520399
+2026-11-30T20:13:22.779 | MARK COPY4 241020399
+2026-11-30T20:13:24.518 | TX show
+2026-11-30T20:13:24.520 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:24.520 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:24.520 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:13:24.622 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=218 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:24.622 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=242864
+2026-11-30T20:13:25.548 | TX show
+2026-11-30T20:13:25.550 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:25.550 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:25.550 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:13:25.665 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=218 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:25.665 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=243894
+2026-11-30T20:13:25.670 | TX adc 2000
+2026-11-30T20:13:25.773 | OK adc 2000
+2026-11-30T20:13:25.773 | [201858] I node: candidate state=2 fault=0
+2026-11-30T20:13:25.773 | MARK RAW 244019399 state=2 fault=0
+2026-11-30T20:13:25.773 | MARK CAND 244019415 state=2 fault=0
+2026-11-30T20:13:25.773 | MARK GRACE_START 244019627
+2026-11-30T20:13:28.720 | [204858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:13:28.721 | MARK CONFIRM 247019398 state=2 fault=0
+2026-11-30T20:13:28.721 | TX seq=26 type=event ctr=219 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:13:28.721 | MARK COPY0 247020765
+2026-11-30T20:13:29.263 | MARK COPY1 247520399
+2026-11-30T20:13:29.699 | MARK COPY2 248020399
+2026-11-30T20:13:30.244 | MARK COPY3 248520399
+2026-11-30T20:13:30.685 | MARK COPY4 249020399
+2026-11-30T20:13:32.526 | TX show
+2026-11-30T20:13:32.528 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:32.528 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:32.528 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:13:32.632 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=219 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:32.632 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=250872
+2026-11-30T20:13:33.506 | TX show
+2026-11-30T20:13:33.507 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:33.507 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:33.507 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:13:33.610 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=219 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:33.610 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=251851
+2026-11-30T20:13:33.629 | TX adc 50
+2026-11-30T20:13:33.718 | OK adc 50
+2026-11-30T20:13:33.718 | [209858] I node: candidate state=1 fault=0
+2026-11-30T20:13:33.718 | MARK RAW 252019398 state=1 fault=0
+2026-11-30T20:13:33.718 | MARK CAND 252019414 state=1 fault=0
+2026-11-30T20:13:33.718 | MARK GRACE_START 252019626
+2026-11-30T20:13:36.770 | [212858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:13:36.770 | MARK CONFIRM 255019398 state=1 fault=0
+2026-11-30T20:13:36.770 | TX seq=27 type=event ctr=220 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:13:36.770 | MARK COPY0 255020764
+2026-11-30T20:13:37.209 | MARK COPY1 255520399
+2026-11-30T20:13:37.755 | MARK COPY2 256020399
+2026-11-30T20:13:38.192 | MARK COPY3 256520399
+2026-11-30T20:13:38.738 | MARK COPY4 257020399
+2026-11-30T20:13:40.533 | TX show
+2026-11-30T20:13:40.536 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:40.536 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:40.536 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:13:40.636 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=220 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:40.636 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=258880
+2026-11-30T20:13:41.513 | TX show
+2026-11-30T20:13:41.515 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:41.515 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:41.515 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:13:41.620 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=220 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:41.621 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=259859
+2026-11-30T20:13:41.636 | TX adc 2000
+2026-11-30T20:13:41.729 | OK adc 2000
+2026-11-30T20:13:41.729 | [217858] I node: candidate state=2 fault=0
+2026-11-30T20:13:41.729 | MARK RAW 260019398 state=2 fault=0
+2026-11-30T20:13:41.729 | MARK CAND 260019414 state=2 fault=0
+2026-11-30T20:13:41.729 | MARK GRACE_START 260019619
+2026-11-30T20:13:44.779 | [220858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:13:44.779 | MARK CONFIRM 263019398 state=2 fault=0
+2026-11-30T20:13:44.779 | TX seq=28 type=event ctr=221 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:13:44.779 | MARK COPY0 263020765
+2026-11-30T20:13:45.220 | MARK COPY1 263520399
+2026-11-30T20:13:45.768 | MARK COPY2 264020399
+2026-11-30T20:13:46.204 | MARK COPY3 264520399
+2026-11-30T20:13:46.746 | MARK COPY4 265020399
+2026-11-30T20:13:48.546 | TX show
+2026-11-30T20:13:48.548 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:48.548 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:48.548 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:13:48.647 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=221 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:48.647 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=266891
+2026-11-30T20:13:49.504 | TX show
+2026-11-30T20:13:49.506 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:49.506 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:49.506 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:13:49.614 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=221 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:49.615 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=267850
+2026-11-30T20:13:49.627 | TX adc 50
+2026-11-30T20:13:49.722 | OK adc 50
+2026-11-30T20:13:49.722 | [225858] I node: candidate state=1 fault=0
+2026-11-30T20:13:49.722 | MARK RAW 268019398 state=1 fault=0
+2026-11-30T20:13:49.722 | MARK CAND 268019414 state=1 fault=0
+2026-11-30T20:13:49.722 | MARK GRACE_START 268019625
+2026-11-30T20:13:52.685 | [228858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:13:52.685 | MARK CONFIRM 271019398 state=1 fault=0
+2026-11-30T20:13:52.685 | TX seq=29 type=event ctr=222 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:13:52.685 | MARK COPY0 271020757
+2026-11-30T20:13:53.232 | MARK COPY1 271520399
+2026-11-30T20:13:53.779 | MARK COPY2 272020399
+2026-11-30T20:13:54.218 | MARK COPY3 272520399
+2026-11-30T20:13:54.764 | MARK COPY4 273020399
+2026-11-30T20:13:56.530 | TX show
+2026-11-30T20:13:56.533 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:56.533 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:56.533 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:13:56.648 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=222 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:56.648 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=274876
+2026-11-30T20:13:57.509 | TX show
+2026-11-30T20:13:57.510 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:13:57.510 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:13:57.510 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:13:57.615 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=222 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:13:57.616 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=275854
+2026-11-30T20:13:57.632 | TX adc 2000
+2026-11-30T20:13:57.724 | OK adc 2000
+2026-11-30T20:13:57.724 | [233858] I node: candidate state=2 fault=0
+2026-11-30T20:13:57.724 | MARK RAW 276019398 state=2 fault=0
+2026-11-30T20:13:57.724 | MARK CAND 276019414 state=2 fault=0
+2026-11-30T20:13:57.724 | MARK GRACE_START 276019625
+2026-11-30T20:14:00.779 | [236858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:14:00.779 | MARK CONFIRM 279019398 state=2 fault=0
+2026-11-30T20:14:00.779 | TX seq=30 type=event ctr=223 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:14:00.779 | MARK COPY0 279020764
+2026-11-30T20:14:01.215 | MARK COPY1 279520399
+2026-11-30T20:14:01.761 | MARK COPY2 280020399
+2026-11-30T20:14:02.203 | MARK COPY3 280520399
+2026-11-30T20:14:02.748 | MARK COPY4 281020399
+2026-11-30T20:14:04.536 | TX show
+2026-11-30T20:14:04.538 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:04.538 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:04.538 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:14:04.649 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=223 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:04.649 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=282881
+2026-11-30T20:14:05.513 | TX show
+2026-11-30T20:14:05.514 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:05.514 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:05.514 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:14:05.616 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=223 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:05.616 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=283858
+2026-11-30T20:14:05.636 | TX adc 50
+2026-11-30T20:14:05.726 | OK adc 50
+2026-11-30T20:14:05.726 | [241858] I node: candidate state=1 fault=0
+2026-11-30T20:14:05.726 | MARK RAW 284019398 state=1 fault=0
+2026-11-30T20:14:05.726 | MARK CAND 284019414 state=1 fault=0
+2026-11-30T20:14:05.726 | MARK GRACE_START 284019625
+2026-11-30T20:14:08.778 | [244858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:14:08.778 | MARK CONFIRM 287019398 state=1 fault=0
+2026-11-30T20:14:08.778 | TX seq=31 type=event ctr=224 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:14:08.778 | MARK COPY0 287020769
+2026-11-30T20:14:09.215 | MARK COPY1 287520399
+2026-11-30T20:14:09.760 | MARK COPY2 288020399
+2026-11-30T20:14:10.195 | MARK COPY3 288520399
+2026-11-30T20:14:10.742 | MARK COPY4 289020399
+2026-11-30T20:14:12.538 | TX show
+2026-11-30T20:14:12.540 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:12.540 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:12.540 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:14:12.647 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=224 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:12.647 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=290883
+2026-11-30T20:14:13.517 | TX show
+2026-11-30T20:14:13.519 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:13.519 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:13.519 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:14:13.631 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=224 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:13.631 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=291862
+2026-11-30T20:14:13.639 | TX adc 2000
+2026-11-30T20:14:13.738 | OK adc 2000
+2026-11-30T20:14:13.739 | [249858] I node: candidate state=2 fault=0
+2026-11-30T20:14:13.739 | MARK RAW 292019398 state=2 fault=0
+2026-11-30T20:14:13.739 | MARK CAND 292019414 state=2 fault=0
+2026-11-30T20:14:13.739 | MARK GRACE_START 292019625
+2026-11-30T20:14:16.687 | [252858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:14:16.687 | MARK CONFIRM 295019398 state=2 fault=0
+2026-11-30T20:14:16.687 | TX seq=32 type=event ctr=225 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:14:16.687 | MARK COPY0 295020764
+2026-11-30T20:14:17.233 | MARK COPY1 295520399
+2026-11-30T20:14:17.781 | MARK COPY2 296020399
+2026-11-30T20:14:18.224 | MARK COPY3 296520399
+2026-11-30T20:14:18.769 | MARK COPY4 297020399
+2026-11-30T20:14:20.542 | TX show
+2026-11-30T20:14:20.544 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:20.544 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:20.544 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:14:20.645 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=225 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:20.645 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=298887
+2026-11-30T20:14:21.503 | TX show
+2026-11-30T20:14:21.505 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:21.505 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:21.505 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:14:21.613 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=225 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:21.613 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=299848
+2026-11-30T20:14:21.626 | TX adc 50
+2026-11-30T20:14:21.721 | OK adc 50
+2026-11-30T20:14:21.721 | [257858] I node: candidate state=1 fault=0
+2026-11-30T20:14:21.721 | MARK RAW 300019398 state=1 fault=0
+2026-11-30T20:14:21.721 | MARK CAND 300019414 state=1 fault=0
+2026-11-30T20:14:21.721 | MARK GRACE_START 300019625
+2026-11-30T20:14:24.777 | [260858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:14:24.777 | MARK CONFIRM 303019398 state=1 fault=0
+2026-11-30T20:14:24.777 | TX seq=33 type=event ctr=226 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:14:24.777 | MARK COPY0 303020767
+2026-11-30T20:14:25.214 | MARK COPY1 303520399
+2026-11-30T20:14:25.762 | MARK COPY2 304020399
+2026-11-30T20:14:26.199 | MARK COPY3 304520399
+2026-11-30T20:14:26.745 | MARK COPY4 305020399
+2026-11-30T20:14:28.527 | TX show
+2026-11-30T20:14:28.529 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:28.530 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:28.530 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:14:28.635 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=226 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:28.635 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=306872
+2026-11-30T20:14:29.505 | TX show
+2026-11-30T20:14:29.507 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:29.507 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:29.507 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:14:29.620 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=226 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:29.620 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=307850
+2026-11-30T20:14:29.627 | TX adc 2000
+2026-11-30T20:14:29.728 | OK adc 2000
+2026-11-30T20:14:29.728 | [265858] I node: candidate state=2 fault=0
+2026-11-30T20:14:29.728 | MARK RAW 308019398 state=2 fault=0
+2026-11-30T20:14:29.728 | MARK CAND 308019414 state=2 fault=0
+2026-11-30T20:14:29.728 | MARK GRACE_START 308019622
+2026-11-30T20:14:32.780 | [268858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:14:32.780 | MARK CONFIRM 311019398 state=2 fault=0
+2026-11-30T20:14:32.780 | TX seq=34 type=event ctr=227 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:14:32.780 | MARK COPY0 311020765
+2026-11-30T20:14:33.213 | MARK COPY1 311520399
+2026-11-30T20:14:33.760 | MARK COPY2 312020399
+2026-11-30T20:14:34.200 | MARK COPY3 312520399
+2026-11-30T20:14:34.742 | MARK COPY4 313020399
+2026-11-30T20:14:36.527 | TX show
+2026-11-30T20:14:36.529 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:36.529 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:36.529 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:14:36.633 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=227 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:36.634 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=314872
+2026-11-30T20:14:37.506 | TX show
+2026-11-30T20:14:37.507 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:37.507 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:37.507 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:14:37.613 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=227 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:37.613 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=315850
+2026-11-30T20:14:37.628 | TX adc 50
+2026-11-30T20:14:37.722 | OK adc 50
+2026-11-30T20:14:37.722 | [273858] I node: candidate state=1 fault=0
+2026-11-30T20:14:37.722 | MARK RAW 316019399 state=1 fault=0
+2026-11-30T20:14:37.723 | MARK CAND 316019415 state=1 fault=0
+2026-11-30T20:14:37.723 | MARK GRACE_START 316019628
+2026-11-30T20:14:40.778 | [276858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:14:40.778 | MARK CONFIRM 319019398 state=1 fault=0
+2026-11-30T20:14:40.778 | TX seq=35 type=event ctr=228 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:14:40.778 | MARK COPY0 319020766
+2026-11-30T20:14:41.215 | MARK COPY1 319520399
+2026-11-30T20:14:41.759 | MARK COPY2 320020399
+2026-11-30T20:14:42.200 | MARK COPY3 320520399
+2026-11-30T20:14:42.746 | MARK COPY4 321020399
+2026-11-30T20:14:44.530 | TX show
+2026-11-30T20:14:44.532 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:44.532 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:44.532 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:14:44.645 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=228 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:44.646 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=322875
+2026-11-30T20:14:45.508 | TX show
+2026-11-30T20:14:45.510 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:45.510 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:45.510 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:14:45.612 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=228 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:45.612 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=323853
+2026-11-30T20:14:45.631 | TX adc 2000
+2026-11-30T20:14:45.721 | OK adc 2000
+2026-11-30T20:14:45.721 | [281858] I node: candidate state=2 fault=0
+2026-11-30T20:14:45.721 | MARK RAW 324019399 state=2 fault=0
+2026-11-30T20:14:45.721 | MARK CAND 324019415 state=2 fault=0
+2026-11-30T20:14:45.721 | MARK GRACE_START 324019626
+2026-11-30T20:14:48.769 | [284858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:14:48.769 | MARK CONFIRM 327019398 state=2 fault=0
+2026-11-30T20:14:48.769 | TX seq=36 type=event ctr=229 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:14:48.769 | MARK COPY0 327020758
+2026-11-30T20:14:49.206 | MARK COPY1 327520399
+2026-11-30T20:14:49.753 | MARK COPY2 328020399
+2026-11-30T20:14:50.189 | MARK COPY3 328520399
+2026-11-30T20:14:50.737 | MARK COPY4 329020399
+2026-11-30T20:14:52.537 | TX show
+2026-11-30T20:14:52.539 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:52.539 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:52.539 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:14:52.640 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=229 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:52.640 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=330881
+2026-11-30T20:14:53.514 | TX show
+2026-11-30T20:14:53.516 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:14:53.516 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:14:53.516 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:14:53.623 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=229 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:14:53.623 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=331859
+2026-11-30T20:14:53.637 | TX adc 50
+2026-11-30T20:14:53.732 | OK adc 50
+2026-11-30T20:14:53.732 | [289858] I node: candidate state=1 fault=0
+2026-11-30T20:14:53.732 | MARK RAW 332019398 state=1 fault=0
+2026-11-30T20:14:53.732 | MARK CAND 332019414 state=1 fault=0
+2026-11-30T20:14:53.732 | MARK GRACE_START 332019625
+2026-11-30T20:14:56.683 | [292858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:14:56.683 | MARK CONFIRM 335019398 state=1 fault=0
+2026-11-30T20:14:56.683 | TX seq=37 type=event ctr=230 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:14:56.683 | MARK COPY0 335020766
+2026-11-30T20:14:57.228 | MARK COPY1 335520399
+2026-11-30T20:14:57.770 | MARK COPY2 336020399
+2026-11-30T20:14:58.208 | MARK COPY3 336520399
+2026-11-30T20:14:58.755 | MARK COPY4 337020399
+2026-11-30T20:15:00.542 | TX show
+2026-11-30T20:15:00.543 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:00.543 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:00.544 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:15:00.644 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=230 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:00.645 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=338886
+2026-11-30T20:15:01.501 | TX show
+2026-11-30T20:15:01.504 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:01.504 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:01.504 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:15:01.611 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=230 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:01.611 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=339846
+2026-11-30T20:15:01.624 | TX adc 2000
+2026-11-30T20:15:01.722 | OK adc 2000
+2026-11-30T20:15:01.722 | [297808] I node: candidate state=2 fault=0
+2026-11-30T20:15:01.722 | MARK RAW 339969400 state=2 fault=0
+2026-11-30T20:15:01.722 | MARK CAND 339969416 state=2 fault=0
+2026-11-30T20:15:01.722 | MARK GRACE_START 339969629
+2026-11-30T20:15:04.671 | [300808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:15:04.671 | MARK CONFIRM 342969398 state=2 fault=0
+2026-11-30T20:15:04.671 | TX seq=38 type=event ctr=231 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:15:04.671 | MARK COPY0 342970767
+2026-11-30T20:15:05.216 | MARK COPY1 343470399
+2026-11-30T20:15:05.654 | MARK COPY2 343970399
+2026-11-30T20:15:06.199 | MARK COPY3 344470399
+2026-11-30T20:15:06.633 | MARK COPY4 344970399
+2026-11-30T20:15:08.526 | TX show
+2026-11-30T20:15:08.528 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:08.528 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:08.528 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:15:08.642 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=231 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:08.643 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=346870
+2026-11-30T20:15:09.505 | TX show
+2026-11-30T20:15:09.507 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:09.507 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:09.507 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:15:09.609 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=231 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:09.609 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=347849
+2026-11-30T20:15:09.627 | TX adc 50
+2026-11-30T20:15:09.718 | OK adc 50
+2026-11-30T20:15:09.718 | [305858] I node: candidate state=1 fault=0
+2026-11-30T20:15:09.718 | MARK RAW 348019398 state=1 fault=0
+2026-11-30T20:15:09.718 | MARK CAND 348019414 state=1 fault=0
+2026-11-30T20:15:09.718 | MARK GRACE_START 348019625
+2026-11-30T20:15:12.773 | [308858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:15:12.773 | MARK CONFIRM 351019398 state=1 fault=0
+2026-11-30T20:15:12.773 | TX seq=39 type=event ctr=232 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:15:12.773 | MARK COPY0 351020764
+2026-11-30T20:15:13.212 | MARK COPY1 351520399
+2026-11-30T20:15:13.755 | MARK COPY2 352020399
+2026-11-30T20:15:14.192 | MARK COPY3 352520399
+2026-11-30T20:15:14.740 | MARK COPY4 353020399
+2026-11-30T20:15:16.528 | TX show
+2026-11-30T20:15:16.530 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:16.530 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:16.530 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:15:16.643 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=232 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:16.643 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=354872
+2026-11-30T20:15:17.506 | TX show
+2026-11-30T20:15:17.508 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:17.508 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:17.508 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:15:17.611 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=232 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:17.611 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=355850
+2026-11-30T20:15:17.629 | TX adc 2000
+2026-11-30T20:15:17.721 | OK adc 2000
+2026-11-30T20:15:17.721 | [313858] I node: candidate state=2 fault=0
+2026-11-30T20:15:17.721 | MARK RAW 356019398 state=2 fault=0
+2026-11-30T20:15:17.721 | MARK CAND 356019414 state=2 fault=0
+2026-11-30T20:15:17.721 | MARK GRACE_START 356019624
+2026-11-30T20:15:20.776 | [316858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:15:20.776 | MARK CONFIRM 359019398 state=2 fault=0
+2026-11-30T20:15:20.777 | TX seq=40 type=event ctr=233 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:15:20.777 | MARK COPY0 359020766
+2026-11-30T20:15:21.212 | MARK COPY1 359520399
+2026-11-30T20:15:21.759 | MARK COPY2 360020399
+2026-11-30T20:15:22.197 | MARK COPY3 360520399
+2026-11-30T20:15:22.742 | MARK COPY4 361020399
+2026-11-30T20:15:24.530 | TX show
+2026-11-30T20:15:24.532 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:24.532 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:24.533 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:15:24.637 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=233 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:24.637 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=362874
+2026-11-30T20:15:25.510 | TX show
+2026-11-30T20:15:25.511 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:25.511 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:25.511 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:15:25.620 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=233 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:25.620 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=363853
+2026-11-30T20:15:25.632 | TX adc 50
+2026-11-30T20:15:25.730 | OK adc 50
+2026-11-30T20:15:25.730 | [321858] I node: candidate state=1 fault=0
+2026-11-30T20:15:25.730 | MARK RAW 364019398 state=1 fault=0
+2026-11-30T20:15:25.730 | MARK CAND 364019414 state=1 fault=0
+2026-11-30T20:15:25.730 | MARK GRACE_START 364019625
+2026-11-30T20:15:28.681 | [324858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:15:28.681 | MARK CONFIRM 367019398 state=1 fault=0
+2026-11-30T20:15:28.681 | TX seq=41 type=event ctr=234 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:15:28.681 | MARK COPY0 367020765
+2026-11-30T20:15:29.228 | MARK COPY1 367520399
+2026-11-30T20:15:29.774 | MARK COPY2 368020399
+2026-11-30T20:15:30.210 | MARK COPY3 368520399
+2026-11-30T20:15:30.757 | MARK COPY4 369020399
+2026-11-30T20:15:32.531 | TX show
+2026-11-30T20:15:32.533 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:32.533 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:32.533 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:15:32.645 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=234 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:32.645 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=370875
+2026-11-30T20:15:33.511 | TX show
+2026-11-30T20:15:33.512 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:33.512 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:33.512 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:15:33.613 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=234 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:33.613 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=371854
+2026-11-30T20:15:33.614 | TX adc 2000
+2026-11-30T20:15:33.721 | OK adc 2000
+2026-11-30T20:15:33.721 | [329808] I node: candidate state=2 fault=0
+2026-11-30T20:15:33.721 | MARK RAW 371969398 state=2 fault=0
+2026-11-30T20:15:33.721 | MARK CAND 371969414 state=2 fault=0
+2026-11-30T20:15:33.721 | MARK GRACE_START 371969625
+2026-11-30T20:15:36.669 | [332808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:15:36.669 | MARK CONFIRM 374969398 state=2 fault=0
+2026-11-30T20:15:36.669 | TX seq=42 type=event ctr=235 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:15:36.669 | MARK COPY0 374970765
+2026-11-30T20:15:37.214 | MARK COPY1 375470399
+2026-11-30T20:15:37.650 | MARK COPY2 375970399
+2026-11-30T20:15:38.202 | MARK COPY3 376470399
+2026-11-30T20:15:38.635 | MARK COPY4 376970399
+2026-11-30T20:15:40.513 | TX show
+2026-11-30T20:15:40.515 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:40.515 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:40.515 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:15:40.629 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=235 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:40.629 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=378856
+2026-11-30T20:15:41.543 | TX show
+2026-11-30T20:15:41.545 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:41.545 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:41.545 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:15:41.660 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=235 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:41.660 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=379887
+2026-11-30T20:15:41.666 | TX adc 50
+2026-11-30T20:15:41.768 | OK adc 50
+2026-11-30T20:15:41.768 | [337858] I node: candidate state=1 fault=0
+2026-11-30T20:15:41.768 | MARK RAW 380019398 state=1 fault=0
+2026-11-30T20:15:41.768 | MARK CAND 380019414 state=1 fault=0
+2026-11-30T20:15:41.768 | MARK GRACE_START 380019626
+2026-11-30T20:15:44.717 | [340858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:15:44.718 | MARK CONFIRM 383019398 state=1 fault=0
+2026-11-30T20:15:44.718 | TX seq=43 type=event ctr=236 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:15:44.718 | MARK COPY0 383020759
+2026-11-30T20:15:45.263 | MARK COPY1 383520399
+2026-11-30T20:15:45.699 | MARK COPY2 384020399
+2026-11-30T20:15:46.247 | MARK COPY3 384520399
+2026-11-30T20:15:46.680 | MARK COPY4 385020399
+2026-11-30T20:15:48.517 | TX show
+2026-11-30T20:15:48.519 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:48.519 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:48.519 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:15:48.625 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=236 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:48.625 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=386860
+2026-11-30T20:15:49.546 | TX show
+2026-11-30T20:15:49.548 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:49.548 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:49.548 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:15:49.655 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=236 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:49.655 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=387889
+2026-11-30T20:15:49.668 | TX adc 2000
+2026-11-30T20:15:49.765 | OK adc 2000
+2026-11-30T20:15:49.766 | [345858] I node: candidate state=2 fault=0
+2026-11-30T20:15:49.766 | MARK RAW 388019398 state=2 fault=0
+2026-11-30T20:15:49.766 | MARK CAND 388019414 state=2 fault=0
+2026-11-30T20:15:49.766 | MARK GRACE_START 388019625
+2026-11-30T20:15:52.708 | [348858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:15:52.708 | MARK CONFIRM 391019398 state=2 fault=0
+2026-11-30T20:15:52.708 | TX seq=44 type=event ctr=237 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:15:52.708 | MARK COPY0 391020764
+2026-11-30T20:15:53.252 | MARK COPY1 391520399
+2026-11-30T20:15:53.690 | MARK COPY2 392020399
+2026-11-30T20:15:54.234 | MARK COPY3 392520399
+2026-11-30T20:15:54.781 | MARK COPY4 393020399
+2026-11-30T20:15:56.518 | TX show
+2026-11-30T20:15:56.520 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:56.520 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:56.520 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:15:56.629 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=237 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:56.629 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=394861
+2026-11-30T20:15:57.546 | TX show
+2026-11-30T20:15:57.548 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:15:57.548 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:15:57.548 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:15:57.658 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=237 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:15:57.658 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=395889
+2026-11-30T20:15:57.669 | TX adc 50
+2026-11-30T20:15:57.768 | OK adc 50
+2026-11-30T20:15:57.768 | [353858] I node: candidate state=1 fault=0
+2026-11-30T20:15:57.768 | MARK RAW 396019398 state=1 fault=0
+2026-11-30T20:15:57.768 | MARK CAND 396019414 state=1 fault=0
+2026-11-30T20:15:57.768 | MARK GRACE_START 396019625
+2026-11-30T20:16:00.711 | [356858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:16:00.711 | MARK CONFIRM 399019398 state=1 fault=0
+2026-11-30T20:16:00.711 | TX seq=45 type=event ctr=238 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:16:00.711 | MARK COPY0 399020768
+2026-11-30T20:16:01.255 | MARK COPY1 399520399
+2026-11-30T20:16:01.690 | MARK COPY2 400020399
+2026-11-30T20:16:02.237 | MARK COPY3 400520399
+2026-11-30T20:16:02.786 | MARK COPY4 401020399
+2026-11-30T20:16:04.519 | TX show
+2026-11-30T20:16:04.522 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:04.522 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:04.522 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:16:04.628 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=238 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:04.628 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=402863
+2026-11-30T20:16:05.548 | TX show
+2026-11-30T20:16:05.550 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:05.550 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:05.550 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:16:05.653 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=238 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:05.653 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=403891
+2026-11-30T20:16:05.670 | TX adc 2000
+2026-11-30T20:16:05.762 | OK adc 2000
+2026-11-30T20:16:05.762 | [361858] I node: candidate state=2 fault=0
+2026-11-30T20:16:05.762 | MARK RAW 404019399 state=2 fault=0
+2026-11-30T20:16:05.762 | MARK CAND 404019415 state=2 fault=0
+2026-11-30T20:16:05.762 | MARK GRACE_START 404019628
+2026-11-30T20:16:08.711 | [364858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:16:08.711 | MARK CONFIRM 407019398 state=2 fault=0
+2026-11-30T20:16:08.711 | TX seq=46 type=event ctr=239 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:16:08.711 | MARK COPY0 407020765
+2026-11-30T20:16:09.258 | MARK COPY1 407520399
+2026-11-30T20:16:09.697 | MARK COPY2 408020399
+2026-11-30T20:16:10.242 | MARK COPY3 408520399
+2026-11-30T20:16:10.787 | MARK COPY4 409020399
+2026-11-30T20:16:12.521 | TX show
+2026-11-30T20:16:12.523 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:12.523 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:12.523 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:16:12.628 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=239 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:12.628 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=410864
+2026-11-30T20:16:13.549 | TX show
+2026-11-30T20:16:13.551 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:13.551 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:13.551 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:16:13.655 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=239 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:13.655 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=411892
+2026-11-30T20:16:13.671 | TX adc 50
+2026-11-30T20:16:13.764 | OK adc 50
+2026-11-30T20:16:13.764 | [369858] I node: candidate state=1 fault=0
+2026-11-30T20:16:13.764 | MARK RAW 412019398 state=1 fault=0
+2026-11-30T20:16:13.764 | MARK CAND 412019414 state=1 fault=0
+2026-11-30T20:16:13.764 | MARK GRACE_START 412019625
+2026-11-30T20:16:16.707 | [372858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:16:16.707 | MARK CONFIRM 415019398 state=1 fault=0
+2026-11-30T20:16:16.707 | TX seq=47 type=event ctr=240 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:16:16.707 | MARK COPY0 415020767
+2026-11-30T20:16:17.250 | MARK COPY1 415520399
+2026-11-30T20:16:17.687 | MARK COPY2 416020399
+2026-11-30T20:16:18.234 | MARK COPY3 416520399
+2026-11-30T20:16:18.779 | MARK COPY4 417020399
+2026-11-30T20:16:20.519 | TX show
+2026-11-30T20:16:20.521 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:20.522 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:20.522 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:16:20.637 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=240 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:20.637 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=418862
+2026-11-30T20:16:21.549 | TX show
+2026-11-30T20:16:21.551 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:21.551 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:21.551 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:16:21.664 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=240 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:21.664 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=419892
+2026-11-30T20:16:21.671 | TX adc 2000
+2026-11-30T20:16:21.772 | OK adc 2000
+2026-11-30T20:16:21.772 | [377858] I node: candidate state=2 fault=0
+2026-11-30T20:16:21.772 | MARK RAW 420019398 state=2 fault=0
+2026-11-30T20:16:21.772 | MARK CAND 420019414 state=2 fault=0
+2026-11-30T20:16:21.772 | MARK GRACE_START 420019625
+2026-11-30T20:16:24.724 | [380858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:16:24.724 | MARK CONFIRM 423019398 state=2 fault=0
+2026-11-30T20:16:24.724 | TX seq=48 type=event ctr=241 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:16:24.724 | MARK COPY0 423020764
+2026-11-30T20:16:25.268 | MARK COPY1 423520399
+2026-11-30T20:16:25.703 | MARK COPY2 424020399
+2026-11-30T20:16:26.247 | MARK COPY3 424520399
+2026-11-30T20:16:26.683 | MARK COPY4 425020399
+2026-11-30T20:16:28.524 | TX show
+2026-11-30T20:16:28.526 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:28.526 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:28.526 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:16:28.631 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=241 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:28.631 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=426866
+2026-11-30T20:16:29.503 | TX show
+2026-11-30T20:16:29.504 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:29.504 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:29.504 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:16:29.504 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=241 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:29.524 | TX adc 50
+2026-11-30T20:16:29.614 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=427845
+2026-11-30T20:16:29.614 | OK adc 50
+2026-11-30T20:16:29.614 | [385708] I node: candidate state=1 fault=0
+2026-11-30T20:16:29.614 | MARK RAW 427869399 state=1 fault=0
+2026-11-30T20:16:29.614 | MARK CAND 427869415 state=1 fault=0
+2026-11-30T20:16:29.614 | MARK GRACE_START 427869629
+2026-11-30T20:16:32.564 | [388708] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:16:32.564 | MARK CONFIRM 430869398 state=1 fault=0
+2026-11-30T20:16:32.564 | TX seq=49 type=event ctr=242 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:16:32.564 | MARK COPY0 430870765
+2026-11-30T20:16:33.112 | MARK COPY1 431370399
+2026-11-30T20:16:33.546 | MARK COPY2 431870399
+2026-11-30T20:16:34.087 | MARK COPY3 432370399
+2026-11-30T20:16:34.636 | MARK COPY4 432870399
+2026-11-30T20:16:36.525 | TX show
+2026-11-30T20:16:36.526 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:36.526 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:36.526 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:16:36.631 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=242 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:36.631 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=434867
+2026-11-30T20:16:37.503 | TX show
+2026-11-30T20:16:37.506 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:37.506 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:37.506 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:16:37.616 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=242 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:37.616 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=435846
+2026-11-30T20:16:37.626 | TX adc 2000
+2026-11-30T20:16:37.725 | OK adc 2000
+2026-11-30T20:16:37.725 | [393808] I node: candidate state=2 fault=0
+2026-11-30T20:16:37.725 | MARK RAW 435969398 state=2 fault=0
+2026-11-30T20:16:37.726 | MARK CAND 435969414 state=2 fault=0
+2026-11-30T20:16:37.726 | MARK GRACE_START 435969625
+2026-11-30T20:16:40.666 | [396808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:16:40.666 | MARK CONFIRM 438969398 state=2 fault=0
+2026-11-30T20:16:40.666 | TX seq=50 type=event ctr=243 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:16:40.666 | MARK COPY0 438970757
+2026-11-30T20:16:41.211 | MARK COPY1 439470399
+2026-11-30T20:16:41.649 | MARK COPY2 439970399
+2026-11-30T20:16:42.196 | MARK COPY3 440470399
+2026-11-30T20:16:42.631 | MARK COPY4 440970399
+2026-11-30T20:16:44.525 | TX show
+2026-11-30T20:16:44.527 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:44.527 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:44.527 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:16:44.627 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=243 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:44.628 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=442867
+2026-11-30T20:16:45.534 | TX show
+2026-11-30T20:16:45.537 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:45.537 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:45.537 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:16:45.639 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=243 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:45.639 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=443877
+2026-11-30T20:16:45.657 | TX adc 50
+2026-11-30T20:16:45.749 | OK adc 50
+2026-11-30T20:16:45.749 | [401858] I node: candidate state=1 fault=0
+2026-11-30T20:16:45.749 | MARK RAW 444019398 state=1 fault=0
+2026-11-30T20:16:45.749 | MARK CAND 444019414 state=1 fault=0
+2026-11-30T20:16:45.749 | MARK GRACE_START 444019621
+2026-11-30T20:16:48.698 | [404858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:16:48.698 | MARK CONFIRM 447019398 state=1 fault=0
+2026-11-30T20:16:48.698 | TX seq=51 type=event ctr=244 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:16:48.698 | MARK COPY0 447020765
+2026-11-30T20:16:49.247 | MARK COPY1 447520399
+2026-11-30T20:16:49.681 | MARK COPY2 448020399
+2026-11-30T20:16:50.229 | MARK COPY3 448520399
+2026-11-30T20:16:50.774 | MARK COPY4 449020399
+2026-11-30T20:16:52.506 | TX show
+2026-11-30T20:16:52.508 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:52.508 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:52.508 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:16:52.611 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=244 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:52.611 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=450848
+2026-11-30T20:16:53.535 | TX show
+2026-11-30T20:16:53.537 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:16:53.537 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:16:53.537 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:16:53.640 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=244 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:16:53.640 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=451877
+2026-11-30T20:16:53.657 | TX adc 2000
+2026-11-30T20:16:53.750 | OK adc 2000
+2026-11-30T20:16:53.750 | [409858] I node: candidate state=2 fault=0
+2026-11-30T20:16:53.750 | MARK RAW 452019398 state=2 fault=0
+2026-11-30T20:16:53.750 | MARK CAND 452019414 state=2 fault=0
+2026-11-30T20:16:53.750 | MARK GRACE_START 452019625
+2026-11-30T20:16:56.698 | [412858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:16:56.698 | MARK CONFIRM 455019398 state=2 fault=0
+2026-11-30T20:16:56.698 | TX seq=52 type=event ctr=245 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:16:56.698 | MARK COPY0 455020769
+2026-11-30T20:16:57.242 | MARK COPY1 455520399
+2026-11-30T20:16:57.790 | MARK COPY2 456020399
+2026-11-30T20:16:58.228 | MARK COPY3 456520399
+2026-11-30T20:16:58.775 | MARK COPY4 457020399
+2026-11-30T20:17:00.504 | TX show
+2026-11-30T20:17:00.506 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:00.506 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:00.506 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:17:00.616 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=245 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:00.616 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=458846
+2026-11-30T20:17:01.533 | TX show
+2026-11-30T20:17:01.535 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:01.535 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:01.535 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:17:01.643 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=245 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:01.643 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=459875
+2026-11-30T20:17:01.655 | TX adc 50
+2026-11-30T20:17:01.752 | OK adc 50
+2026-11-30T20:17:01.752 | [417858] I node: candidate state=1 fault=0
+2026-11-30T20:17:01.752 | MARK RAW 460019398 state=1 fault=0
+2026-11-30T20:17:01.752 | MARK CAND 460019414 state=1 fault=0
+2026-11-30T20:17:01.752 | MARK GRACE_START 460019625
+2026-11-30T20:17:04.698 | [420858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:17:04.698 | MARK CONFIRM 463019398 state=1 fault=0
+2026-11-30T20:17:04.698 | TX seq=53 type=event ctr=246 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:17:04.698 | MARK COPY0 463020764
+2026-11-30T20:17:05.244 | MARK COPY1 463520399
+2026-11-30T20:17:05.681 | MARK COPY2 464020399
+2026-11-30T20:17:06.224 | MARK COPY3 464520399
+2026-11-30T20:17:06.773 | MARK COPY4 465020399
+2026-11-30T20:17:08.504 | TX show
+2026-11-30T20:17:08.506 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:08.506 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:08.506 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:17:08.613 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=246 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:08.613 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=466846
+2026-11-30T20:17:09.533 | TX show
+2026-11-30T20:17:09.535 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:09.535 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:09.535 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:17:09.640 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=246 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:09.640 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=467875
+2026-11-30T20:17:09.654 | TX adc 2000
+2026-11-30T20:17:09.752 | OK adc 2000
+2026-11-30T20:17:09.752 | [425858] I node: candidate state=2 fault=0
+2026-11-30T20:17:09.752 | MARK RAW 468019399 state=2 fault=0
+2026-11-30T20:17:09.752 | MARK CAND 468019415 state=2 fault=0
+2026-11-30T20:17:09.752 | MARK GRACE_START 468019627
+2026-11-30T20:17:12.698 | [428858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:17:12.698 | MARK CONFIRM 471019398 state=2 fault=0
+2026-11-30T20:17:12.698 | TX seq=54 type=event ctr=247 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:17:12.698 | MARK COPY0 471020764
+2026-11-30T20:17:13.241 | MARK COPY1 471520399
+2026-11-30T20:17:13.789 | MARK COPY2 472020399
+2026-11-30T20:17:14.226 | MARK COPY3 472520399
+2026-11-30T20:17:14.773 | MARK COPY4 473020399
+2026-11-30T20:17:16.503 | TX show
+2026-11-30T20:17:16.505 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:16.506 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:16.506 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:17:16.608 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=247 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:16.608 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=474845
+2026-11-30T20:17:17.532 | TX show
+2026-11-30T20:17:17.534 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:17.534 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:17.534 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:17:17.650 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=247 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:17.650 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=475874
+2026-11-30T20:17:17.655 | TX adc 50
+2026-11-30T20:17:17.758 | OK adc 50
+2026-11-30T20:17:17.758 | [433858] I node: candidate state=1 fault=0
+2026-11-30T20:17:17.758 | MARK RAW 476019398 state=1 fault=0
+2026-11-30T20:17:17.758 | MARK CAND 476019414 state=1 fault=0
+2026-11-30T20:17:17.758 | MARK GRACE_START 476019625
+2026-11-30T20:17:20.711 | [436858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:17:20.712 | MARK CONFIRM 479019398 state=1 fault=0
+2026-11-30T20:17:20.712 | TX seq=55 type=event ctr=248 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:17:20.712 | MARK COPY0 479020767
+2026-11-30T20:17:21.254 | MARK COPY1 479520399
+2026-11-30T20:17:21.689 | MARK COPY2 480020399
+2026-11-30T20:17:22.234 | MARK COPY3 480520399
+2026-11-30T20:17:22.779 | MARK COPY4 481020399
+2026-11-30T20:17:24.503 | TX show
+2026-11-30T20:17:24.505 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:24.505 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:24.505 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:17:24.618 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=248 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:24.618 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=482845
+2026-11-30T20:17:25.532 | TX show
+2026-11-30T20:17:25.534 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:25.534 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:25.534 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:17:25.635 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=248 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:25.635 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=483874
+2026-11-30T20:17:25.635 | TX adc 2000
+2026-11-30T20:17:25.743 | OK adc 2000
+2026-11-30T20:17:25.744 | [441858] I node: candidate state=2 fault=0
+2026-11-30T20:17:25.744 | MARK RAW 484019399 state=2 fault=0
+2026-11-30T20:17:25.744 | MARK CAND 484019415 state=2 fault=0
+2026-11-30T20:17:25.744 | MARK GRACE_START 484019627
+2026-11-30T20:17:28.688 | [444858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:17:28.688 | MARK CONFIRM 487019398 state=2 fault=0
+2026-11-30T20:17:28.688 | TX seq=56 type=event ctr=249 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:17:28.688 | MARK COPY0 487020764
+2026-11-30T20:17:29.230 | MARK COPY1 487520399
+2026-11-30T20:17:29.778 | MARK COPY2 488020399
+2026-11-30T20:17:30.213 | MARK COPY3 488520399
+2026-11-30T20:17:30.757 | MARK COPY4 489020399
+2026-11-30T20:17:32.534 | TX show
+2026-11-30T20:17:32.537 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:32.537 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:32.537 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:17:32.644 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=249 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:32.645 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=490876
+2026-11-30T20:17:33.513 | TX show
+2026-11-30T20:17:33.515 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:33.515 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:33.515 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:17:33.628 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=249 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:33.628 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=491855
+2026-11-30T20:17:33.636 | TX adc 50
+2026-11-30T20:17:33.738 | OK adc 50
+2026-11-30T20:17:33.738 | [449858] I node: candidate state=1 fault=0
+2026-11-30T20:17:33.738 | MARK RAW 492019398 state=1 fault=0
+2026-11-30T20:17:33.738 | MARK CAND 492019414 state=1 fault=0
+2026-11-30T20:17:33.738 | MARK GRACE_START 492019623
+2026-11-30T20:17:36.686 | [452858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:17:36.687 | MARK CONFIRM 495019398 state=1 fault=0
+2026-11-30T20:17:36.687 | TX seq=57 type=event ctr=250 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:17:36.687 | MARK COPY0 495020758
+2026-11-30T20:17:37.230 | MARK COPY1 495520399
+2026-11-30T20:17:37.778 | MARK COPY2 496020399
+2026-11-30T20:17:38.213 | MARK COPY3 496520399
+2026-11-30T20:17:38.760 | MARK COPY4 497020399
+2026-11-30T20:17:40.534 | TX show
+2026-11-30T20:17:40.536 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:40.536 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:40.536 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:17:40.645 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=250 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:40.645 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=498875
+2026-11-30T20:17:41.513 | TX show
+2026-11-30T20:17:41.516 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:41.516 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:41.516 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:17:41.625 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=250 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:41.625 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=499855
+2026-11-30T20:17:41.636 | TX adc 2000
+2026-11-30T20:17:41.736 | OK adc 2000
+2026-11-30T20:17:41.736 | [457858] I node: candidate state=2 fault=0
+2026-11-30T20:17:41.736 | MARK RAW 500019398 state=2 fault=0
+2026-11-30T20:17:41.736 | MARK CAND 500019414 state=2 fault=0
+2026-11-30T20:17:41.736 | MARK GRACE_START 500019625
+2026-11-30T20:17:44.685 | [460858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:17:44.685 | MARK CONFIRM 503019398 state=2 fault=0
+2026-11-30T20:17:44.685 | TX seq=58 type=event ctr=251 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:17:44.685 | MARK COPY0 503020765
+2026-11-30T20:17:45.231 | MARK COPY1 503520399
+2026-11-30T20:17:45.779 | MARK COPY2 504020399
+2026-11-30T20:17:46.212 | MARK COPY3 504520399
+2026-11-30T20:17:46.755 | MARK COPY4 505020399
+2026-11-30T20:17:48.535 | TX show
+2026-11-30T20:17:48.537 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:48.537 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:48.537 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:17:48.643 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=251 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:48.643 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=506876
+2026-11-30T20:17:49.513 | TX show
+2026-11-30T20:17:49.515 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:49.515 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:49.515 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:17:49.625 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=251 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:49.625 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=507854
+2026-11-30T20:17:49.636 | TX adc 50
+2026-11-30T20:17:49.736 | OK adc 50
+2026-11-30T20:17:49.736 | [465858] I node: candidate state=1 fault=0
+2026-11-30T20:17:49.736 | MARK RAW 508019398 state=1 fault=0
+2026-11-30T20:17:49.736 | MARK CAND 508019414 state=1 fault=0
+2026-11-30T20:17:49.736 | MARK GRACE_START 508019625
+2026-11-30T20:17:52.681 | [468858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:17:52.682 | MARK CONFIRM 511019398 state=1 fault=0
+2026-11-30T20:17:52.790 | TX seq=59 type=event ctr=252 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:17:52.790 | MARK COPY0 511020766
+2026-11-30T20:17:53.225 | MARK COPY1 511520399
+2026-11-30T20:17:53.771 | MARK COPY2 512020399
+2026-11-30T20:17:54.206 | MARK COPY3 512520399
+2026-11-30T20:17:54.757 | MARK COPY4 513020399
+2026-11-30T20:17:56.536 | TX show
+2026-11-30T20:17:56.538 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:56.538 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:56.538 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:17:56.640 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=252 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:56.640 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=514877
+2026-11-30T20:17:57.514 | TX show
+2026-11-30T20:17:57.516 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:17:57.516 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:17:57.516 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:17:57.620 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=252 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:17:57.620 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=515855
+2026-11-30T20:17:57.637 | TX adc 2000
+2026-11-30T20:17:57.728 | OK adc 2000
+2026-11-30T20:17:57.728 | [473858] I node: candidate state=2 fault=0
+2026-11-30T20:17:57.728 | MARK RAW 516019398 state=2 fault=0
+2026-11-30T20:17:57.728 | MARK CAND 516019414 state=2 fault=0
+2026-11-30T20:17:57.728 | MARK GRACE_START 516019625
+2026-11-30T20:18:00.783 | [476858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:18:00.783 | MARK CONFIRM 519019398 state=2 fault=0
+2026-11-30T20:18:00.783 | TX seq=60 type=event ctr=253 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:18:00.783 | MARK COPY0 519020766
+2026-11-30T20:18:01.220 | MARK COPY1 519520399
+2026-11-30T20:18:01.770 | MARK COPY2 520020399
+2026-11-30T20:18:02.206 | MARK COPY3 520520399
+2026-11-30T20:18:02.752 | MARK COPY4 521020399
+2026-11-30T20:18:04.538 | TX show
+2026-11-30T20:18:04.540 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:04.540 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:04.540 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:18:04.654 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=253 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:04.654 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=522879
+2026-11-30T20:18:05.517 | TX show
+2026-11-30T20:18:05.519 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:05.519 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:05.519 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:18:05.631 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=253 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:05.631 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=523858
+2026-11-30T20:18:05.639 | TX adc 50
+2026-11-30T20:18:05.741 | OK adc 50
+2026-11-30T20:18:05.741 | [481858] I node: candidate state=1 fault=0
+2026-11-30T20:18:05.741 | MARK RAW 524019398 state=1 fault=0
+2026-11-30T20:18:05.741 | MARK CAND 524019414 state=1 fault=0
+2026-11-30T20:18:05.741 | MARK GRACE_START 524019625
+2026-11-30T20:18:08.690 | [484858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:18:08.690 | MARK CONFIRM 527019398 state=1 fault=0
+2026-11-30T20:18:08.690 | TX seq=61 type=event ctr=254 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:18:08.690 | MARK COPY0 527020765
+2026-11-30T20:18:09.238 | MARK COPY1 527520399
+2026-11-30T20:18:09.784 | MARK COPY2 528020399
+2026-11-30T20:18:10.221 | MARK COPY3 528520399
+2026-11-30T20:18:10.765 | MARK COPY4 529020399
+2026-11-30T20:18:12.540 | TX show
+2026-11-30T20:18:12.542 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:12.542 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:12.542 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:18:12.652 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=254 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:12.652 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=530881
+2026-11-30T20:18:13.518 | TX show
+2026-11-30T20:18:13.520 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:13.520 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:13.520 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:18:13.623 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=254 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:13.623 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=531859
+2026-11-30T20:18:13.640 | TX adc 2000
+2026-11-30T20:18:13.733 | OK adc 2000
+2026-11-30T20:18:13.733 | [489858] I node: candidate state=2 fault=0
+2026-11-30T20:18:13.733 | MARK RAW 532019398 state=2 fault=0
+2026-11-30T20:18:13.733 | MARK CAND 532019414 state=2 fault=0
+2026-11-30T20:18:13.733 | MARK GRACE_START 532019625
+2026-11-30T20:18:16.785 | [492858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:18:16.785 | MARK CONFIRM 535019398 state=2 fault=0
+2026-11-30T20:18:16.785 | TX seq=62 type=event ctr=255 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:18:16.785 | MARK COPY0 535020764
+2026-11-30T20:18:17.223 | MARK COPY1 535520399
+2026-11-30T20:18:17.768 | MARK COPY2 536020399
+2026-11-30T20:18:18.206 | MARK COPY3 536520399
+2026-11-30T20:18:18.750 | MARK COPY4 537020399
+2026-11-30T20:18:20.539 | TX show
+2026-11-30T20:18:20.542 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:20.542 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:20.542 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:18:20.650 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=255 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:20.650 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=538880
+2026-11-30T20:18:21.517 | TX show
+2026-11-30T20:18:21.518 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:21.518 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:21.518 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:18:21.630 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=255 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:21.630 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=539857
+2026-11-30T20:18:21.639 | TX adc 50
+2026-11-30T20:18:21.739 | OK adc 50
+2026-11-30T20:18:21.739 | [497858] I node: candidate state=1 fault=0
+2026-11-30T20:18:21.739 | MARK RAW 540019399 state=1 fault=0
+2026-11-30T20:18:21.739 | MARK CAND 540019415 state=1 fault=0
+2026-11-30T20:18:21.739 | MARK GRACE_START 540019627
+2026-11-30T20:18:24.786 | [500858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:18:24.786 | MARK CONFIRM 543019398 state=1 fault=0
+2026-11-30T20:18:24.786 | TX seq=63 type=event ctr=256 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:18:24.786 | MARK COPY0 543020766
+2026-11-30T20:18:25.222 | MARK COPY1 543520399
+2026-11-30T20:18:25.765 | MARK COPY2 544020399
+2026-11-30T20:18:26.204 | MARK COPY3 544520399
+2026-11-30T20:18:26.753 | MARK COPY4 545020399
+2026-11-30T20:18:28.538 | TX show
+2026-11-30T20:18:28.541 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:28.541 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:28.541 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:18:28.653 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=256 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:28.653 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=546879
+2026-11-30T20:18:29.517 | TX show
+2026-11-30T20:18:29.519 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:29.519 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:29.519 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:18:29.622 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=256 ceil=256 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:29.622 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=547857
+2026-11-30T20:18:29.639 | TX adc 2000
+2026-11-30T20:18:29.731 | OK adc 2000
+2026-11-30T20:18:29.731 | [505858] I node: candidate state=2 fault=0
+2026-11-30T20:18:29.731 | MARK RAW 548019398 state=2 fault=0
+2026-11-30T20:18:29.731 | MARK CAND 548019414 state=2 fault=0
+2026-11-30T20:18:29.731 | MARK GRACE_START 548019625
+2026-11-30T20:18:32.788 | [508858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:18:32.788 | MARK CONFIRM 551019398 state=2 fault=0
+2026-11-30T20:18:32.788 | TX seq=64 type=event ctr=257 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:18:32.788 | MARK COPY0 551023019
+2026-11-30T20:18:33.221 | MARK COPY1 551520399
+2026-11-30T20:18:33.771 | MARK COPY2 552020399
+2026-11-30T20:18:34.208 | MARK COPY3 552520399
+2026-11-30T20:18:34.754 | MARK COPY4 553020399
+2026-11-30T20:18:36.538 | TX show
+2026-11-30T20:18:36.541 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:36.541 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:36.541 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:18:36.650 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=257 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:36.650 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=554879
+2026-11-30T20:18:37.516 | TX show
+2026-11-30T20:18:37.518 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:37.518 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:37.518 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:18:37.629 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=257 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:37.629 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=555857
+2026-11-30T20:18:37.638 | TX adc 50
+2026-11-30T20:18:37.739 | OK adc 50
+2026-11-30T20:18:37.739 | [513858] I node: candidate state=1 fault=0
+2026-11-30T20:18:37.739 | MARK RAW 556019399 state=1 fault=0
+2026-11-30T20:18:37.739 | MARK CAND 556019414 state=1 fault=0
+2026-11-30T20:18:37.739 | MARK GRACE_START 556019623
+2026-11-30T20:18:40.684 | [516858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:18:40.684 | MARK CONFIRM 559019398 state=1 fault=0
+2026-11-30T20:18:40.684 | TX seq=65 type=event ctr=258 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:18:40.684 | MARK COPY0 559020766
+2026-11-30T20:18:41.226 | MARK COPY1 559520399
+2026-11-30T20:18:41.772 | MARK COPY2 560020399
+2026-11-30T20:18:42.210 | MARK COPY3 560520399
+2026-11-30T20:18:42.753 | MARK COPY4 561020399
+2026-11-30T20:18:44.539 | TX show
+2026-11-30T20:18:44.541 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:44.541 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:44.541 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:18:44.641 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=258 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:44.641 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=562879
+2026-11-30T20:18:45.547 | TX show
+2026-11-30T20:18:45.549 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:45.549 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:45.549 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:18:45.654 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=258 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:45.654 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=563887
+2026-11-30T20:18:45.669 | TX adc 2000
+2026-11-30T20:18:45.762 | OK adc 2000
+2026-11-30T20:18:45.763 | [521858] I node: candidate state=2 fault=0
+2026-11-30T20:18:45.763 | MARK RAW 564019398 state=2 fault=0
+2026-11-30T20:18:45.763 | MARK CAND 564019414 state=2 fault=0
+2026-11-30T20:18:45.763 | MARK GRACE_START 564019624
+2026-11-30T20:18:48.704 | [524858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:18:48.704 | MARK CONFIRM 567019398 state=2 fault=0
+2026-11-30T20:18:48.704 | TX seq=66 type=event ctr=259 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:18:48.704 | MARK COPY0 567020771
+2026-11-30T20:18:49.250 | MARK COPY1 567520399
+2026-11-30T20:18:49.685 | MARK COPY2 568020399
+2026-11-30T20:18:50.230 | MARK COPY3 568520399
+2026-11-30T20:18:50.775 | MARK COPY4 569020399
+2026-11-30T20:18:52.517 | TX show
+2026-11-30T20:18:52.519 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:52.519 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:52.519 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:18:52.630 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=259 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:52.630 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=570857
+2026-11-30T20:18:53.547 | TX show
+2026-11-30T20:18:53.549 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:18:53.549 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:18:53.549 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:18:53.657 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=259 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:18:53.657 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=571887
+2026-11-30T20:18:53.669 | TX adc 50
+2026-11-30T20:18:53.767 | OK adc 50
+2026-11-30T20:18:53.767 | [529858] I node: candidate state=1 fault=0
+2026-11-30T20:18:53.767 | MARK RAW 572019398 state=1 fault=0
+2026-11-30T20:18:53.767 | MARK CAND 572019414 state=1 fault=0
+2026-11-30T20:18:53.767 | MARK GRACE_START 572019624
+2026-11-30T20:18:56.712 | [532858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:18:56.712 | MARK CONFIRM 575019398 state=1 fault=0
+2026-11-30T20:18:56.712 | TX seq=67 type=event ctr=260 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:18:56.712 | MARK COPY0 575020759
+2026-11-30T20:18:57.255 | MARK COPY1 575520399
+2026-11-30T20:18:57.693 | MARK COPY2 576020399
+2026-11-30T20:18:58.239 | MARK COPY3 576520399
+2026-11-30T20:18:58.784 | MARK COPY4 577020399
+2026-11-30T20:19:00.519 | TX show
+2026-11-30T20:19:00.521 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:00.521 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:00.521 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:19:00.621 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=260 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:00.622 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=578859
+2026-11-30T20:19:01.548 | TX show
+2026-11-30T20:19:01.550 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:01.550 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:01.550 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:19:01.650 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=260 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:01.650 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=579888
+2026-11-30T20:19:01.670 | TX adc 2000
+2026-11-30T20:19:01.759 | OK adc 2000
+2026-11-30T20:19:01.759 | [537858] I node: candidate state=2 fault=0
+2026-11-30T20:19:01.759 | MARK RAW 580019399 state=2 fault=0
+2026-11-30T20:19:01.759 | MARK CAND 580019415 state=2 fault=0
+2026-11-30T20:19:01.759 | MARK GRACE_START 580019621
+2026-11-30T20:19:04.704 | [540858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:19:04.704 | MARK CONFIRM 583019398 state=2 fault=0
+2026-11-30T20:19:04.704 | TX seq=68 type=event ctr=261 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:19:04.704 | MARK COPY0 583020765
+2026-11-30T20:19:05.247 | MARK COPY1 583520399
+2026-11-30T20:19:05.687 | MARK COPY2 584020399
+2026-11-30T20:19:06.234 | MARK COPY3 584520399
+2026-11-30T20:19:06.778 | MARK COPY4 585020399
+2026-11-30T20:19:08.518 | TX show
+2026-11-30T20:19:08.520 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:08.520 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:08.520 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:19:08.633 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=261 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:08.633 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=586858
+2026-11-30T20:19:09.546 | TX show
+2026-11-30T20:19:09.547 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:09.547 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:09.547 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:19:09.647 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=261 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:09.647 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=587885
+2026-11-30T20:19:09.648 | TX adc 50
+2026-11-30T20:19:09.757 | OK adc 50
+2026-11-30T20:19:09.757 | [545858] I node: candidate state=1 fault=0
+2026-11-30T20:19:09.757 | MARK RAW 588019398 state=1 fault=0
+2026-11-30T20:19:09.757 | MARK CAND 588019414 state=1 fault=0
+2026-11-30T20:19:09.757 | MARK GRACE_START 588019624
+2026-11-30T20:19:12.698 | [548858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:19:12.699 | MARK CONFIRM 591019398 state=1 fault=0
+2026-11-30T20:19:12.699 | TX seq=69 type=event ctr=262 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:19:12.699 | MARK COPY0 591020768
+2026-11-30T20:19:13.243 | MARK COPY1 591520399
+2026-11-30T20:19:13.792 | MARK COPY2 592020399
+2026-11-30T20:19:14.227 | MARK COPY3 592520399
+2026-11-30T20:19:14.775 | MARK COPY4 593020399
+2026-11-30T20:19:16.546 | TX show
+2026-11-30T20:19:16.549 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:16.549 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:16.549 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:19:16.649 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=262 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:16.649 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=594886
+2026-11-30T20:19:17.524 | TX show
+2026-11-30T20:19:17.525 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:17.525 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:17.525 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:19:17.629 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=262 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:17.629 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=595863
+2026-11-30T20:19:17.646 | TX adc 2000
+2026-11-30T20:19:17.738 | OK adc 2000
+2026-11-30T20:19:17.738 | [553858] I node: candidate state=2 fault=0
+2026-11-30T20:19:17.738 | MARK RAW 596019397 state=2 fault=0
+2026-11-30T20:19:17.738 | MARK CAND 596019413 state=2 fault=0
+2026-11-30T20:19:17.738 | MARK GRACE_START 596019623
+2026-11-30T20:19:20.709 | [556858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:19:20.709 | MARK CONFIRM 599019398 state=2 fault=0
+2026-11-30T20:19:20.709 | TX seq=70 type=event ctr=263 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:19:20.709 | MARK COPY0 599020766
+2026-11-30T20:19:21.258 | MARK COPY1 599520399
+2026-11-30T20:19:21.695 | MARK COPY2 600020399
+2026-11-30T20:19:22.242 | MARK COPY3 600520399
+2026-11-30T20:19:22.792 | MARK COPY4 601020399
+2026-11-30T20:19:24.502 | TX show
+2026-11-30T20:19:24.504 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:24.504 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:24.504 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:19:24.615 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=263 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:24.615 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=602841
+2026-11-30T20:19:25.531 | TX show
+2026-11-30T20:19:25.532 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:25.532 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:25.532 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:19:25.639 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=263 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:25.639 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=603870
+2026-11-30T20:19:25.654 | TX adc 50
+2026-11-30T20:19:25.750 | OK adc 50
+2026-11-30T20:19:25.750 | [561858] I node: candidate state=1 fault=0
+2026-11-30T20:19:25.750 | MARK RAW 604019398 state=1 fault=0
+2026-11-30T20:19:25.750 | MARK CAND 604019414 state=1 fault=0
+2026-11-30T20:19:25.750 | MARK GRACE_START 604019624
+2026-11-30T20:19:28.703 | [564858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:19:28.703 | MARK CONFIRM 607019398 state=1 fault=0
+2026-11-30T20:19:28.703 | TX seq=71 type=event ctr=264 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:19:28.703 | MARK COPY0 607020770
+2026-11-30T20:19:29.247 | MARK COPY1 607520399
+2026-11-30T20:19:29.792 | MARK COPY2 608020399
+2026-11-30T20:19:30.230 | MARK COPY3 608520399
+2026-11-30T20:19:30.776 | MARK COPY4 609020399
+2026-11-30T20:19:32.506 | TX show
+2026-11-30T20:19:32.508 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:32.508 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:32.508 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:19:32.611 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=264 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:32.611 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=610845
+2026-11-30T20:19:33.534 | TX show
+2026-11-30T20:19:33.535 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:33.535 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:33.535 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:19:33.641 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=264 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:33.641 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=611873
+2026-11-30T20:19:33.657 | TX adc 2000
+2026-11-30T20:19:33.749 | OK adc 2000
+2026-11-30T20:19:33.749 | [569858] I node: candidate state=2 fault=0
+2026-11-30T20:19:33.749 | MARK RAW 612019398 state=2 fault=0
+2026-11-30T20:19:33.749 | MARK CAND 612019414 state=2 fault=0
+2026-11-30T20:19:33.749 | MARK GRACE_START 612019624
+2026-11-30T20:19:36.711 | [572858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:19:36.711 | MARK CONFIRM 615019398 state=2 fault=0
+2026-11-30T20:19:36.711 | TX seq=72 type=event ctr=265 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:19:36.711 | MARK COPY0 615020765
+2026-11-30T20:19:37.259 | MARK COPY1 615520399
+2026-11-30T20:19:37.694 | MARK COPY2 616020399
+2026-11-30T20:19:38.246 | MARK COPY3 616520399
+2026-11-30T20:19:38.685 | MARK COPY4 617020399
+2026-11-30T20:19:40.508 | TX show
+2026-11-30T20:19:40.510 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:40.510 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:40.510 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:19:40.624 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=265 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:40.624 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=618849
+2026-11-30T20:19:41.538 | TX show
+2026-11-30T20:19:41.540 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:41.540 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:41.540 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:19:41.654 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=265 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:41.654 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=619877
+2026-11-30T20:19:41.661 | TX adc 50
+2026-11-30T20:19:41.765 | OK adc 50
+2026-11-30T20:19:41.765 | [577858] I node: candidate state=1 fault=0
+2026-11-30T20:19:41.765 | MARK RAW 620019398 state=1 fault=0
+2026-11-30T20:19:41.765 | MARK CAND 620019414 state=1 fault=0
+2026-11-30T20:19:41.765 | MARK GRACE_START 620019624
+2026-11-30T20:19:44.731 | [580858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:19:44.731 | MARK CONFIRM 623019398 state=1 fault=0
+2026-11-30T20:19:44.731 | TX seq=73 type=event ctr=266 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:19:44.731 | MARK COPY0 623020768
+2026-11-30T20:19:45.277 | MARK COPY1 623520399
+2026-11-30T20:19:45.719 | MARK COPY2 624020399
+2026-11-30T20:19:46.269 | MARK COPY3 624520399
+2026-11-30T20:19:46.710 | MARK COPY4 625020399
+2026-11-30T20:19:48.522 | TX show
+2026-11-30T20:19:48.524 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:48.524 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:48.524 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:19:48.632 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=266 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:48.632 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=626862
+2026-11-30T20:19:49.502 | TX show
+2026-11-30T20:19:49.504 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:49.504 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:49.504 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:19:49.603 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=266 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:49.603 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=627841
+2026-11-30T20:19:49.605 | TX adc 2000
+2026-11-30T20:19:49.713 | OK adc 2000
+2026-11-30T20:19:49.713 | [585808] I node: candidate state=2 fault=0
+2026-11-30T20:19:49.713 | MARK RAW 627969398 state=2 fault=0
+2026-11-30T20:19:49.713 | MARK CAND 627969414 state=2 fault=0
+2026-11-30T20:19:49.713 | MARK GRACE_START 627969622
+2026-11-30T20:19:52.684 | [588808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:19:52.684 | MARK CONFIRM 630969398 state=2 fault=0
+2026-11-30T20:19:52.684 | TX seq=74 type=event ctr=267 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:19:52.684 | MARK COPY0 630970766
+2026-11-30T20:19:53.233 | MARK COPY1 631470399
+2026-11-30T20:19:53.672 | MARK COPY2 631970399
+2026-11-30T20:19:54.219 | MARK COPY3 632470399
+2026-11-30T20:19:54.659 | MARK COPY4 632970399
+2026-11-30T20:19:56.509 | TX show
+2026-11-30T20:19:56.510 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:56.510 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:56.510 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:19:56.614 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=267 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:56.614 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=634847
+2026-11-30T20:19:57.538 | TX show
+2026-11-30T20:19:57.540 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:19:57.540 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:19:57.540 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:19:57.648 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=267 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:19:57.648 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=635877
+2026-11-30T20:19:57.661 | TX adc 50
+2026-11-30T20:19:57.759 | OK adc 50
+2026-11-30T20:19:57.759 | [593858] I node: candidate state=1 fault=0
+2026-11-30T20:19:57.759 | MARK RAW 636019398 state=1 fault=0
+2026-11-30T20:19:57.759 | MARK CAND 636019414 state=1 fault=0
+2026-11-30T20:19:57.759 | MARK GRACE_START 636019624
+2026-11-30T20:20:00.765 | [596858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:20:00.765 | MARK CONFIRM 639019398 state=1 fault=0
+2026-11-30T20:20:00.765 | TX seq=75 type=event ctr=268 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:20:00.765 | MARK COPY0 639020767
+2026-11-30T20:20:01.198 | MARK COPY1 639520399
+2026-11-30T20:20:01.752 | MARK COPY2 640020399
+2026-11-30T20:20:02.187 | MARK COPY3 640520399
+2026-11-30T20:20:02.729 | MARK COPY4 641020399
+2026-11-30T20:20:04.523 | TX show
+2026-11-30T20:20:04.524 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:04.524 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:04.524 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:20:04.633 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=268 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:04.633 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=642861
+2026-11-30T20:20:05.502 | TX show
+2026-11-30T20:20:05.504 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:05.504 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:05.504 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:20:05.615 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=268 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:05.615 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=643841
+2026-11-30T20:20:05.624 | TX adc 2000
+2026-11-30T20:20:05.724 | OK adc 2000
+2026-11-30T20:20:05.724 | [601808] I node: candidate state=2 fault=0
+2026-11-30T20:20:05.724 | MARK RAW 643969398 state=2 fault=0
+2026-11-30T20:20:05.724 | MARK CAND 643969414 state=2 fault=0
+2026-11-30T20:20:05.724 | MARK GRACE_START 643969624
+2026-11-30T20:20:08.670 | [604808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:20:08.670 | MARK CONFIRM 646969398 state=2 fault=0
+2026-11-30T20:20:08.670 | TX seq=76 type=event ctr=269 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:20:08.670 | MARK COPY0 646970768
+2026-11-30T20:20:09.216 | MARK COPY1 647470399
+2026-11-30T20:20:09.649 | MARK COPY2 647970399
+2026-11-30T20:20:10.195 | MARK COPY3 648470399
+2026-11-30T20:20:10.740 | MARK COPY4 648970399
+2026-11-30T20:20:12.523 | TX show
+2026-11-30T20:20:12.524 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:12.524 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:12.524 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:20:12.639 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=269 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:12.639 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=650861
+2026-11-30T20:20:13.501 | TX show
+2026-11-30T20:20:13.503 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:13.504 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:13.504 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:20:13.605 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=269 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:13.605 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=651840
+2026-11-30T20:20:13.623 | TX adc 50
+2026-11-30T20:20:13.714 | OK adc 50
+2026-11-30T20:20:13.714 | [609808] I node: candidate state=1 fault=0
+2026-11-30T20:20:13.714 | MARK RAW 651969399 state=1 fault=0
+2026-11-30T20:20:13.714 | MARK CAND 651969415 state=1 fault=0
+2026-11-30T20:20:13.714 | MARK GRACE_START 651969626
+2026-11-30T20:20:16.660 | [612808] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:20:16.660 | MARK CONFIRM 654969398 state=1 fault=0
+2026-11-30T20:20:16.660 | TX seq=77 type=event ctr=270 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:20:16.660 | MARK COPY0 654970765
+2026-11-30T20:20:17.206 | MARK COPY1 655470399
+2026-11-30T20:20:17.642 | MARK COPY2 655970399
+2026-11-30T20:20:18.187 | MARK COPY3 656473397
+2026-11-30T20:20:18.735 | MARK COPY4 656970399
+2026-11-30T20:20:20.521 | TX show
+2026-11-30T20:20:20.522 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:20.522 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:20.522 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:20:20.625 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=270 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:20.625 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=658859
+2026-11-30T20:20:21.550 | TX show
+2026-11-30T20:20:21.552 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:21.552 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:21.552 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:20:21.660 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=270 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:21.660 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=659888
+2026-11-30T20:20:21.672 | TX adc 2000
+2026-11-30T20:20:21.770 | OK adc 2000
+2026-11-30T20:20:21.770 | [617858] I node: candidate state=2 fault=0
+2026-11-30T20:20:21.770 | MARK RAW 660019398 state=2 fault=0
+2026-11-30T20:20:21.770 | MARK CAND 660019414 state=2 fault=0
+2026-11-30T20:20:21.770 | MARK GRACE_START 660019624
+2026-11-30T20:20:24.712 | [620858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:20:24.712 | MARK CONFIRM 663019398 state=2 fault=0
+2026-11-30T20:20:24.712 | TX seq=78 type=event ctr=271 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:20:24.712 | MARK COPY0 663020765
+2026-11-30T20:20:25.258 | MARK COPY1 663520399
+2026-11-30T20:20:25.696 | MARK COPY2 664020399
+2026-11-30T20:20:26.242 | MARK COPY3 664520399
+2026-11-30T20:20:26.790 | MARK COPY4 665020399
+2026-11-30T20:20:28.521 | TX show
+2026-11-30T20:20:28.523 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:28.523 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:28.523 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:20:28.632 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=271 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:28.632 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=666859
+2026-11-30T20:20:29.549 | TX show
+2026-11-30T20:20:29.552 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:29.552 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:29.552 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:20:29.658 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=271 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:29.659 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=667888
+2026-11-30T20:20:29.672 | TX adc 50
+2026-11-30T20:20:29.768 | OK adc 50
+2026-11-30T20:20:29.768 | [625858] I node: candidate state=1 fault=0
+2026-11-30T20:20:29.768 | MARK RAW 668019398 state=1 fault=0
+2026-11-30T20:20:29.768 | MARK CAND 668019414 state=1 fault=0
+2026-11-30T20:20:29.768 | MARK GRACE_START 668019624
+2026-11-30T20:20:32.715 | [628858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:20:32.715 | MARK CONFIRM 671019398 state=1 fault=0
+2026-11-30T20:20:32.715 | TX seq=79 type=event ctr=272 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:20:32.715 | MARK COPY0 671020767
+2026-11-30T20:20:33.262 | MARK COPY1 671520399
+2026-11-30T20:20:33.699 | MARK COPY2 672020399
+2026-11-30T20:20:34.246 | MARK COPY3 672520399
+2026-11-30T20:20:34.793 | MARK COPY4 673020399
+2026-11-30T20:20:36.520 | TX show
+2026-11-30T20:20:36.522 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:36.522 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:36.522 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:20:36.631 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=272 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:36.631 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=674858
+2026-11-30T20:20:37.549 | TX show
+2026-11-30T20:20:37.551 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:37.551 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:37.551 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:20:37.658 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=272 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:37.659 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=675887
+2026-11-30T20:20:37.671 | TX adc 2000
+2026-11-30T20:20:37.769 | OK adc 2000
+2026-11-30T20:20:37.769 | [633858] I node: candidate state=2 fault=0
+2026-11-30T20:20:37.769 | MARK RAW 676019398 state=2 fault=0
+2026-11-30T20:20:37.769 | MARK CAND 676019414 state=2 fault=0
+2026-11-30T20:20:37.769 | MARK GRACE_START 676019624
+2026-11-30T20:20:40.714 | [636858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:20:40.714 | MARK CONFIRM 679019398 state=2 fault=0
+2026-11-30T20:20:40.715 | TX seq=80 type=event ctr=273 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:20:40.715 | MARK COPY0 679020765
+2026-11-30T20:20:41.258 | MARK COPY1 679520399
+2026-11-30T20:20:41.694 | MARK COPY2 680020399
+2026-11-30T20:20:42.241 | MARK COPY3 680520399
+2026-11-30T20:20:42.788 | MARK COPY4 681020399
+2026-11-30T20:20:44.521 | TX show
+2026-11-30T20:20:44.523 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:44.523 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:44.523 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:20:44.630 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=273 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:44.630 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=682859
+2026-11-30T20:20:45.550 | TX show
+2026-11-30T20:20:45.553 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:45.553 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:45.553 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:20:45.659 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=273 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:45.659 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=683889
+2026-11-30T20:20:45.673 | TX adc 50
+2026-11-30T20:20:45.769 | OK adc 50
+2026-11-30T20:20:45.769 | [641858] I node: candidate state=1 fault=0
+2026-11-30T20:20:45.769 | MARK RAW 684019399 state=1 fault=0
+2026-11-30T20:20:45.769 | MARK CAND 684019415 state=1 fault=0
+2026-11-30T20:20:45.769 | MARK GRACE_START 684019626
+2026-11-30T20:20:48.716 | [644858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:20:48.716 | MARK CONFIRM 687019398 state=1 fault=0
+2026-11-30T20:20:48.716 | TX seq=81 type=event ctr=274 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:20:48.716 | MARK COPY0 687020768
+2026-11-30T20:20:49.264 | MARK COPY1 687520399
+2026-11-30T20:20:49.701 | MARK COPY2 688020399
+2026-11-30T20:20:50.246 | MARK COPY3 688520399
+2026-11-30T20:20:50.792 | MARK COPY4 689020399
+2026-11-30T20:20:52.526 | TX show
+2026-11-30T20:20:52.527 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:52.527 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:52.527 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:20:52.631 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=274 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:52.631 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=690863
+2026-11-30T20:20:53.504 | TX show
+2026-11-30T20:20:53.506 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:20:53.506 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:20:53.506 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:20:53.613 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=274 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:20:53.613 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=691842
+2026-11-30T20:20:53.626 | TX adc 2000
+2026-11-30T20:20:53.722 | OK adc 2000
+2026-11-30T20:20:53.722 | [649808] I node: candidate state=2 fault=0
+2026-11-30T20:20:53.722 | MARK RAW 691969398 state=2 fault=0
+2026-11-30T20:20:53.722 | MARK CAND 691969414 state=2 fault=0
+2026-11-30T20:20:53.722 | MARK GRACE_START 691969624
+2026-11-30T20:20:56.672 | [652808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:20:56.672 | MARK CONFIRM 694969398 state=2 fault=0
+2026-11-30T20:20:56.672 | TX seq=82 type=event ctr=275 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:20:56.672 | MARK COPY0 694970766
+2026-11-30T20:20:57.220 | MARK COPY1 695470399
+2026-11-30T20:20:57.659 | MARK COPY2 695970399
+2026-11-30T20:20:58.202 | MARK COPY3 696470399
+2026-11-30T20:20:58.641 | MARK COPY4 696970399
+2026-11-30T20:21:00.526 | TX show
+2026-11-30T20:21:00.527 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:00.527 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:00.527 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:21:00.637 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=275 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:00.637 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=698863
+2026-11-30T20:21:01.503 | TX show
+2026-11-30T20:21:01.505 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:01.505 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:01.505 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:21:01.619 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=275 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:01.619 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=699841
+2026-11-30T20:21:01.626 | TX adc 50
+2026-11-30T20:21:01.729 | OK adc 50
+2026-11-30T20:21:01.729 | [657808] I node: candidate state=1 fault=0
+2026-11-30T20:21:01.729 | MARK RAW 699969398 state=1 fault=0
+2026-11-30T20:21:01.729 | MARK CAND 699969414 state=1 fault=0
+2026-11-30T20:21:01.729 | MARK GRACE_START 699969624
+2026-11-30T20:21:04.672 | [660808] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:21:04.672 | MARK CONFIRM 702969398 state=1 fault=0
+2026-11-30T20:21:04.672 | TX seq=83 type=event ctr=276 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:21:04.672 | MARK COPY0 702970767
+2026-11-30T20:21:05.218 | MARK COPY1 703470399
+2026-11-30T20:21:05.656 | MARK COPY2 703970399
+2026-11-30T20:21:06.202 | MARK COPY3 704470399
+2026-11-30T20:21:06.639 | MARK COPY4 704970399
+2026-11-30T20:21:08.526 | TX show
+2026-11-30T20:21:08.528 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:08.528 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:08.528 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:21:08.631 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=276 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:08.631 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=706864
+2026-11-30T20:21:09.505 | TX show
+2026-11-30T20:21:09.507 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:09.507 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:09.507 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:21:09.612 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=276 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:09.612 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=707842
+2026-11-30T20:21:09.627 | TX adc 2000
+2026-11-30T20:21:09.722 | OK adc 2000
+2026-11-30T20:21:09.722 | [665808] I node: candidate state=2 fault=0
+2026-11-30T20:21:09.722 | MARK RAW 707969398 state=2 fault=0
+2026-11-30T20:21:09.722 | MARK CAND 707969414 state=2 fault=0
+2026-11-30T20:21:09.722 | MARK GRACE_START 707969624
+2026-11-30T20:21:12.667 | [668808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:21:12.667 | MARK CONFIRM 710969398 state=2 fault=0
+2026-11-30T20:21:12.667 | TX seq=84 type=event ctr=277 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:21:12.667 | MARK COPY0 710970766
+2026-11-30T20:21:13.210 | MARK COPY1 711470399
+2026-11-30T20:21:13.649 | MARK COPY2 711970399
+2026-11-30T20:21:14.194 | MARK COPY3 712470399
+2026-11-30T20:21:14.741 | MARK COPY4 712970399
+2026-11-30T20:21:16.525 | TX show
+2026-11-30T20:21:16.527 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:16.527 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:16.527 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:21:16.629 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=277 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:16.629 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=714863
+2026-11-30T20:21:17.504 | TX show
+2026-11-30T20:21:17.506 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:17.506 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:17.506 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:21:17.608 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=277 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:17.608 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=715841
+2026-11-30T20:21:17.626 | TX adc 50
+2026-11-30T20:21:17.716 | OK adc 50
+2026-11-30T20:21:17.716 | [673808] I node: candidate state=1 fault=0
+2026-11-30T20:21:17.716 | MARK RAW 715969398 state=1 fault=0
+2026-11-30T20:21:17.716 | MARK CAND 715969414 state=1 fault=0
+2026-11-30T20:21:17.716 | MARK GRACE_START 715969630
+2026-11-30T20:21:20.665 | [676808] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:21:20.665 | MARK CONFIRM 718969398 state=1 fault=0
+2026-11-30T20:21:20.665 | TX seq=85 type=event ctr=278 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:21:20.665 | MARK COPY0 718970769
+2026-11-30T20:21:21.207 | MARK COPY1 719470399
+2026-11-30T20:21:21.646 | MARK COPY2 719970399
+2026-11-30T20:21:22.190 | MARK COPY3 720470399
+2026-11-30T20:21:22.736 | MARK COPY4 720970399
+2026-11-30T20:21:24.524 | TX show
+2026-11-30T20:21:24.526 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:24.526 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:24.526 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:21:24.640 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=278 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:24.641 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=722861
+2026-11-30T20:21:25.503 | TX show
+2026-11-30T20:21:25.505 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:25.505 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:25.505 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:21:25.620 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=278 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:25.620 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=723840
+2026-11-30T20:21:25.626 | TX adc 2000
+2026-11-30T20:21:25.729 | OK adc 2000
+2026-11-30T20:21:25.729 | [681808] I node: candidate state=2 fault=0
+2026-11-30T20:21:25.729 | MARK RAW 723969398 state=2 fault=0
+2026-11-30T20:21:25.729 | MARK CAND 723969414 state=2 fault=0
+2026-11-30T20:21:25.729 | MARK GRACE_START 723969624
+2026-11-30T20:21:28.675 | [684808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:21:28.675 | MARK CONFIRM 726969398 state=2 fault=0
+2026-11-30T20:21:28.675 | TX seq=86 type=event ctr=279 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:21:28.675 | MARK COPY0 726970764
+2026-11-30T20:21:29.224 | MARK COPY1 727470399
+2026-11-30T20:21:29.664 | MARK COPY2 727970399
+2026-11-30T20:21:30.211 | MARK COPY3 728470399
+2026-11-30T20:21:30.648 | MARK COPY4 728970399
+2026-11-30T20:21:32.523 | TX show
+2026-11-30T20:21:32.525 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:32.525 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:32.525 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:21:32.627 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=279 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:32.627 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=730861
+2026-11-30T20:21:33.502 | TX show
+2026-11-30T20:21:33.503 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:33.503 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:33.503 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:21:33.608 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=279 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:33.608 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=731839
+2026-11-30T20:21:33.624 | TX adc 50
+2026-11-30T20:21:33.718 | OK adc 50
+2026-11-30T20:21:33.718 | [689808] I node: candidate state=1 fault=0
+2026-11-30T20:21:33.718 | MARK RAW 731969398 state=1 fault=0
+2026-11-30T20:21:33.718 | MARK CAND 731969414 state=1 fault=0
+2026-11-30T20:21:33.718 | MARK GRACE_START 731969624
+2026-11-30T20:21:36.658 | [692808] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:21:36.658 | MARK CONFIRM 734969398 state=1 fault=0
+2026-11-30T20:21:36.658 | TX seq=87 type=event ctr=280 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:21:36.658 | MARK COPY0 734970768
+2026-11-30T20:21:37.205 | MARK COPY1 735470399
+2026-11-30T20:21:37.643 | MARK COPY2 735970399
+2026-11-30T20:21:38.189 | MARK COPY3 736470399
+2026-11-30T20:21:38.737 | MARK COPY4 736970399
+2026-11-30T20:21:40.521 | TX show
+2026-11-30T20:21:40.523 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:40.523 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:40.523 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:21:40.626 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=280 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:40.626 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=738858
+2026-11-30T20:21:41.549 | TX show
+2026-11-30T20:21:41.551 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:41.551 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:41.551 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:21:41.665 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=280 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:41.665 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=739886
+2026-11-30T20:21:41.672 | TX adc 2000
+2026-11-30T20:21:41.775 | OK adc 2000
+2026-11-30T20:21:41.775 | [697858] I node: candidate state=2 fault=0
+2026-11-30T20:21:41.775 | MARK RAW 740019398 state=2 fault=0
+2026-11-30T20:21:41.775 | MARK CAND 740019414 state=2 fault=0
+2026-11-30T20:21:41.775 | MARK GRACE_START 740019624
+2026-11-30T20:21:44.723 | [700858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:21:44.723 | MARK CONFIRM 743019398 state=2 fault=0
+2026-11-30T20:21:44.723 | TX seq=88 type=event ctr=281 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:21:44.723 | MARK COPY0 743020766
+2026-11-30T20:21:45.269 | MARK COPY1 743520399
+2026-11-30T20:21:45.706 | MARK COPY2 744020399
+2026-11-30T20:21:46.251 | MARK COPY3 744520399
+2026-11-30T20:21:46.689 | MARK COPY4 745020399
+2026-11-30T20:21:48.521 | TX show
+2026-11-30T20:21:48.523 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:48.523 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:48.523 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:21:48.636 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=281 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:48.636 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=746858
+2026-11-30T20:21:49.550 | TX show
+2026-11-30T20:21:49.552 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:49.552 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:49.552 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:21:49.666 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=281 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:49.666 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=747887
+2026-11-30T20:21:49.673 | TX adc 50
+2026-11-30T20:21:49.775 | OK adc 50
+2026-11-30T20:21:49.776 | [705858] I node: candidate state=1 fault=0
+2026-11-30T20:21:49.776 | MARK RAW 748019398 state=1 fault=0
+2026-11-30T20:21:49.776 | MARK CAND 748019414 state=1 fault=0
+2026-11-30T20:21:49.776 | MARK GRACE_START 748019624
+2026-11-30T20:21:52.718 | [708858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:21:52.718 | MARK CONFIRM 751019398 state=1 fault=0
+2026-11-30T20:21:52.718 | TX seq=89 type=event ctr=282 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:21:52.718 | MARK COPY0 751020768
+2026-11-30T20:21:53.264 | MARK COPY1 751520399
+2026-11-30T20:21:53.701 | MARK COPY2 752020399
+2026-11-30T20:21:54.245 | MARK COPY3 752521397
+2026-11-30T20:21:54.792 | MARK COPY4 753020399
+2026-11-30T20:21:56.523 | TX show
+2026-11-30T20:21:56.525 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:56.525 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:56.525 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:21:56.626 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=282 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:56.626 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=754860
+2026-11-30T20:21:57.502 | TX show
+2026-11-30T20:21:57.504 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:21:57.505 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:21:57.505 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:21:57.619 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=282 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:21:57.619 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=755839
+2026-11-30T20:21:57.626 | TX adc 2000
+2026-11-30T20:21:57.729 | OK adc 2000
+2026-11-30T20:21:57.729 | [713808] I node: candidate state=2 fault=0
+2026-11-30T20:21:57.729 | MARK RAW 755969399 state=2 fault=0
+2026-11-30T20:21:57.729 | MARK CAND 755969415 state=2 fault=0
+2026-11-30T20:21:57.729 | MARK GRACE_START 755969625
+2026-11-30T20:22:00.677 | [716808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:22:00.677 | MARK CONFIRM 758969398 state=2 fault=0
+2026-11-30T20:22:00.677 | TX seq=90 type=event ctr=283 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:22:00.677 | MARK COPY0 758970764
+2026-11-30T20:22:01.222 | MARK COPY1 759470399
+2026-11-30T20:22:01.657 | MARK COPY2 759970399
+2026-11-30T20:22:02.202 | MARK COPY3 760470399
+2026-11-30T20:22:02.638 | MARK COPY4 760970399
+2026-11-30T20:22:04.529 | TX show
+2026-11-30T20:22:04.532 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:04.532 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:04.532 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:22:04.633 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=283 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:04.633 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=762866
+2026-11-30T20:22:05.507 | TX show
+2026-11-30T20:22:05.509 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:05.509 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:05.509 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:22:05.613 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=283 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:05.613 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=763844
+2026-11-30T20:22:05.630 | TX adc 50
+2026-11-30T20:22:05.722 | OK adc 50
+2026-11-30T20:22:05.722 | [721808] I node: candidate state=1 fault=0
+2026-11-30T20:22:05.722 | MARK RAW 763969398 state=1 fault=0
+2026-11-30T20:22:05.723 | MARK CAND 763969414 state=1 fault=0
+2026-11-30T20:22:05.723 | MARK GRACE_START 763969631
+2026-11-30T20:22:08.674 | [724808] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:22:08.674 | MARK CONFIRM 766969398 state=1 fault=0
+2026-11-30T20:22:08.674 | TX seq=91 type=event ctr=284 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:22:08.674 | MARK COPY0 766970767
+2026-11-30T20:22:09.217 | MARK COPY1 767470399
+2026-11-30T20:22:09.653 | MARK COPY2 767970399
+2026-11-30T20:22:10.196 | MARK COPY3 768470399
+2026-11-30T20:22:10.743 | MARK COPY4 768970399
+2026-11-30T20:22:12.527 | TX show
+2026-11-30T20:22:12.530 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:12.530 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:12.530 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:22:12.632 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=284 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:12.632 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=770864
+2026-11-30T20:22:13.506 | TX show
+2026-11-30T20:22:13.508 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:13.508 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:13.508 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:22:13.614 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=284 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:13.614 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=771842
+2026-11-30T20:22:13.629 | TX adc 2000
+2026-11-30T20:22:13.722 | OK adc 2000
+2026-11-30T20:22:13.722 | [729808] I node: candidate state=2 fault=0
+2026-11-30T20:22:13.722 | MARK RAW 771969398 state=2 fault=0
+2026-11-30T20:22:13.722 | MARK CAND 771969414 state=2 fault=0
+2026-11-30T20:22:13.722 | MARK GRACE_START 771969624
+2026-11-30T20:22:16.670 | [732808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:22:16.670 | MARK CONFIRM 774969398 state=2 fault=0
+2026-11-30T20:22:16.670 | TX seq=92 type=event ctr=285 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:22:16.670 | MARK COPY0 774970768
+2026-11-30T20:22:17.221 | MARK COPY1 775470399
+2026-11-30T20:22:17.659 | MARK COPY2 775970399
+2026-11-30T20:22:18.207 | MARK COPY3 776470399
+2026-11-30T20:22:18.645 | MARK COPY4 776970399
+2026-11-30T20:22:20.529 | TX show
+2026-11-30T20:22:20.531 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:20.531 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:20.531 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:22:20.639 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=285 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:20.639 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=778865
+2026-11-30T20:22:21.508 | TX show
+2026-11-30T20:22:21.509 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:21.509 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:21.509 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:22:21.622 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=285 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:21.622 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=779844
+2026-11-30T20:22:21.631 | TX adc 50
+2026-11-30T20:22:21.732 | OK adc 50
+2026-11-30T20:22:21.732 | [737808] I node: candidate state=1 fault=0
+2026-11-30T20:22:21.732 | MARK RAW 779969398 state=1 fault=0
+2026-11-30T20:22:21.732 | MARK CAND 779969414 state=1 fault=0
+2026-11-30T20:22:21.732 | MARK GRACE_START 779969624
+2026-11-30T20:22:24.682 | [740808] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:22:24.682 | MARK CONFIRM 782969398 state=1 fault=0
+2026-11-30T20:22:24.682 | TX seq=93 type=event ctr=286 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:22:24.682 | MARK COPY0 782970765
+2026-11-30T20:22:25.225 | MARK COPY1 783470399
+2026-11-30T20:22:25.662 | MARK COPY2 783970399
+2026-11-30T20:22:26.208 | MARK COPY3 784470399
+2026-11-30T20:22:26.648 | MARK COPY4 784970399
+2026-11-30T20:22:28.531 | TX show
+2026-11-30T20:22:28.533 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:28.533 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:28.533 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:22:28.645 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=286 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:28.646 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=786867
+2026-11-30T20:22:29.509 | TX show
+2026-11-30T20:22:29.511 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:29.511 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:29.511 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:22:29.625 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=286 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:29.625 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=787845
+2026-11-30T20:22:29.632 | TX adc 2000
+2026-11-30T20:22:29.734 | OK adc 2000
+2026-11-30T20:22:29.735 | [745808] I node: candidate state=2 fault=0
+2026-11-30T20:22:29.735 | MARK RAW 787969400 state=2 fault=0
+2026-11-30T20:22:29.735 | MARK CAND 787969416 state=2 fault=0
+2026-11-30T20:22:29.735 | MARK GRACE_START 787969627
+2026-11-30T20:22:32.680 | [748808] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:22:32.680 | MARK CONFIRM 790969398 state=2 fault=0
+2026-11-30T20:22:32.680 | TX seq=94 type=event ctr=287 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:22:32.680 | MARK COPY0 790970767
+2026-11-30T20:22:33.224 | MARK COPY1 791470399
+2026-11-30T20:22:33.661 | MARK COPY2 791970399
+2026-11-30T20:22:34.206 | MARK COPY3 792470399
+2026-11-30T20:22:34.643 | MARK COPY4 792970399
+2026-11-30T20:22:36.532 | TX show
+2026-11-30T20:22:36.534 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:36.534 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:36.534 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:22:36.645 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=287 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:36.645 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=794869
+2026-11-30T20:22:37.512 | TX show
+2026-11-30T20:22:37.514 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:37.514 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:37.514 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:22:37.619 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=287 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:37.619 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=795848
+2026-11-30T20:22:37.635 | TX adc 50
+2026-11-30T20:22:37.730 | OK adc 50
+2026-11-30T20:22:37.730 | [753858] I node: candidate state=1 fault=0
+2026-11-30T20:22:37.730 | MARK RAW 796019398 state=1 fault=0
+2026-11-30T20:22:37.730 | MARK CAND 796019414 state=1 fault=0
+2026-11-30T20:22:37.730 | MARK GRACE_START 796019624
+2026-11-30T20:22:40.793 | [756858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:22:40.793 | MARK CONFIRM 799019398 state=1 fault=0
+2026-11-30T20:22:40.793 | TX seq=95 type=event ctr=288 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:22:40.793 | MARK COPY0 799020767
+2026-11-30T20:22:41.230 | MARK COPY1 799520399
+2026-11-30T20:22:41.777 | MARK COPY2 800020399
+2026-11-30T20:22:42.213 | MARK COPY3 800520399
+2026-11-30T20:22:42.761 | MARK COPY4 801020399
+2026-11-30T20:22:44.534 | TX show
+2026-11-30T20:22:44.536 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:44.536 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:44.536 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:22:44.649 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=288 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:44.649 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=802870
+2026-11-30T20:22:45.512 | TX show
+2026-11-30T20:22:45.514 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:45.514 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:45.514 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:22:45.616 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=288 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:45.616 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=803848
+2026-11-30T20:22:45.634 | TX adc 2000
+2026-11-30T20:22:45.725 | OK adc 2000
+2026-11-30T20:22:45.725 | [761858] I node: candidate state=2 fault=0
+2026-11-30T20:22:45.725 | MARK RAW 804019398 state=2 fault=0
+2026-11-30T20:22:45.725 | MARK CAND 804019414 state=2 fault=0
+2026-11-30T20:22:45.725 | MARK GRACE_START 804019624
+2026-11-30T20:22:48.782 | [764858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:22:48.782 | MARK CONFIRM 807019398 state=2 fault=0
+2026-11-30T20:22:48.782 | TX seq=96 type=event ctr=289 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:22:48.782 | MARK COPY0 807020766
+2026-11-30T20:22:49.221 | MARK COPY1 807520399
+2026-11-30T20:22:49.765 | MARK COPY2 808020399
+2026-11-30T20:22:50.201 | MARK COPY3 808520399
+2026-11-30T20:22:50.747 | MARK COPY4 809020399
+2026-11-30T20:22:52.532 | TX show
+2026-11-30T20:22:52.534 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:52.534 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:52.534 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:22:52.650 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=289 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:52.650 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=810868
+2026-11-30T20:22:53.511 | TX show
+2026-11-30T20:22:53.513 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:22:53.513 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:22:53.513 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:22:53.617 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=289 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:22:53.617 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=811847
+2026-11-30T20:22:53.634 | TX adc 50
+2026-11-30T20:22:53.727 | OK adc 50
+2026-11-30T20:22:53.727 | [769858] I node: candidate state=1 fault=0
+2026-11-30T20:22:53.727 | MARK RAW 812019399 state=1 fault=0
+2026-11-30T20:22:53.727 | MARK CAND 812019415 state=1 fault=0
+2026-11-30T20:22:53.727 | MARK GRACE_START 812019625
+2026-11-30T20:22:56.782 | [772858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:22:56.782 | MARK CONFIRM 815019398 state=1 fault=0
+2026-11-30T20:22:56.782 | TX seq=97 type=event ctr=290 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:22:56.782 | MARK COPY0 815020768
+2026-11-30T20:22:57.217 | MARK COPY1 815520399
+2026-11-30T20:22:57.763 | MARK COPY2 816020399
+2026-11-30T20:22:58.198 | MARK COPY3 816520399
+2026-11-30T20:22:58.743 | MARK COPY4 817020399
+2026-11-30T20:23:00.534 | TX show
+2026-11-30T20:23:00.537 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:23:00.537 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:23:00.537 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:23:00.645 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=290 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:23:00.645 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=818870
+2026-11-30T20:23:01.513 | TX show
+2026-11-30T20:23:01.516 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:23:01.516 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:23:01.516 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:23:01.626 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=290 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:23:01.626 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=819849
+2026-11-30T20:23:01.636 | TX adc 2000
+2026-11-30T20:23:01.736 | OK adc 2000
+2026-11-30T20:23:01.736 | [777858] I node: candidate state=2 fault=0
+2026-11-30T20:23:01.736 | MARK RAW 820019398 state=2 fault=0
+2026-11-30T20:23:01.736 | MARK CAND 820019414 state=2 fault=0
+2026-11-30T20:23:01.736 | MARK GRACE_START 820019625
+2026-11-30T20:23:04.786 | [780858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:23:04.786 | MARK CONFIRM 823019398 state=2 fault=0
+2026-11-30T20:23:04.786 | TX seq=98 type=event ctr=291 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:23:04.786 | MARK COPY0 823020765
+2026-11-30T20:23:05.223 | MARK COPY1 823520399
+2026-11-30T20:23:05.769 | MARK COPY2 824020399
+2026-11-30T20:23:06.207 | MARK COPY3 824520399
+2026-11-30T20:23:06.757 | MARK COPY4 825020399
+2026-11-30T20:23:08.534 | TX show
+2026-11-30T20:23:08.537 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:23:08.537 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:23:08.537 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:23:08.649 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=291 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:23:08.649 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=826870
+2026-11-30T20:23:09.514 | TX show
+2026-11-30T20:23:09.515 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:23:09.515 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:23:09.515 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:23:09.630 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=291 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:23:09.630 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=827849
+2026-11-30T20:23:09.636 | TX adc 50
+2026-11-30T20:23:09.741 | OK adc 50
+2026-11-30T20:23:09.741 | [785858] I node: candidate state=1 fault=0
+2026-11-30T20:23:09.741 | MARK RAW 828019398 state=1 fault=0
+2026-11-30T20:23:09.741 | MARK CAND 828019414 state=1 fault=0
+2026-11-30T20:23:09.741 | MARK GRACE_START 828019624
+2026-11-30T20:23:12.789 | [788858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:23:12.789 | MARK CONFIRM 831019398 state=1 fault=0
+2026-11-30T20:23:12.789 | TX seq=99 type=event ctr=292 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:23:12.789 | MARK COPY0 831020769
+2026-11-30T20:23:13.224 | MARK COPY1 831520399
+2026-11-30T20:23:13.770 | MARK COPY2 832020399
+2026-11-30T20:23:14.206 | MARK COPY3 832520399
+2026-11-30T20:23:14.750 | MARK COPY4 833020399
+2026-11-30T20:23:16.536 | TX show
+2026-11-30T20:23:16.538 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:23:16.538 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:23:16.538 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:23:16.652 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=292 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:23:16.652 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=834871
+2026-11-30T20:23:17.516 | TX show
+2026-11-30T20:23:17.518 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:23:17.518 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:23:17.518 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:23:17.632 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=292 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:23:17.632 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=835851
+2026-11-30T20:23:17.638 | TX adc 2000
+2026-11-30T20:23:17.742 | OK adc 2000
+2026-11-30T20:23:17.742 | [793858] I node: candidate state=2 fault=0
+2026-11-30T20:23:17.742 | MARK RAW 836019399 state=2 fault=0
+2026-11-30T20:23:17.743 | MARK CAND 836019415 state=2 fault=0
+2026-11-30T20:23:17.743 | MARK GRACE_START 836019625
+2026-11-30T20:23:20.692 | [796858] I node: EVENT state=2 fault=0 boot=0
+2026-11-30T20:23:20.692 | MARK CONFIRM 839019398 state=2 fault=0
+2026-11-30T20:23:20.692 | TX seq=100 type=event ctr=293 state=2 boot=0 fault=0 batt=255
+2026-11-30T20:23:20.692 | MARK COPY0 839020769
+2026-11-30T20:23:21.235 | MARK COPY1 839520399
+2026-11-30T20:23:21.782 | MARK COPY2 840020399
+2026-11-30T20:23:22.216 | MARK COPY3 840520399
+2026-11-30T20:23:22.766 | MARK COPY4 841020399
+2026-11-30T20:23:24.537 | TX show
+2026-11-30T20:23:24.539 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:23:24.539 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:23:24.539 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:23:24.653 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=293 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:23:24.654 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=842872
+2026-11-30T20:23:25.516 | TX show
+2026-11-30T20:23:25.518 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:23:25.518 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:23:25.518 | STATE confirmed=2/0 candidate=2/0 grace=0 adc_inject=2000 adc_fail=0
+2026-11-30T20:23:25.621 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=293 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:23:25.621 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=843851
+2026-11-30T20:23:25.638 | TX adc 50
+2026-11-30T20:23:25.731 | OK adc 50
+2026-11-30T20:23:25.731 | [801858] I node: candidate state=1 fault=0
+2026-11-30T20:23:25.731 | MARK RAW 844019398 state=1 fault=0
+2026-11-30T20:23:25.731 | MARK CAND 844019414 state=1 fault=0
+2026-11-30T20:23:25.731 | MARK GRACE_START 844019624
+2026-11-30T20:23:28.792 | [804858] I node: EVENT state=1 fault=0 boot=0
+2026-11-30T20:23:28.792 | MARK CONFIRM 847019398 state=1 fault=0
+2026-11-30T20:23:28.792 | TX seq=101 type=event ctr=294 state=1 boot=0 fault=0 batt=255
+2026-11-30T20:23:28.792 | MARK COPY0 847020768
+2026-11-30T20:23:29.231 | MARK COPY1 847520399
+2026-11-30T20:23:29.776 | MARK COPY2 848020399
+2026-11-30T20:23:30.211 | MARK COPY3 848520399
+2026-11-30T20:23:30.754 | MARK COPY4 849020399
+2026-11-30T20:23:32.537 | TX show
+2026-11-30T20:23:32.539 | CFG type=0 settle_ms=0 grace_s=3 heartbeat_s=360 n=16 hooks=1
+2026-11-30T20:23:32.539 | FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-11-30T20:23:32.539 | STATE confirmed=1/0 candidate=1/0 grace=0 adc_inject=50 adc_fail=0
+2026-11-30T20:23:32.643 | NODE run=active prov=1 node=1 vest=1 key=yes fault=none radio=1 ctr=294 ceil=320 tx_state=0 skip=0 boot_us=42167000 first_tx_us=45220753
+2026-11-30T20:23:32.643 | SLEEP on=0 wake=timer resumed=1 noop=0 poll=0 wakes=4 awake_until_ms=0 now_ms=850872

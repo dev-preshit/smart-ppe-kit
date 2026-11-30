@@ -1,0 +1,953 @@
+# tc=TC-53b
+# sha=b4ab1ff
+# date=2026-11-30T20:35:49.289
+# tool=s7_bench.py (capture through tools/logger.py, gateway stub in process)
+# mode=evidence
+# equipment: EQ-09 = this PC (gateway stub in the driver process); EQ-06 = spare ESP32-C3 with tools/injector; hub reset by the USB RTS line (A-37)
+# fw_check=ok hub=2d8c0057 common=f17ef75b
+# gateway_log=TC-53b_b4ab1ff.gw.jsonl
+# stub_port=8080 token=checked schema=on
+# plan: step 1 one packet (5 copies) from each of nodes 1-5, all accepted; step 2 node 3, one scripted event of 5 copies 500 ms apart every 10 s for 30 min (180 events) with Wi-Fi failing; pass (owner deviation, DECISIONS 2026-11-30 S7 report 3): events with >= 1 copy accepted >= 99 % AND single packets (one single-copy packet of node 4 5 s after each event, accepted delta) >= 94 %
+# reduced count, deadline: 180 packets instead of 360 (DECISIONS 2026-11-30 fast-track cut list)
+2026-11-30T20:35:49.594 | TX dump
+2026-11-30T20:35:49.621 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-11-30T20:35:49.621 | DUMP begin t_ms=13323
+2026-11-30T20:35:49.621 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T20:35:49.643 | DUMP global rx_total=120 drop_len=120 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T20:35:49.643 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=120 (=rx_total+queue_full)
+2026-11-30T20:35:49.665 | DUMP node=1 state=UNKNOWN last_counter=294 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T20:35:49.665 | DUMP node=2 state=UNKNOWN last_counter=2230 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T20:35:49.687 | DUMP node=3 state=UNKNOWN last_counter=5488 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T20:35:49.687 | DUMP node=4 state=UNKNOWN last_counter=5556 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T20:35:49.709 | DUMP node=5 state=UNKNOWN last_counter=12 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T20:35:49.710 | DUMP persist pending=0 writes=0 write_fails=0 dropped=0 last_us=0 max_us=0 avg_us=0
+2026-11-30T20:35:49.710 | DUMP proc count=120 last_us=47 max_us=119 avg_us=57 over_10ms=0
+2026-11-30T20:35:49.710 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T20:35:49.710 | DUMP end
+2026-11-30T20:35:49.834 | UPLINK fill=1 head_seq=0 next_seq=1 dropped=0 superseded=0 in_flight=0 wifi=BACKOFF retry_backoff_ms=0 posts=0 post_fails=0 t_ms=13424
+2026-11-30T20:35:50.045 | CHECK Wi-Fi state at start: BACKOFF (want failing): ok
+2026-11-30T20:35:50.046 | INJ node=1 ctr=395 state=1 flags=0x40 t_send_mono_ms=2928 hex=14ffffff400101015a8b010000b27e54229f97e0e1
+2026-11-30T20:35:50.174 | ACC t_ms=13776 t_us=13776378 node=1 ctr=395 state=1 batt=90 flags=0x40 missed=100 prev=UNKNOWN now=WORN
+2026-11-30T20:35:50.174 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=395 t_ms=13776 hub_seq=1
+2026-11-30T20:35:51.840 | WIFI connecting t_ms=15448
+2026-11-30T20:35:52.296 | INJ node=2 ctr=2331 state=1 flags=0x40 t_send_mono_ms=5179 hex=14ffffff400102015a1b090000bd4e461266486735
+2026-11-30T20:35:52.998 | ACC t_ms=16595 t_us=16596250 node=2 ctr=2331 state=1 batt=90 flags=0x40 missed=100 prev=UNKNOWN now=WORN
+2026-11-30T20:35:52.998 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=2331 t_ms=16595 hub_seq=2
+2026-11-30T20:35:54.552 | INJ node=3 ctr=5589 state=1 flags=0x40 t_send_mono_ms=7434 hex=14ffffff400103015ad5150000fac867b173a35569
+2026-11-30T20:35:54.692 | ACC t_ms=18281 t_us=18282023 node=3 ctr=5589 state=1 batt=90 flags=0x40 missed=100 prev=UNKNOWN now=WORN
+2026-11-30T20:35:54.693 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5589 t_ms=18281 hub_seq=3
+2026-11-30T20:35:56.780 | INJ node=4 ctr=5657 state=1 flags=0x40 t_send_mono_ms=9663 hex=14ffffff400104015a19160000031c5325b93bad8a
+2026-11-30T20:35:56.922 | ACC t_ms=20511 t_us=20511705 node=4 ctr=5657 state=1 batt=90 flags=0x40 missed=100 prev=UNKNOWN now=WORN
+2026-11-30T20:35:56.923 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5657 t_ms=20511 hub_seq=4
+2026-11-30T20:35:59.015 | INJ node=5 ctr=113 state=1 flags=0x40 t_send_mono_ms=11898 hex=14ffffff400105015a710000008307fbadaa303096
+2026-11-30T20:35:59.075 | ACC t_ms=22777 t_us=22777943 node=5 ctr=113 state=1 batt=90 flags=0x40 missed=100 prev=UNKNOWN now=WORN
+2026-11-30T20:35:59.075 | MSG msg_type=PACKET vest_id=1 node_id=5 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=113 t_ms=22777 hub_seq=5
+2026-11-30T20:35:59.189 | MSG msg_type=COMPLIANCE vest_id=1 state=COMPLIANT nodes_not_ok=[] t_ms=22777 hub_seq=6
+2026-11-30T20:36:01.841 | WIFI attempt failed status=6 backoff_ms=10000 t_ms=25448
+2026-11-30T20:36:02.249 | TX dump
+2026-11-30T20:36:02.277 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-11-30T20:36:02.277 | DUMP begin t_ms=25980
+2026-11-30T20:36:02.277 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T20:36:02.299 | DUMP global rx_total=361 drop_len=305 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T20:36:02.299 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=361 (=rx_total+queue_full)
+2026-11-30T20:36:02.321 | DUMP node=1 state=WORN last_counter=395 last_seen_ms=13776 accepted=1 dup=10 replay=0 gap=100 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T20:36:02.321 | DUMP node=2 state=WORN last_counter=2331 last_seen_ms=16595 accepted=1 dup=4 replay=0 gap=100 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T20:36:02.344 | DUMP node=3 state=WORN last_counter=5589 last_seen_ms=18281 accepted=1 dup=11 replay=0 gap=100 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T20:36:02.344 | DUMP node=4 state=WORN last_counter=5657 last_seen_ms=20511 accepted=1 dup=15 replay=0 gap=100 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T20:36:02.366 | DUMP node=5 state=WORN last_counter=113 last_seen_ms=22777 accepted=1 dup=11 replay=0 gap=100 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T20:36:02.366 | DUMP persist pending=0 writes=5 write_fails=0 dropped=0 last_us=2315 max_us=3012 avg_us=2572
+2026-11-30T20:36:02.366 | DUMP proc count=361 last_us=31 max_us=391 avg_us=79 over_10ms=0
+2026-11-30T20:36:02.481 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T20:36:02.481 | DUMP end
+2026-11-30T20:36:02.481 | UPLINK fill=7 head_seq=0 next_seq=7 dropped=0 superseded=0 in_flight=0 wifi=BACKOFF retry_backoff_ms=0 posts=0 post_fails=0 t_ms=26092
+2026-11-30T20:36:02.800 | CHECK step 1: accepted from nodes [1, 2, 3, 4, 5] (want 1-5): ok
+2026-11-30T20:36:03.104 | STEP 2 beacon: node 3, 180 events of 5 copies, 10 s apart
+2026-11-30T20:36:03.245 | ACC t_ms=26834 t_us=26834915 node=3 ctr=5590 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:36:03.245 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5590 t_ms=26834 hub_seq=7
+2026-11-30T20:36:08.281 | ACC t_ms=31876 t_us=31876841 node=4 ctr=5658 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:36:08.281 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5658 t_ms=31876 hub_seq=8
+2026-11-30T20:36:11.839 | WIFI connecting t_ms=35449
+2026-11-30T20:36:15.318 | ACC t_ms=38907 t_us=38907940 node=3 ctr=5591 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:36:15.318 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5591 t_ms=38907 hub_seq=9
+2026-11-30T20:36:18.253 | ACC t_ms=41851 t_us=41851629 node=4 ctr=5659 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:36:18.253 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5659 t_ms=41851 hub_seq=10
+2026-11-30T20:36:21.839 | WIFI attempt failed status=6 backoff_ms=20000 t_ms=45449
+2026-11-30T20:36:23.290 | ACC t_ms=46879 t_us=46880279 node=3 ctr=5592 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:36:23.290 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5592 t_ms=46879 hub_seq=11
+2026-11-30T20:36:28.321 | ACC t_ms=51923 t_us=51923867 node=4 ctr=5660 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:36:28.321 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5660 t_ms=51923 hub_seq=12
+2026-11-30T20:36:33.251 | ACC t_ms=56845 t_us=56845996 node=3 ctr=5593 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:36:33.252 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5593 t_ms=56845 hub_seq=13
+2026-11-30T20:36:37.776 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=61383 hub_seq=14
+2026-11-30T20:36:37.776 | HEAP free=99284 min=96256 t_ms=61383
+2026-11-30T20:36:38.310 | ACC t_ms=61900 t_us=61900902 node=4 ctr=5661 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:36:38.310 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5661 t_ms=61900 hub_seq=15
+2026-11-30T20:36:41.841 | WIFI connecting t_ms=65450
+2026-11-30T20:36:48.260 | ACC t_ms=71859 t_us=71859998 node=4 ctr=5662 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:36:48.260 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5662 t_ms=71859 hub_seq=16
+2026-11-30T20:36:51.842 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=75450
+2026-11-30T20:36:53.294 | ACC t_ms=76889 t_us=76889850 node=3 ctr=5595 state=1 batt=90 flags=0x40 missed=1 prev=WORN now=WORN
+2026-11-30T20:36:53.294 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5595 t_ms=76889 hub_seq=17
+2026-11-30T20:36:58.247 | ACC t_ms=81839 t_us=81839550 node=4 ctr=5663 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:36:58.247 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5663 t_ms=81839 hub_seq=18
+2026-11-30T20:37:03.269 | ACC t_ms=86860 t_us=86860390 node=3 ctr=5596 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:03.269 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5596 t_ms=86860 hub_seq=19
+2026-11-30T20:37:08.309 | ACC t_ms=91911 t_us=91912019 node=4 ctr=5664 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:08.309 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5664 t_ms=91911 hub_seq=20
+2026-11-30T20:37:13.237 | ACC t_ms=96837 t_us=96838014 node=3 ctr=5597 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:13.237 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5597 t_ms=96837 hub_seq=21
+2026-11-30T20:37:18.305 | ACC t_ms=101899 t_us=101899733 node=4 ctr=5665 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:18.305 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5665 t_ms=101899 hub_seq=22
+2026-11-30T20:37:21.834 | WIFI connecting t_ms=105451
+2026-11-30T20:37:25.406 | ACC t_ms=109005 t_us=109006129 node=3 ctr=5598 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:25.406 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5598 t_ms=109005 hub_seq=23
+2026-11-30T20:37:28.288 | ACC t_ms=111880 t_us=111881040 node=4 ctr=5666 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:28.288 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5666 t_ms=111880 hub_seq=24
+2026-11-30T20:37:31.832 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=115451
+2026-11-30T20:37:33.298 | ACC t_ms=116900 t_us=116900581 node=3 ctr=5599 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:33.298 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5599 t_ms=116900 hub_seq=25
+2026-11-30T20:37:37.777 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=121383 hub_seq=26
+2026-11-30T20:37:37.777 | HEAP free=99136 min=96108 t_ms=121383
+2026-11-30T20:37:38.246 | ACC t_ms=121848 t_us=121848462 node=4 ctr=5667 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:38.246 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5667 t_ms=121848 hub_seq=27
+2026-11-30T20:37:43.269 | ACC t_ms=126873 t_us=126873933 node=3 ctr=5600 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:43.269 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5600 t_ms=126873 hub_seq=28
+2026-11-30T20:37:48.321 | ACC t_ms=131914 t_us=131914926 node=4 ctr=5668 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:48.322 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5668 t_ms=131914 hub_seq=29
+2026-11-30T20:37:53.335 | ACC t_ms=136935 t_us=136935472 node=3 ctr=5601 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:53.335 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5601 t_ms=136935 hub_seq=30
+2026-11-30T20:37:58.283 | ACC t_ms=141884 t_us=141884725 node=4 ctr=5669 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:37:58.283 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5669 t_ms=141884 hub_seq=31
+2026-11-30T20:38:01.836 | WIFI connecting t_ms=145452
+2026-11-30T20:38:03.352 | ACC t_ms=146949 t_us=146949557 node=3 ctr=5602 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:38:03.352 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5602 t_ms=146949 hub_seq=32
+2026-11-30T20:38:11.832 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=155452
+2026-11-30T20:38:13.281 | ACC t_ms=156886 t_us=156886336 node=3 ctr=5603 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:38:13.281 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5603 t_ms=156886 hub_seq=33
+2026-11-30T20:38:18.338 | ACC t_ms=161936 t_us=161936849 node=4 ctr=5671 state=1 batt=90 flags=0x40 missed=1 prev=WORN now=WORN
+2026-11-30T20:38:18.338 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5671 t_ms=161936 hub_seq=34
+2026-11-30T20:38:23.264 | ACC t_ms=166864 t_us=166865177 node=3 ctr=5604 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:38:23.264 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5604 t_ms=166864 hub_seq=35
+2026-11-30T20:38:28.310 | ACC t_ms=171918 t_us=171918829 node=4 ctr=5672 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:38:28.310 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5672 t_ms=171918 hub_seq=36
+2026-11-30T20:38:33.276 | ACC t_ms=176876 t_us=176876987 node=3 ctr=5605 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:38:33.276 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5605 t_ms=176876 hub_seq=37
+2026-11-30T20:38:37.769 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=181383 hub_seq=38
+2026-11-30T20:38:37.769 | HEAP free=99136 min=96108 t_ms=181383
+2026-11-30T20:38:38.271 | ACC t_ms=181880 t_us=181880844 node=4 ctr=5673 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:38:38.271 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5673 t_ms=181880 hub_seq=39
+2026-11-30T20:38:41.861 | WIFI connecting t_ms=185473
+2026-11-30T20:38:43.296 | ACC t_ms=186902 t_us=186902492 node=3 ctr=5606 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:38:43.296 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5606 t_ms=186902 hub_seq=40
+2026-11-30T20:38:48.313 | ACC t_ms=191917 t_us=191917552 node=4 ctr=5674 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:38:48.313 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5674 t_ms=191917 hub_seq=41
+2026-11-30T20:38:51.855 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=195473
+2026-11-30T20:38:53.276 | ACC t_ms=196883 t_us=196884247 node=3 ctr=5607 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:38:53.276 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5607 t_ms=196883 hub_seq=42
+2026-11-30T20:38:58.332 | ACC t_ms=201929 t_us=201929702 node=4 ctr=5675 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:38:58.332 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5675 t_ms=201929 hub_seq=43
+2026-11-30T20:39:03.249 | ACC t_ms=206848 t_us=206849082 node=3 ctr=5608 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:03.249 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5608 t_ms=206848 hub_seq=44
+2026-11-30T20:39:08.296 | ACC t_ms=211900 t_us=211900829 node=4 ctr=5676 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:08.296 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5676 t_ms=211900 hub_seq=45
+2026-11-30T20:39:13.317 | ACC t_ms=216927 t_us=216927735 node=3 ctr=5609 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:13.317 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5609 t_ms=216927 hub_seq=46
+2026-11-30T20:39:18.278 | ACC t_ms=221873 t_us=221873735 node=4 ctr=5677 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:18.278 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5677 t_ms=221873 hub_seq=47
+2026-11-30T20:39:21.854 | WIFI connecting t_ms=225474
+2026-11-30T20:39:23.290 | ACC t_ms=226895 t_us=226895395 node=3 ctr=5610 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:23.290 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5610 t_ms=226895 hub_seq=48
+2026-11-30T20:39:28.330 | ACC t_ms=231941 t_us=231942194 node=4 ctr=5678 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:28.330 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5678 t_ms=231941 hub_seq=49
+2026-11-30T20:39:31.859 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=235474
+2026-11-30T20:39:33.291 | ACC t_ms=236894 t_us=236894412 node=3 ctr=5611 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:33.291 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5611 t_ms=236894 hub_seq=50
+2026-11-30T20:39:37.772 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=241383 hub_seq=51
+2026-11-30T20:39:37.772 | HEAP free=99136 min=96108 t_ms=241383
+2026-11-30T20:39:38.303 | ACC t_ms=241913 t_us=241914136 node=4 ctr=5679 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:38.303 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5679 t_ms=241913 hub_seq=52
+2026-11-30T20:39:43.325 | ACC t_ms=246934 t_us=246934635 node=3 ctr=5612 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:43.325 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5612 t_ms=246934 hub_seq=53
+2026-11-30T20:39:48.275 | ACC t_ms=251881 t_us=251881719 node=4 ctr=5680 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:48.275 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5680 t_ms=251881 hub_seq=54
+2026-11-30T20:39:53.300 | ACC t_ms=256907 t_us=256907544 node=3 ctr=5613 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:53.300 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5613 t_ms=256907 hub_seq=55
+2026-11-30T20:39:58.242 | ACC t_ms=261853 t_us=261853546 node=4 ctr=5681 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:39:58.242 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5681 t_ms=261853 hub_seq=56
+2026-11-30T20:40:01.851 | WIFI connecting t_ms=265475
+2026-11-30T20:40:03.267 | ACC t_ms=266878 t_us=266878548 node=3 ctr=5614 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:03.267 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5614 t_ms=266878 hub_seq=57
+2026-11-30T20:40:08.327 | ACC t_ms=271924 t_us=271925132 node=4 ctr=5682 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:08.327 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5682 t_ms=271924 hub_seq=58
+2026-11-30T20:40:11.854 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=275475
+2026-11-30T20:40:13.238 | ACC t_ms=276845 t_us=276846263 node=3 ctr=5615 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:13.238 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5615 t_ms=276845 hub_seq=59
+2026-11-30T20:40:18.292 | ACC t_ms=281898 t_us=281898941 node=4 ctr=5683 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:18.292 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5683 t_ms=281898 hub_seq=60
+2026-11-30T20:40:23.328 | ACC t_ms=286927 t_us=286927705 node=3 ctr=5616 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:23.328 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5616 t_ms=286927 hub_seq=61
+2026-11-30T20:40:28.259 | ACC t_ms=291870 t_us=291870914 node=4 ctr=5684 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:28.259 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5684 t_ms=291870 hub_seq=62
+2026-11-30T20:40:33.286 | ACC t_ms=296893 t_us=296894228 node=3 ctr=5617 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:33.286 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5617 t_ms=296893 hub_seq=63
+2026-11-30T20:40:37.760 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=301383 hub_seq=64
+2026-11-30T20:40:37.760 | HEAP free=99168 min=96100 t_ms=301383
+2026-11-30T20:40:38.335 | ACC t_ms=301942 t_us=301942501 node=4 ctr=5685 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:38.335 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5685 t_ms=301942 hub_seq=65
+2026-11-30T20:40:41.857 | WIFI connecting t_ms=305476
+2026-11-30T20:40:43.265 | ACC t_ms=306869 t_us=306869614 node=3 ctr=5618 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:43.265 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5618 t_ms=306869 hub_seq=66
+2026-11-30T20:40:48.352 | ACC t_ms=311959 t_us=311959851 node=4 ctr=5686 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:48.352 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5686 t_ms=311959 hub_seq=67
+2026-11-30T20:40:51.847 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=315476
+2026-11-30T20:40:53.329 | ACC t_ms=316941 t_us=316941853 node=3 ctr=5619 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:53.329 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5619 t_ms=316941 hub_seq=68
+2026-11-30T20:40:58.316 | ACC t_ms=321915 t_us=321915926 node=4 ctr=5687 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:40:58.316 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5687 t_ms=321915 hub_seq=69
+2026-11-30T20:41:03.303 | ACC t_ms=326905 t_us=326905649 node=3 ctr=5620 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:03.303 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5620 t_ms=326905 hub_seq=70
+2026-11-30T20:41:08.341 | ACC t_ms=331943 t_us=331943396 node=4 ctr=5688 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:08.341 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5688 t_ms=331943 hub_seq=71
+2026-11-30T20:41:13.260 | ACC t_ms=336861 t_us=336861444 node=3 ctr=5621 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:13.260 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5621 t_ms=336861 hub_seq=72
+2026-11-30T20:41:18.301 | ACC t_ms=341901 t_us=341902231 node=4 ctr=5689 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:18.301 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5689 t_ms=341901 hub_seq=73
+2026-11-30T20:41:21.856 | WIFI connecting t_ms=345477
+2026-11-30T20:41:24.398 | ACC t_ms=347999 t_us=347999689 node=3 ctr=5622 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:24.398 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5622 t_ms=347999 hub_seq=74
+2026-11-30T20:41:28.265 | ACC t_ms=351864 t_us=351865217 node=4 ctr=5690 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:28.265 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5690 t_ms=351864 hub_seq=75
+2026-11-30T20:41:31.847 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=355477
+2026-11-30T20:41:33.280 | ACC t_ms=356885 t_us=356886206 node=3 ctr=5623 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:33.280 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5623 t_ms=356885 hub_seq=76
+2026-11-30T20:41:37.770 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=361383 hub_seq=77
+2026-11-30T20:41:37.770 | HEAP free=99136 min=96100 t_ms=361383
+2026-11-30T20:41:38.331 | ACC t_ms=361936 t_us=361936682 node=4 ctr=5691 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:38.331 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5691 t_ms=361936 hub_seq=78
+2026-11-30T20:41:43.255 | ACC t_ms=366870 t_us=366870781 node=3 ctr=5624 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:43.255 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5624 t_ms=366870 hub_seq=79
+2026-11-30T20:41:48.302 | ACC t_ms=371916 t_us=371916481 node=4 ctr=5692 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:48.302 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5692 t_ms=371916 hub_seq=80
+2026-11-30T20:41:53.339 | ACC t_ms=376941 t_us=376941394 node=3 ctr=5625 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:53.339 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5625 t_ms=376941 hub_seq=81
+2026-11-30T20:41:58.264 | ACC t_ms=381880 t_us=381880379 node=4 ctr=5693 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:41:58.264 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5693 t_ms=381880 hub_seq=82
+2026-11-30T20:42:01.851 | WIFI connecting t_ms=385478
+2026-11-30T20:42:03.333 | ACC t_ms=386939 t_us=386939364 node=3 ctr=5626 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:42:03.333 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5626 t_ms=386939 hub_seq=83
+2026-11-30T20:42:11.858 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=395478
+2026-11-30T20:42:13.264 | ACC t_ms=396876 t_us=396876954 node=3 ctr=5627 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:42:13.264 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5627 t_ms=396876 hub_seq=84
+2026-11-30T20:42:18.303 | ACC t_ms=401920 t_us=401920496 node=4 ctr=5695 state=1 batt=90 flags=0x40 missed=1 prev=WORN now=WORN
+2026-11-30T20:42:18.303 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5695 t_ms=401920 hub_seq=85
+2026-11-30T20:42:23.323 | ACC t_ms=406941 t_us=406941555 node=3 ctr=5628 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:42:23.323 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5628 t_ms=406941 hub_seq=86
+2026-11-30T20:42:28.273 | ACC t_ms=411879 t_us=411879419 node=4 ctr=5696 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:42:28.273 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5696 t_ms=411879 hub_seq=87
+2026-11-30T20:42:33.297 | ACC t_ms=416912 t_us=416912285 node=3 ctr=5629 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:42:33.298 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5629 t_ms=416912 hub_seq=88
+2026-11-30T20:42:37.761 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=421383 hub_seq=89
+2026-11-30T20:42:37.762 | HEAP free=99136 min=96100 t_ms=421383
+2026-11-30T20:42:38.247 | ACC t_ms=421854 t_us=421855205 node=4 ctr=5697 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:42:38.247 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5697 t_ms=421854 hub_seq=90
+2026-11-30T20:42:41.849 | WIFI connecting t_ms=425479
+2026-11-30T20:42:43.275 | ACC t_ms=426884 t_us=426884552 node=3 ctr=5630 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:42:43.275 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5630 t_ms=426884 hub_seq=91
+2026-11-30T20:42:48.328 | ACC t_ms=431933 t_us=431933873 node=4 ctr=5698 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:42:48.328 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5698 t_ms=431933 hub_seq=92
+2026-11-30T20:42:51.855 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=435479
+2026-11-30T20:42:53.242 | ACC t_ms=436851 t_us=436851731 node=3 ctr=5631 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:42:53.242 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5631 t_ms=436851 hub_seq=93
+2026-11-30T20:42:58.292 | ACC t_ms=441907 t_us=441907715 node=4 ctr=5699 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:42:58.292 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5699 t_ms=441907 hub_seq=94
+2026-11-30T20:43:03.319 | ACC t_ms=446934 t_us=446934496 node=3 ctr=5632 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:03.320 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5632 t_ms=446934 hub_seq=95
+2026-11-30T20:43:08.260 | ACC t_ms=451878 t_us=451879211 node=4 ctr=5700 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:08.260 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5700 t_ms=451878 hub_seq=96
+2026-11-30T20:43:13.292 | ACC t_ms=456900 t_us=456901169 node=3 ctr=5633 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:13.292 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5633 t_ms=456900 hub_seq=97
+2026-11-30T20:43:18.233 | ACC t_ms=461852 t_us=461853105 node=4 ctr=5701 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:18.233 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5701 t_ms=461852 hub_seq=98
+2026-11-30T20:43:21.848 | WIFI connecting t_ms=465480
+2026-11-30T20:43:23.265 | ACC t_ms=466874 t_us=466874364 node=3 ctr=5634 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:23.266 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5634 t_ms=466874 hub_seq=99
+2026-11-30T20:43:28.320 | ACC t_ms=471925 t_us=471925935 node=4 ctr=5702 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:28.320 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5702 t_ms=471925 hub_seq=100
+2026-11-30T20:43:31.859 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=475480
+2026-11-30T20:43:33.339 | ACC t_ms=476948 t_us=476948779 node=3 ctr=5635 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:33.339 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5635 t_ms=476948 hub_seq=101
+2026-11-30T20:43:37.759 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=481383 hub_seq=102
+2026-11-30T20:43:37.759 | HEAP free=99136 min=96100 t_ms=481383
+2026-11-30T20:43:38.274 | ACC t_ms=481890 t_us=481890649 node=4 ctr=5703 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:38.274 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5703 t_ms=481890 hub_seq=103
+2026-11-30T20:43:43.310 | ACC t_ms=486917 t_us=486917411 node=3 ctr=5636 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:43.310 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5636 t_ms=486917 hub_seq=104
+2026-11-30T20:43:48.246 | ACC t_ms=491860 t_us=491860456 node=4 ctr=5704 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:48.246 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5704 t_ms=491860 hub_seq=105
+2026-11-30T20:43:53.277 | ACC t_ms=496890 t_us=496890949 node=3 ctr=5637 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:53.277 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5637 t_ms=496890 hub_seq=106
+2026-11-30T20:43:58.338 | ACC t_ms=501946 t_us=501946817 node=4 ctr=5705 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:43:58.338 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5705 t_ms=501946 hub_seq=107
+2026-11-30T20:44:01.850 | WIFI connecting t_ms=505481
+2026-11-30T20:44:03.848 | ACC t_ms=507464 t_us=507465145 node=3 ctr=5638 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:03.848 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5638 t_ms=507464 hub_seq=108
+2026-11-30T20:44:08.305 | ACC t_ms=511921 t_us=511921598 node=4 ctr=5706 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:08.305 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5706 t_ms=511921 hub_seq=109
+2026-11-30T20:44:11.848 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=515481
+2026-11-30T20:44:13.328 | ACC t_ms=516948 t_us=516948576 node=3 ctr=5639 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:13.328 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5639 t_ms=516948 hub_seq=110
+2026-11-30T20:44:18.273 | ACC t_ms=521895 t_us=521895473 node=4 ctr=5707 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:18.273 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5707 t_ms=521895 hub_seq=111
+2026-11-30T20:44:23.300 | ACC t_ms=526917 t_us=526917410 node=3 ctr=5640 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:23.300 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5640 t_ms=526917 hub_seq=112
+2026-11-30T20:44:28.242 | ACC t_ms=531859 t_us=531859365 node=4 ctr=5708 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:28.242 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5708 t_ms=531859 hub_seq=113
+2026-11-30T20:44:33.302 | ACC t_ms=536888 t_us=536888906 node=3 ctr=5641 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:33.302 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5641 t_ms=536888 hub_seq=114
+2026-11-30T20:44:37.760 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=541383 hub_seq=115
+2026-11-30T20:44:37.760 | HEAP free=99276 min=96100 t_ms=541383
+2026-11-30T20:44:38.325 | ACC t_ms=541934 t_us=541934964 node=4 ctr=5709 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:38.325 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5709 t_ms=541934 hub_seq=116
+2026-11-30T20:44:41.853 | WIFI connecting t_ms=545483
+2026-11-30T20:44:43.443 | ACC t_ms=547051 t_us=547051678 node=3 ctr=5642 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:43.443 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5642 t_ms=547051 hub_seq=117
+2026-11-30T20:44:48.321 | ACC t_ms=551940 t_us=551940424 node=4 ctr=5710 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:48.321 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5710 t_ms=551940 hub_seq=118
+2026-11-30T20:44:51.847 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=555483
+2026-11-30T20:44:53.321 | ACC t_ms=556933 t_us=556933402 node=3 ctr=5643 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:53.321 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5643 t_ms=556933 hub_seq=119
+2026-11-30T20:44:58.262 | ACC t_ms=561882 t_us=561882471 node=4 ctr=5711 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:44:58.262 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5711 t_ms=561882 hub_seq=120
+2026-11-30T20:45:03.291 | ACC t_ms=566906 t_us=566906265 node=3 ctr=5644 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:03.291 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5644 t_ms=566906 hub_seq=121
+2026-11-30T20:45:08.237 | ACC t_ms=571856 t_us=571857258 node=4 ctr=5712 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:08.237 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5712 t_ms=571856 hub_seq=122
+2026-11-30T20:45:13.267 | ACC t_ms=576880 t_us=576881111 node=3 ctr=5645 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:13.267 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5645 t_ms=576880 hub_seq=123
+2026-11-30T20:45:18.318 | ACC t_ms=581928 t_us=581928746 node=4 ctr=5713 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:18.319 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5713 t_ms=581928 hub_seq=124
+2026-11-30T20:45:21.847 | WIFI connecting t_ms=585484
+2026-11-30T20:45:25.402 | ACC t_ms=589026 t_us=589026689 node=3 ctr=5646 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:25.403 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5646 t_ms=589026 hub_seq=125
+2026-11-30T20:45:28.272 | ACC t_ms=591893 t_us=591893722 node=4 ctr=5714 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:28.272 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5714 t_ms=591893 hub_seq=126
+2026-11-30T20:45:31.857 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=595484
+2026-11-30T20:45:33.307 | ACC t_ms=596919 t_us=596919426 node=3 ctr=5647 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:33.307 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5647 t_ms=596919 hub_seq=127
+2026-11-30T20:45:37.754 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=601383 hub_seq=128
+2026-11-30T20:45:37.754 | HEAP free=99320 min=96100 t_ms=601383
+2026-11-30T20:45:38.285 | ACC t_ms=601899 t_us=601900118 node=4 ctr=5715 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:38.285 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5715 t_ms=601899 hub_seq=129
+2026-11-30T20:45:43.308 | ACC t_ms=606918 t_us=606919187 node=3 ctr=5648 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:43.308 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5648 t_ms=606918 hub_seq=130
+2026-11-30T20:45:48.396 | ACC t_ms=612010 t_us=612010331 node=4 ctr=5716 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:48.396 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5716 t_ms=612010 hub_seq=131
+2026-11-30T20:45:53.248 | ACC t_ms=616863 t_us=616864029 node=3 ctr=5649 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:53.248 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5649 t_ms=616863 hub_seq=132
+2026-11-30T20:45:58.308 | ACC t_ms=621921 t_us=621921686 node=4 ctr=5717 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:45:58.308 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5717 t_ms=621921 hub_seq=133
+2026-11-30T20:45:58.371 | STEP beacon progress: 60 of 180 sent
+2026-11-30T20:46:01.849 | WIFI connecting t_ms=625485
+2026-11-30T20:46:08.265 | ACC t_ms=631887 t_us=631887485 node=4 ctr=5718 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:46:08.266 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5718 t_ms=631887 hub_seq=134
+2026-11-30T20:46:11.853 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=635485
+2026-11-30T20:46:13.337 | ACC t_ms=636950 t_us=636951134 node=3 ctr=5651 state=1 batt=90 flags=0x40 missed=1 prev=WORN now=WORN
+2026-11-30T20:46:13.337 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5651 t_ms=636950 hub_seq=135
+2026-11-30T20:46:18.328 | ACC t_ms=641954 t_us=641955211 node=4 ctr=5719 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:46:18.328 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5719 t_ms=641954 hub_seq=136
+2026-11-30T20:46:23.258 | ACC t_ms=646875 t_us=646876185 node=3 ctr=5652 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:46:23.258 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5652 t_ms=646875 hub_seq=137
+2026-11-30T20:46:28.306 | ACC t_ms=651924 t_us=651925003 node=4 ctr=5720 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:46:28.306 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5720 t_ms=651924 hub_seq=138
+2026-11-30T20:46:33.328 | ACC t_ms=656953 t_us=656953642 node=3 ctr=5653 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:46:33.329 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5653 t_ms=656953 hub_seq=139
+2026-11-30T20:46:37.752 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=661383 hub_seq=140
+2026-11-30T20:46:37.752 | HEAP free=99140 min=96100 t_ms=661383
+2026-11-30T20:46:38.298 | ACC t_ms=661918 t_us=661918397 node=4 ctr=5721 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:46:38.298 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5721 t_ms=661918 hub_seq=141
+2026-11-30T20:46:41.850 | WIFI connecting t_ms=665486
+2026-11-30T20:46:43.319 | ACC t_ms=666946 t_us=666946819 node=3 ctr=5654 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:46:43.319 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5654 t_ms=666946 hub_seq=142
+2026-11-30T20:46:48.344 | ACC t_ms=671959 t_us=671959483 node=4 ctr=5722 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:46:48.344 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5722 t_ms=671959 hub_seq=143
+2026-11-30T20:46:51.845 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=675486
+2026-11-30T20:46:53.293 | ACC t_ms=676916 t_us=676916415 node=3 ctr=5655 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:46:53.293 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5655 t_ms=676916 hub_seq=144
+2026-11-30T20:46:58.239 | ACC t_ms=681862 t_us=681862380 node=4 ctr=5723 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:46:58.239 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5723 t_ms=681862 hub_seq=145
+2026-11-30T20:47:03.268 | ACC t_ms=686888 t_us=686888842 node=3 ctr=5656 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:03.268 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5656 t_ms=686888 hub_seq=146
+2026-11-30T20:47:08.311 | ACC t_ms=691935 t_us=691935794 node=4 ctr=5724 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:08.311 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5724 t_ms=691935 hub_seq=147
+2026-11-30T20:47:13.247 | ACC t_ms=696860 t_us=696860829 node=3 ctr=5657 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:13.247 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5657 t_ms=696860 hub_seq=148
+2026-11-30T20:47:18.281 | ACC t_ms=701900 t_us=701900560 node=4 ctr=5725 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:18.281 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5725 t_ms=701900 hub_seq=149
+2026-11-30T20:47:21.843 | WIFI connecting t_ms=705487
+2026-11-30T20:47:23.311 | ACC t_ms=706931 t_us=706931443 node=3 ctr=5658 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:23.311 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5658 t_ms=706931 hub_seq=150
+2026-11-30T20:47:28.260 | ACC t_ms=711881 t_us=711882305 node=4 ctr=5726 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:28.260 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5726 t_ms=711881 hub_seq=151
+2026-11-30T20:47:31.851 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=715487
+2026-11-30T20:47:33.285 | ACC t_ms=716910 t_us=716911194 node=3 ctr=5659 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:33.285 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5659 t_ms=716910 hub_seq=152
+2026-11-30T20:47:37.748 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=721383 hub_seq=153
+2026-11-30T20:47:37.748 | HEAP free=99140 min=96100 t_ms=721383
+2026-11-30T20:47:38.341 | ACC t_ms=721957 t_us=721957664 node=4 ctr=5727 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:38.341 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5727 t_ms=721957 hub_seq=154
+2026-11-30T20:47:43.252 | ACC t_ms=726873 t_us=726874151 node=3 ctr=5660 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:43.252 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5660 t_ms=726873 hub_seq=155
+2026-11-30T20:47:48.301 | ACC t_ms=731926 t_us=731926812 node=4 ctr=5728 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:48.301 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5728 t_ms=731926 hub_seq=156
+2026-11-30T20:47:53.328 | ACC t_ms=736951 t_us=736951595 node=3 ctr=5661 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:53.328 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5661 t_ms=736951 hub_seq=157
+2026-11-30T20:47:58.268 | ACC t_ms=741898 t_us=741898489 node=4 ctr=5729 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:47:58.268 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5729 t_ms=741898 hub_seq=158
+2026-11-30T20:48:01.852 | WIFI connecting t_ms=745488
+2026-11-30T20:48:03.337 | ACC t_ms=746958 t_us=746959255 node=3 ctr=5662 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:03.337 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5662 t_ms=746958 hub_seq=159
+2026-11-30T20:48:08.246 | ACC t_ms=751875 t_us=751875583 node=4 ctr=5730 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:08.246 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5730 t_ms=751875 hub_seq=160
+2026-11-30T20:48:11.852 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=755488
+2026-11-30T20:48:13.272 | ACC t_ms=756898 t_us=756899156 node=3 ctr=5663 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:13.272 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5663 t_ms=756898 hub_seq=161
+2026-11-30T20:48:18.338 | ACC t_ms=761961 t_us=761961841 node=4 ctr=5731 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:18.339 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5731 t_ms=761961 hub_seq=162
+2026-11-30T20:48:23.273 | ACC t_ms=766891 t_us=766892077 node=3 ctr=5664 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:23.273 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5664 t_ms=766891 hub_seq=163
+2026-11-30T20:48:28.312 | ACC t_ms=771933 t_us=771933507 node=4 ctr=5732 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:28.312 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5732 t_ms=771933 hub_seq=164
+2026-11-30T20:48:33.245 | ACC t_ms=776863 t_us=776863736 node=3 ctr=5665 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:33.245 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5665 t_ms=776863 hub_seq=165
+2026-11-30T20:48:37.748 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=781383 hub_seq=166
+2026-11-30T20:48:37.748 | HEAP free=99140 min=96100 t_ms=781383
+2026-11-30T20:48:38.278 | ACC t_ms=781902 t_us=781902401 node=4 ctr=5733 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:38.278 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5733 t_ms=781902 hub_seq=167
+2026-11-30T20:48:41.845 | WIFI connecting t_ms=785489
+2026-11-30T20:48:43.302 | ACC t_ms=786930 t_us=786931049 node=3 ctr=5666 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:43.302 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5666 t_ms=786930 hub_seq=168
+2026-11-30T20:48:48.258 | ACC t_ms=791878 t_us=791878690 node=4 ctr=5734 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:48.259 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5734 t_ms=791878 hub_seq=169
+2026-11-30T20:48:50.760 | MSG msg_type=NODE_OFFLINE vest_id=1 node_id=1 state=OFFLINE last_seen_age_s=780 t_ms=794383 hub_seq=170
+2026-11-30T20:48:50.760 | MSG msg_type=COMPLIANCE vest_id=1 state=NON_COMPLIANT nodes_not_ok=[1] t_ms=794383 hub_seq=171
+2026-11-30T20:48:51.851 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=795489
+2026-11-30T20:48:53.272 | ACC t_ms=796897 t_us=796898005 node=3 ctr=5667 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:53.272 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5667 t_ms=796897 hub_seq=172
+2026-11-30T20:48:53.739 | MSG msg_type=NODE_OFFLINE vest_id=1 node_id=2 state=OFFLINE last_seen_age_s=780 t_ms=797383 hub_seq=173
+2026-11-30T20:48:58.321 | ACC t_ms=801947 t_us=801947751 node=4 ctr=5735 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:48:58.321 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5735 t_ms=801947 hub_seq=174
+2026-11-30T20:48:59.748 | MSG msg_type=NODE_OFFLINE vest_id=1 node_id=5 state=OFFLINE last_seen_age_s=780 t_ms=803383 hub_seq=175
+2026-11-30T20:49:03.247 | ACC t_ms=806875 t_us=806875945 node=3 ctr=5668 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:03.247 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5668 t_ms=806875 hub_seq=176
+2026-11-30T20:49:08.292 | ACC t_ms=811924 t_us=811924521 node=4 ctr=5736 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:08.292 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5736 t_ms=811924 hub_seq=177
+2026-11-30T20:49:13.319 | ACC t_ms=816947 t_us=816947477 node=3 ctr=5669 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:13.319 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5669 t_ms=816947 hub_seq=178
+2026-11-30T20:49:18.277 | ACC t_ms=821896 t_us=821897178 node=4 ctr=5737 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:18.277 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5737 t_ms=821896 hub_seq=179
+2026-11-30T20:49:21.852 | WIFI connecting t_ms=825490
+2026-11-30T20:49:23.287 | ACC t_ms=826916 t_us=826917250 node=3 ctr=5670 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:23.288 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5670 t_ms=826916 hub_seq=180
+2026-11-30T20:49:28.336 | ACC t_ms=831960 t_us=831960936 node=4 ctr=5738 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:28.336 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5738 t_ms=831960 hub_seq=181
+2026-11-30T20:49:31.849 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=835490
+2026-11-30T20:49:33.264 | ACC t_ms=836889 t_us=836890205 node=3 ctr=5671 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:33.264 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5671 t_ms=836889 hub_seq=182
+2026-11-30T20:49:37.742 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=841383 hub_seq=183
+2026-11-30T20:49:37.742 | HEAP free=99140 min=96100 t_ms=841383
+2026-11-30T20:49:38.318 | ACC t_ms=841940 t_us=841940718 node=4 ctr=5739 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:38.318 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5739 t_ms=841940 hub_seq=184
+2026-11-30T20:49:43.333 | ACC t_ms=846959 t_us=846959334 node=3 ctr=5672 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:43.333 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5672 t_ms=846959 hub_seq=185
+2026-11-30T20:49:48.336 | ACC t_ms=851965 t_us=851966181 node=4 ctr=5740 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:48.336 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5740 t_ms=851965 hub_seq=186
+2026-11-30T20:49:53.317 | ACC t_ms=856944 t_us=856945105 node=3 ctr=5673 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:53.317 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5673 t_ms=856944 hub_seq=187
+2026-11-30T20:49:58.268 | ACC t_ms=861895 t_us=861896039 node=4 ctr=5741 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:49:58.268 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5741 t_ms=861895 hub_seq=188
+2026-11-30T20:50:01.844 | WIFI connecting t_ms=865491
+2026-11-30T20:50:03.291 | ACC t_ms=866923 t_us=866924249 node=3 ctr=5674 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:03.292 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5674 t_ms=866923 hub_seq=189
+2026-11-30T20:50:08.250 | ACC t_ms=871873 t_us=871873997 node=4 ctr=5742 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:08.250 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5742 t_ms=871873 hub_seq=190
+2026-11-30T20:50:11.846 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=875491
+2026-11-30T20:50:13.275 | ACC t_ms=876907 t_us=876908156 node=3 ctr=5675 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:13.275 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5675 t_ms=876907 hub_seq=191
+2026-11-30T20:50:18.327 | ACC t_ms=881951 t_us=881951458 node=4 ctr=5743 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:18.327 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5743 t_ms=881951 hub_seq=192
+2026-11-30T20:50:23.256 | ACC t_ms=886885 t_us=886885502 node=3 ctr=5676 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:23.256 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5676 t_ms=886885 hub_seq=193
+2026-11-30T20:50:28.308 | ACC t_ms=891934 t_us=891934692 node=4 ctr=5744 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:28.308 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5744 t_ms=891934 hub_seq=194
+2026-11-30T20:50:33.341 | ACC t_ms=896962 t_us=896962963 node=3 ctr=5677 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:33.341 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5677 t_ms=896962 hub_seq=195
+2026-11-30T20:50:37.738 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=901383 hub_seq=196
+2026-11-30T20:50:37.738 | HEAP free=99172 min=96100 t_ms=901383
+2026-11-30T20:50:38.268 | ACC t_ms=901900 t_us=901901188 node=4 ctr=5745 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:38.268 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5745 t_ms=901900 hub_seq=197
+2026-11-30T20:50:41.838 | WIFI connecting t_ms=905492
+2026-11-30T20:50:43.292 | ACC t_ms=906923 t_us=906924282 node=3 ctr=5678 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:43.292 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5678 t_ms=906923 hub_seq=198
+2026-11-30T20:50:48.241 | ACC t_ms=911873 t_us=911874004 node=4 ctr=5746 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:48.241 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5746 t_ms=911873 hub_seq=199
+2026-11-30T20:50:51.848 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=915492
+2026-11-30T20:50:53.273 | ACC t_ms=916898 t_us=916898856 node=3 ctr=5679 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:53.273 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5679 t_ms=916898 hub_seq=200
+2026-11-30T20:50:58.304 | ACC t_ms=921937 t_us=921937509 node=4 ctr=5747 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:50:58.304 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5747 t_ms=921937 hub_seq=201
+2026-11-30T20:51:03.325 | ACC t_ms=926962 t_us=926962565 node=3 ctr=5680 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:03.325 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5680 t_ms=926962 hub_seq=202
+2026-11-30T20:51:08.305 | ACC t_ms=931938 t_us=931938550 node=4 ctr=5748 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:08.305 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5748 t_ms=931938 hub_seq=203
+2026-11-30T20:51:13.298 | ACC t_ms=936933 t_us=936933333 node=3 ctr=5681 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:13.298 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5681 t_ms=936933 hub_seq=204
+2026-11-30T20:51:18.256 | ACC t_ms=941889 t_us=941890208 node=4 ctr=5749 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:18.256 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5749 t_ms=941889 hub_seq=205
+2026-11-30T20:51:21.838 | WIFI connecting t_ms=945493
+2026-11-30T20:51:23.287 | ACC t_ms=946914 t_us=946915004 node=3 ctr=5682 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:23.287 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5682 t_ms=946914 hub_seq=206
+2026-11-30T20:51:28.331 | ACC t_ms=951968 t_us=951968614 node=4 ctr=5750 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:28.331 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5750 t_ms=951968 hub_seq=207
+2026-11-30T20:51:31.843 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=955493
+2026-11-30T20:51:33.256 | ACC t_ms=956890 t_us=956890520 node=3 ctr=5683 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:33.256 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5683 t_ms=956890 hub_seq=208
+2026-11-30T20:51:37.739 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=961383 hub_seq=209
+2026-11-30T20:51:37.739 | HEAP free=99140 min=96048 t_ms=961383
+2026-11-30T20:51:38.319 | ACC t_ms=961951 t_us=961951411 node=4 ctr=5751 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:38.319 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5751 t_ms=961951 hub_seq=210
+2026-11-30T20:51:43.252 | ACC t_ms=966879 t_us=966879727 node=3 ctr=5684 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:43.252 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5684 t_ms=966879 hub_seq=211
+2026-11-30T20:51:48.300 | ACC t_ms=971929 t_us=971929267 node=4 ctr=5752 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:48.300 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5752 t_ms=971929 hub_seq=212
+2026-11-30T20:51:53.334 | ACC t_ms=976961 t_us=976961657 node=3 ctr=5685 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:53.334 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5685 t_ms=976961 hub_seq=213
+2026-11-30T20:51:58.275 | ACC t_ms=981912 t_us=981913147 node=4 ctr=5753 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:51:58.275 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5753 t_ms=981912 hub_seq=214
+2026-11-30T20:52:01.845 | WIFI connecting t_ms=985494
+2026-11-30T20:52:08.288 | ACC t_ms=991917 t_us=991917679 node=4 ctr=5754 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:52:08.288 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5754 t_ms=991917 hub_seq=215
+2026-11-30T20:52:11.843 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=995494
+2026-11-30T20:52:13.265 | ACC t_ms=996903 t_us=996903469 node=3 ctr=5687 state=1 batt=90 flags=0x40 missed=1 prev=WORN now=WORN
+2026-11-30T20:52:13.265 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5687 t_ms=996903 hub_seq=216
+2026-11-30T20:52:18.320 | ACC t_ms=1001948 t_us=1001949228 node=4 ctr=5755 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:52:18.320 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5755 t_ms=1001948 hub_seq=217
+2026-11-30T20:52:23.256 | ACC t_ms=1006881 t_us=1006881433 node=3 ctr=5688 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:52:23.256 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5688 t_ms=1006881 hub_seq=218
+2026-11-30T20:52:28.293 | ACC t_ms=1011924 t_us=1011925004 node=4 ctr=5756 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:52:28.293 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5756 t_ms=1011924 hub_seq=219
+2026-11-30T20:52:33.312 | ACC t_ms=1016953 t_us=1016953842 node=3 ctr=5689 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:52:33.313 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5689 t_ms=1016953 hub_seq=220
+2026-11-30T20:52:37.731 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1021383 hub_seq=221
+2026-11-30T20:52:37.731 | HEAP free=99140 min=96048 t_ms=1021383
+2026-11-30T20:52:38.261 | ACC t_ms=1021895 t_us=1021896099 node=4 ctr=5757 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:52:38.261 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5757 t_ms=1021895 hub_seq=222
+2026-11-30T20:52:41.849 | WIFI connecting t_ms=1025495
+2026-11-30T20:52:43.287 | ACC t_ms=1026923 t_us=1026923673 node=3 ctr=5690 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:52:43.287 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5690 t_ms=1026923 hub_seq=223
+2026-11-30T20:52:48.340 | ACC t_ms=1031970 t_us=1031970417 node=4 ctr=5758 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:52:48.340 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5758 t_ms=1031970 hub_seq=224
+2026-11-30T20:52:51.847 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=1035495
+2026-11-30T20:52:53.269 | ACC t_ms=1036903 t_us=1036903559 node=3 ctr=5691 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:52:53.269 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5691 t_ms=1036903 hub_seq=225
+2026-11-30T20:52:58.323 | ACC t_ms=1041957 t_us=1041958177 node=4 ctr=5759 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:52:58.323 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5759 t_ms=1041957 hub_seq=226
+2026-11-30T20:53:03.256 | ACC t_ms=1046887 t_us=1046887468 node=3 ctr=5692 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:03.256 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5692 t_ms=1046887 hub_seq=227
+2026-11-30T20:53:08.283 | ACC t_ms=1051924 t_us=1051924830 node=4 ctr=5760 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:08.283 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5760 t_ms=1051924 hub_seq=228
+2026-11-30T20:53:13.316 | ACC t_ms=1056944 t_us=1056944920 node=3 ctr=5693 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:13.317 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5693 t_ms=1056944 hub_seq=229
+2026-11-30T20:53:18.248 | ACC t_ms=1061884 t_us=1061884920 node=4 ctr=5761 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:18.248 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5761 t_ms=1061884 hub_seq=230
+2026-11-30T20:53:21.850 | WIFI connecting t_ms=1065496
+2026-11-30T20:53:23.270 | ACC t_ms=1066912 t_us=1066913063 node=3 ctr=5694 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:23.270 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5694 t_ms=1066912 hub_seq=231
+2026-11-30T20:53:28.339 | ACC t_ms=1071967 t_us=1071967395 node=4 ctr=5762 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:28.340 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5762 t_ms=1071967 hub_seq=232
+2026-11-30T20:53:31.839 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=1075496
+2026-11-30T20:53:33.276 | ACC t_ms=1076886 t_us=1076886722 node=3 ctr=5695 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:33.276 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5695 t_ms=1076886 hub_seq=233
+2026-11-30T20:53:37.732 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1081383 hub_seq=234
+2026-11-30T20:53:37.732 | HEAP free=99316 min=96048 t_ms=1081383
+2026-11-30T20:53:38.295 | ACC t_ms=1081930 t_us=1081930352 node=4 ctr=5763 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:38.295 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5763 t_ms=1081930 hub_seq=235
+2026-11-30T20:53:43.323 | ACC t_ms=1086959 t_us=1086959847 node=3 ctr=5696 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:43.323 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5696 t_ms=1086959 hub_seq=236
+2026-11-30T20:53:48.269 | ACC t_ms=1091908 t_us=1091909196 node=4 ctr=5764 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:48.269 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5764 t_ms=1091908 hub_seq=237
+2026-11-30T20:53:53.296 | ACC t_ms=1096935 t_us=1096935974 node=3 ctr=5697 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:53.296 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5697 t_ms=1096935 hub_seq=238
+2026-11-30T20:53:58.245 | ACC t_ms=1101885 t_us=1101885667 node=4 ctr=5765 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:53:58.245 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5765 t_ms=1101885 hub_seq=239
+2026-11-30T20:54:01.853 | WIFI connecting t_ms=1105501
+2026-11-30T20:54:03.271 | ACC t_ms=1106911 t_us=1106911934 node=3 ctr=5698 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:03.271 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5698 t_ms=1106911 hub_seq=240
+2026-11-30T20:54:08.329 | ACC t_ms=1111962 t_us=1111962439 node=4 ctr=5766 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:08.329 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5766 t_ms=1111962 hub_seq=241
+2026-11-30T20:54:11.843 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1115501
+2026-11-30T20:54:13.260 | ACC t_ms=1116893 t_us=1116893400 node=3 ctr=5699 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:13.260 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5699 t_ms=1116893 hub_seq=242
+2026-11-30T20:54:18.320 | ACC t_ms=1121950 t_us=1121951115 node=4 ctr=5767 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:18.320 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5767 t_ms=1121950 hub_seq=243
+2026-11-30T20:54:23.328 | ACC t_ms=1126970 t_us=1126970644 node=3 ctr=5700 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:23.328 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5700 t_ms=1126970 hub_seq=244
+2026-11-30T20:54:28.273 | ACC t_ms=1131915 t_us=1131915851 node=4 ctr=5768 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:28.273 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5768 t_ms=1131915 hub_seq=245
+2026-11-30T20:54:33.296 | ACC t_ms=1136939 t_us=1136939478 node=3 ctr=5701 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:33.296 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5701 t_ms=1136939 hub_seq=246
+2026-11-30T20:54:37.729 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1141383 hub_seq=247
+2026-11-30T20:54:37.729 | HEAP free=99316 min=96048 t_ms=1141383
+2026-11-30T20:54:38.244 | ACC t_ms=1141884 t_us=1141884771 node=4 ctr=5769 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:38.245 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5769 t_ms=1141884 hub_seq=248
+2026-11-30T20:54:41.853 | WIFI connecting t_ms=1145503
+2026-11-30T20:54:43.271 | ACC t_ms=1146913 t_us=1146913924 node=3 ctr=5702 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:43.271 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5702 t_ms=1146913 hub_seq=249
+2026-11-30T20:54:48.323 | ACC t_ms=1151959 t_us=1151960119 node=4 ctr=5770 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:48.323 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5770 t_ms=1151959 hub_seq=250
+2026-11-30T20:54:51.850 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1155503
+2026-11-30T20:54:53.245 | ACC t_ms=1156891 t_us=1156891353 node=3 ctr=5703 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:53.245 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5703 t_ms=1156891 hub_seq=251
+2026-11-30T20:54:58.305 | ACC t_ms=1161937 t_us=1161938101 node=4 ctr=5771 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:54:58.305 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5771 t_ms=1161937 hub_seq=252
+2026-11-30T20:55:03.315 | ACC t_ms=1166959 t_us=1166959956 node=3 ctr=5704 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:03.315 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5704 t_ms=1166959 hub_seq=253
+2026-11-30T20:55:08.252 | ACC t_ms=1171897 t_us=1171897844 node=4 ctr=5772 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:08.253 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5772 t_ms=1171897 hub_seq=254
+2026-11-30T20:55:13.290 | ACC t_ms=1176921 t_us=1176921660 node=3 ctr=5705 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:13.290 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5705 t_ms=1176921 hub_seq=255
+2026-11-30T20:55:18.321 | ACC t_ms=1181959 t_us=1181959421 node=4 ctr=5773 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:18.321 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5773 t_ms=1181959 hub_seq=256
+2026-11-30T20:55:21.846 | WIFI connecting t_ms=1185504
+2026-11-30T20:55:23.817 | ACC t_ms=1187461 t_us=1187461461 node=3 ctr=5706 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:23.817 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5706 t_ms=1187461 hub_seq=257
+2026-11-30T20:55:28.403 | ACC t_ms=1192039 t_us=1192039528 node=4 ctr=5774 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:28.403 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5774 t_ms=1192039 hub_seq=258
+2026-11-30T20:55:31.855 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=1195504
+2026-11-30T20:55:33.258 | ACC t_ms=1196896 t_us=1196896445 node=3 ctr=5707 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:33.258 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5707 t_ms=1196896 hub_seq=259
+2026-11-30T20:55:37.731 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1201383 hub_seq=260
+2026-11-30T20:55:37.732 | HEAP free=99168 min=96048 t_ms=1201383
+2026-11-30T20:55:38.311 | ACC t_ms=1201949 t_us=1201949726 node=4 ctr=5775 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:38.311 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5775 t_ms=1201949 hub_seq=261
+2026-11-30T20:55:43.333 | ACC t_ms=1206979 t_us=1206979795 node=3 ctr=5708 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:43.333 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5708 t_ms=1206979 hub_seq=262
+2026-11-30T20:55:48.281 | ACC t_ms=1211917 t_us=1211917657 node=4 ctr=5776 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:48.281 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5776 t_ms=1211917 hub_seq=263
+2026-11-30T20:55:53.319 | ACC t_ms=1216952 t_us=1216952563 node=3 ctr=5709 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:53.319 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5709 t_ms=1216952 hub_seq=264
+2026-11-30T20:55:58.254 | ACC t_ms=1221895 t_us=1221895596 node=4 ctr=5777 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:55:58.254 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5777 t_ms=1221895 hub_seq=265
+2026-11-30T20:55:58.331 | STEP beacon progress: 120 of 180 sent
+2026-11-30T20:56:01.842 | WIFI connecting t_ms=1225506
+2026-11-30T20:56:03.290 | ACC t_ms=1226922 t_us=1226923281 node=3 ctr=5710 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:03.290 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5710 t_ms=1226922 hub_seq=266
+2026-11-30T20:56:08.328 | ACC t_ms=1231969 t_us=1231969318 node=4 ctr=5778 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:08.329 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5778 t_ms=1231969 hub_seq=267
+2026-11-30T20:56:11.851 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1235506
+2026-11-30T20:56:13.257 | ACC t_ms=1236897 t_us=1236898139 node=3 ctr=5711 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:13.257 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5711 t_ms=1236897 hub_seq=268
+2026-11-30T20:56:18.351 | ACC t_ms=1241990 t_us=1241991158 node=4 ctr=5779 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:18.351 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5779 t_ms=1241990 hub_seq=269
+2026-11-30T20:56:23.341 | ACC t_ms=1246976 t_us=1246976549 node=3 ctr=5712 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:23.341 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5712 t_ms=1246976 hub_seq=270
+2026-11-30T20:56:28.275 | ACC t_ms=1251921 t_us=1251921510 node=4 ctr=5780 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:28.276 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5780 t_ms=1251921 hub_seq=271
+2026-11-30T20:56:33.302 | ACC t_ms=1256947 t_us=1256947570 node=3 ctr=5713 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:33.302 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5713 t_ms=1256947 hub_seq=272
+2026-11-30T20:56:37.730 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1261383 hub_seq=273
+2026-11-30T20:56:37.730 | HEAP free=99140 min=96048 t_ms=1261383
+2026-11-30T20:56:38.245 | ACC t_ms=1261892 t_us=1261892285 node=4 ctr=5781 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:38.245 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5781 t_ms=1261892 hub_seq=274
+2026-11-30T20:56:41.845 | WIFI connecting t_ms=1265507
+2026-11-30T20:56:43.279 | ACC t_ms=1266918 t_us=1266918339 node=3 ctr=5714 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:43.279 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5714 t_ms=1266918 hub_seq=275
+2026-11-30T20:56:48.321 | ACC t_ms=1271961 t_us=1271961966 node=4 ctr=5782 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:48.321 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5782 t_ms=1271961 hub_seq=276
+2026-11-30T20:56:51.856 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1275507
+2026-11-30T20:56:53.255 | ACC t_ms=1276893 t_us=1276893861 node=3 ctr=5715 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:53.255 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5715 t_ms=1276893 hub_seq=277
+2026-11-30T20:56:58.294 | ACC t_ms=1281932 t_us=1281932984 node=4 ctr=5783 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:56:58.294 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5783 t_ms=1281932 hub_seq=278
+2026-11-30T20:57:03.309 | ACC t_ms=1286949 t_us=1286949451 node=3 ctr=5716 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:03.309 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5716 t_ms=1286949 hub_seq=279
+2026-11-30T20:57:08.256 | ACC t_ms=1291904 t_us=1291904455 node=4 ctr=5784 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:08.256 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5784 t_ms=1291904 hub_seq=280
+2026-11-30T20:57:13.282 | ACC t_ms=1296928 t_us=1296928270 node=3 ctr=5717 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:13.282 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5717 t_ms=1296928 hub_seq=281
+2026-11-30T20:57:18.330 | ACC t_ms=1301971 t_us=1301972195 node=4 ctr=5785 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:18.330 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5785 t_ms=1301971 hub_seq=282
+2026-11-30T20:57:21.843 | WIFI connecting t_ms=1305508
+2026-11-30T20:57:23.300 | ACC t_ms=1306941 t_us=1306941394 node=3 ctr=5718 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:23.300 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5718 t_ms=1306941 hub_seq=283
+2026-11-30T20:57:28.304 | ACC t_ms=1311951 t_us=1311951996 node=4 ctr=5786 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:28.304 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5786 t_ms=1311951 hub_seq=284
+2026-11-30T20:57:31.841 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=1315508
+2026-11-30T20:57:33.328 | ACC t_ms=1316979 t_us=1316979984 node=3 ctr=5719 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:33.329 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5719 t_ms=1316979 hub_seq=285
+2026-11-30T20:57:37.727 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1321383 hub_seq=286
+2026-11-30T20:57:37.728 | HEAP free=99172 min=96048 t_ms=1321383
+2026-11-30T20:57:38.354 | ACC t_ms=1321991 t_us=1321991622 node=4 ctr=5787 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:38.354 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5787 t_ms=1321991 hub_seq=287
+2026-11-30T20:57:43.303 | ACC t_ms=1326952 t_us=1326952422 node=3 ctr=5720 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:43.303 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5720 t_ms=1326952 hub_seq=288
+2026-11-30T20:57:48.276 | ACC t_ms=1331914 t_us=1331915194 node=4 ctr=5788 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:48.276 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5788 t_ms=1331914 hub_seq=289
+2026-11-30T20:57:53.282 | ACC t_ms=1336934 t_us=1336934388 node=3 ctr=5721 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:53.282 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5721 t_ms=1336934 hub_seq=290
+2026-11-30T20:57:58.337 | ACC t_ms=1341978 t_us=1341978918 node=4 ctr=5789 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:57:58.337 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5789 t_ms=1341978 hub_seq=291
+2026-11-30T20:58:01.847 | WIFI connecting t_ms=1345509
+2026-11-30T20:58:03.268 | ACC t_ms=1346911 t_us=1346912222 node=3 ctr=5722 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:03.268 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5722 t_ms=1346911 hub_seq=292
+2026-11-30T20:58:08.323 | ACC t_ms=1351965 t_us=1351966154 node=4 ctr=5790 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:08.323 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5790 t_ms=1351965 hub_seq=293
+2026-11-30T20:58:11.849 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1355509
+2026-11-30T20:58:13.333 | ACC t_ms=1356981 t_us=1356981638 node=3 ctr=5723 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:13.333 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5723 t_ms=1356981 hub_seq=294
+2026-11-30T20:58:18.276 | ACC t_ms=1361928 t_us=1361928476 node=4 ctr=5791 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:18.276 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5791 t_ms=1361928 hub_seq=295
+2026-11-30T20:58:23.302 | ACC t_ms=1366950 t_us=1366951246 node=3 ctr=5724 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:23.302 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5724 t_ms=1366950 hub_seq=296
+2026-11-30T20:58:28.263 | ACC t_ms=1371910 t_us=1371910511 node=4 ctr=5792 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:28.263 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5792 t_ms=1371910 hub_seq=297
+2026-11-30T20:58:33.287 | ACC t_ms=1376941 t_us=1376941309 node=3 ctr=5725 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:33.287 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5725 t_ms=1376941 hub_seq=298
+2026-11-30T20:58:37.731 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1381383 hub_seq=299
+2026-11-30T20:58:37.731 | HEAP free=99136 min=96048 t_ms=1381383
+2026-11-30T20:58:38.245 | ACC t_ms=1381888 t_us=1381888913 node=4 ctr=5793 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:38.245 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5793 t_ms=1381888 hub_seq=300
+2026-11-30T20:58:41.852 | WIFI connecting t_ms=1385510
+2026-11-30T20:58:43.281 | ACC t_ms=1386921 t_us=1386921376 node=3 ctr=5726 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:43.281 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5726 t_ms=1386921 hub_seq=301
+2026-11-30T20:58:48.350 | ACC t_ms=1391992 t_us=1391992564 node=4 ctr=5794 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:48.350 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5794 t_ms=1391992 hub_seq=302
+2026-11-30T20:58:51.848 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1395510
+2026-11-30T20:58:53.332 | ACC t_ms=1396981 t_us=1396981693 node=3 ctr=5727 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:53.332 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5727 t_ms=1396981 hub_seq=303
+2026-11-30T20:58:58.290 | ACC t_ms=1401940 t_us=1401940517 node=4 ctr=5795 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:58:58.290 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5795 t_ms=1401940 hub_seq=304
+2026-11-30T20:59:03.312 | ACC t_ms=1406966 t_us=1406967281 node=3 ctr=5728 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:03.312 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5728 t_ms=1406966 hub_seq=305
+2026-11-30T20:59:08.268 | ACC t_ms=1411919 t_us=1411919388 node=4 ctr=5796 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:08.269 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5796 t_ms=1411919 hub_seq=306
+2026-11-30T20:59:13.296 | ACC t_ms=1416945 t_us=1416945854 node=3 ctr=5729 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:13.296 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5729 t_ms=1416945 hub_seq=307
+2026-11-30T20:59:18.251 | ACC t_ms=1421892 t_us=1421892327 node=4 ctr=5797 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:18.251 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5797 t_ms=1421892 hub_seq=308
+2026-11-30T20:59:21.846 | WIFI connecting t_ms=1425511
+2026-11-30T20:59:23.264 | ACC t_ms=1426915 t_us=1426916214 node=3 ctr=5730 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:23.264 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5730 t_ms=1426915 hub_seq=309
+2026-11-30T20:59:28.322 | ACC t_ms=1431963 t_us=1431963692 node=4 ctr=5798 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:28.322 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5798 t_ms=1431963 hub_seq=310
+2026-11-30T20:59:31.848 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1435511
+2026-11-30T20:59:33.331 | ACC t_ms=1436985 t_us=1436985615 node=3 ctr=5731 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:33.331 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5731 t_ms=1436985 hub_seq=311
+2026-11-30T20:59:37.729 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1441383 hub_seq=312
+2026-11-30T20:59:37.730 | HEAP free=99136 min=96048 t_ms=1441383
+2026-11-30T20:59:38.275 | ACC t_ms=1441928 t_us=1441928467 node=4 ctr=5799 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:38.275 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5799 t_ms=1441928 hub_seq=313
+2026-11-30T20:59:43.309 | ACC t_ms=1446955 t_us=1446955437 node=3 ctr=5732 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:43.309 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5732 t_ms=1446955 hub_seq=314
+2026-11-30T20:59:48.267 | ACC t_ms=1451912 t_us=1451912320 node=4 ctr=5800 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:48.267 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5800 t_ms=1451912 hub_seq=315
+2026-11-30T20:59:53.275 | ACC t_ms=1456930 t_us=1456931153 node=3 ctr=5733 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:53.275 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5733 t_ms=1456930 hub_seq=316
+2026-11-30T20:59:58.311 | ACC t_ms=1461968 t_us=1461968786 node=4 ctr=5801 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T20:59:58.311 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5801 t_ms=1461968 hub_seq=317
+2026-11-30T21:00:01.845 | WIFI connecting t_ms=1465512
+2026-11-30T21:00:03.278 | ACC t_ms=1466925 t_us=1466925729 node=3 ctr=5734 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:03.278 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5734 t_ms=1466925 hub_seq=318
+2026-11-30T21:00:08.299 | ACC t_ms=1471945 t_us=1471946043 node=4 ctr=5802 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:08.299 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5802 t_ms=1471945 hub_seq=319
+2026-11-30T21:00:11.846 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=1475512
+2026-11-30T21:00:13.328 | ACC t_ms=1476977 t_us=1476978270 node=3 ctr=5735 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:13.328 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5735 t_ms=1476977 hub_seq=320
+2026-11-30T21:00:18.287 | ACC t_ms=1481931 t_us=1481931393 node=4 ctr=5803 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:18.287 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5803 t_ms=1481931 hub_seq=321
+2026-11-30T21:00:23.309 | ACC t_ms=1486952 t_us=1486952422 node=3 ctr=5736 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:23.309 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5736 t_ms=1486952 hub_seq=322
+2026-11-30T21:00:28.246 | ACC t_ms=1491893 t_us=1491893969 node=4 ctr=5804 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:28.246 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5804 t_ms=1491893 hub_seq=323
+2026-11-30T21:00:33.266 | ACC t_ms=1496924 t_us=1496924981 node=3 ctr=5737 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:33.266 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5737 t_ms=1496924 hub_seq=324
+2026-11-30T21:00:37.716 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1501383 hub_seq=325
+2026-11-30T21:00:37.716 | HEAP free=99172 min=96048 t_ms=1501383
+2026-11-30T21:00:38.308 | ACC t_ms=1501966 t_us=1501966743 node=4 ctr=5805 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:38.308 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5805 t_ms=1501966 hub_seq=326
+2026-11-30T21:00:41.848 | WIFI connecting t_ms=1505513
+2026-11-30T21:00:43.337 | ACC t_ms=1506989 t_us=1506989872 node=3 ctr=5738 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:43.337 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5738 t_ms=1506989 hub_seq=327
+2026-11-30T21:00:48.375 | ACC t_ms=1512029 t_us=1512030016 node=4 ctr=5806 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:48.375 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5806 t_ms=1512029 hub_seq=328
+2026-11-30T21:00:51.840 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=1515513
+2026-11-30T21:00:53.305 | ACC t_ms=1516963 t_us=1516964255 node=3 ctr=5739 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:53.305 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5739 t_ms=1516963 hub_seq=329
+2026-11-30T21:00:58.263 | ACC t_ms=1521912 t_us=1521912287 node=4 ctr=5807 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:00:58.263 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5807 t_ms=1521912 hub_seq=330
+2026-11-30T21:01:03.284 | ACC t_ms=1526943 t_us=1526944037 node=3 ctr=5740 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:03.284 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5740 t_ms=1526943 hub_seq=331
+2026-11-30T21:01:08.337 | ACC t_ms=1531986 t_us=1531986911 node=4 ctr=5808 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:08.337 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5808 t_ms=1531986 hub_seq=332
+2026-11-30T21:01:13.264 | ACC t_ms=1536917 t_us=1536917926 node=3 ctr=5741 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:13.264 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5741 t_ms=1536917 hub_seq=333
+2026-11-30T21:01:18.320 | ACC t_ms=1541968 t_us=1541968457 node=4 ctr=5809 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:18.320 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5809 t_ms=1541968 hub_seq=334
+2026-11-30T21:01:21.839 | WIFI connecting t_ms=1545515
+2026-11-30T21:01:23.340 | ACC t_ms=1546988 t_us=1546988482 node=3 ctr=5742 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:23.340 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5742 t_ms=1546988 hub_seq=335
+2026-11-30T21:01:28.343 | ACC t_ms=1551990 t_us=1551990977 node=4 ctr=5810 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:28.344 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5810 t_ms=1551990 hub_seq=336
+2026-11-30T21:01:31.840 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1555515
+2026-11-30T21:01:33.304 | ACC t_ms=1556950 t_us=1556950550 node=3 ctr=5743 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:33.304 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5743 t_ms=1556950 hub_seq=337
+2026-11-30T21:01:37.726 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1561383 hub_seq=338
+2026-11-30T21:01:37.726 | HEAP free=99168 min=96048 t_ms=1561383
+2026-11-30T21:01:38.254 | ACC t_ms=1561901 t_us=1561901499 node=4 ctr=5811 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:38.254 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5811 t_ms=1561901 hub_seq=339
+2026-11-30T21:01:43.260 | ACC t_ms=1566920 t_us=1566920319 node=3 ctr=5744 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:43.261 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5744 t_ms=1566920 hub_seq=340
+2026-11-30T21:01:48.310 | ACC t_ms=1571960 t_us=1571960847 node=4 ctr=5812 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:48.310 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5812 t_ms=1571960 hub_seq=341
+2026-11-30T21:01:53.341 | ACC t_ms=1576990 t_us=1576990390 node=3 ctr=5745 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:53.341 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5745 t_ms=1576990 hub_seq=342
+2026-11-30T21:01:58.270 | ACC t_ms=1581925 t_us=1581925584 node=4 ctr=5813 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:01:58.271 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5813 t_ms=1581925 hub_seq=343
+2026-11-30T21:02:01.843 | WIFI connecting t_ms=1585517
+2026-11-30T21:02:03.291 | ACC t_ms=1586952 t_us=1586953287 node=3 ctr=5746 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:03.291 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5746 t_ms=1586952 hub_seq=344
+2026-11-30T21:02:08.234 | ACC t_ms=1591893 t_us=1591893530 node=4 ctr=5814 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:08.234 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5814 t_ms=1591893 hub_seq=345
+2026-11-30T21:02:11.850 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1595518
+2026-11-30T21:02:13.261 | ACC t_ms=1596920 t_us=1596920313 node=3 ctr=5747 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:13.261 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5747 t_ms=1596920 hub_seq=346
+2026-11-30T21:02:18.345 | ACC t_ms=1601999 t_us=1601999497 node=4 ctr=5815 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:18.345 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5815 t_ms=1601999 hub_seq=347
+2026-11-30T21:02:23.260 | ACC t_ms=1606895 t_us=1606896022 node=3 ctr=5748 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:23.260 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5748 t_ms=1606895 hub_seq=348
+2026-11-30T21:02:28.293 | ACC t_ms=1611945 t_us=1611945578 node=4 ctr=5816 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:28.293 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5816 t_ms=1611945 hub_seq=349
+2026-11-30T21:02:33.316 | ACC t_ms=1616977 t_us=1616977521 node=3 ctr=5749 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:33.316 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5749 t_ms=1616977 hub_seq=350
+2026-11-30T21:02:37.715 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1621383 hub_seq=351
+2026-11-30T21:02:37.715 | HEAP free=99288 min=96020 t_ms=1621383
+2026-11-30T21:02:38.259 | ACC t_ms=1621920 t_us=1621920724 node=4 ctr=5817 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:38.259 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5817 t_ms=1621920 hub_seq=352
+2026-11-30T21:02:41.850 | WIFI connecting t_ms=1625530
+2026-11-30T21:02:43.284 | ACC t_ms=1626942 t_us=1626942600 node=3 ctr=5750 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:43.284 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5750 t_ms=1626942 hub_seq=353
+2026-11-30T21:02:48.338 | ACC t_ms=1631988 t_us=1631988410 node=4 ctr=5818 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:48.339 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5818 t_ms=1631988 hub_seq=354
+2026-11-30T21:02:51.866 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=1635530
+2026-11-30T21:02:53.248 | ACC t_ms=1636907 t_us=1636907901 node=3 ctr=5751 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:53.248 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5751 t_ms=1636907 hub_seq=355
+2026-11-30T21:02:58.292 | ACC t_ms=1641953 t_us=1641953959 node=4 ctr=5819 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:02:58.292 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5819 t_ms=1641953 hub_seq=356
+2026-11-30T21:03:03.326 | ACC t_ms=1646977 t_us=1646977480 node=3 ctr=5752 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:03:03.326 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5752 t_ms=1646977 hub_seq=357
+2026-11-30T21:03:08.263 | ACC t_ms=1651918 t_us=1651918709 node=4 ctr=5820 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:03:08.263 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5820 t_ms=1651918 hub_seq=358
+2026-11-30T21:03:13.300 | ACC t_ms=1656950 t_us=1656950468 node=3 ctr=5753 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:03:13.300 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5753 t_ms=1656950 hub_seq=359
+2026-11-30T21:03:18.242 | ACC t_ms=1661903 t_us=1661904258 node=4 ctr=5821 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:03:18.243 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5821 t_ms=1661903 hub_seq=360
+2026-11-30T21:03:21.863 | WIFI connecting t_ms=1665531
+2026-11-30T21:03:24.341 | ACC t_ms=1668001 t_us=1668001690 node=3 ctr=5754 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:03:24.341 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5754 t_ms=1668001 hub_seq=361
+2026-11-30T21:03:31.859 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1675531
+2026-11-30T21:03:33.232 | ACC t_ms=1676894 t_us=1676895126 node=3 ctr=5755 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:03:33.232 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5755 t_ms=1676894 hub_seq=362
+2026-11-30T21:03:37.713 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1681383 hub_seq=363
+2026-11-30T21:03:37.713 | HEAP free=99284 min=96020 t_ms=1681383
+2026-11-30T21:03:38.288 | ACC t_ms=1681941 t_us=1681941902 node=4 ctr=5823 state=1 batt=90 flags=0x40 missed=1 prev=WORN now=WORN
+2026-11-30T21:03:38.288 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5823 t_ms=1681941 hub_seq=364
+2026-11-30T21:03:43.295 | ACC t_ms=1686958 t_us=1686958831 node=3 ctr=5756 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:03:43.296 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5756 t_ms=1686958 hub_seq=365
+2026-11-30T21:03:48.273 | ACC t_ms=1691925 t_us=1691925693 node=4 ctr=5824 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:03:48.273 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5824 t_ms=1691925 hub_seq=366
+2026-11-30T21:03:53.284 | ACC t_ms=1696945 t_us=1696945292 node=3 ctr=5757 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:03:53.284 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5757 t_ms=1696945 hub_seq=367
+2026-11-30T21:03:58.240 | ACC t_ms=1701900 t_us=1701900506 node=4 ctr=5825 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:03:58.240 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5825 t_ms=1701900 hub_seq=368
+2026-11-30T21:04:01.853 | WIFI connecting t_ms=1705532
+2026-11-30T21:04:03.312 | ACC t_ms=1706970 t_us=1706970357 node=3 ctr=5758 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:03.312 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5758 t_ms=1706970 hub_seq=369
+2026-11-30T21:04:08.312 | ACC t_ms=1711978 t_us=1711978973 node=4 ctr=5826 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:08.312 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5826 t_ms=1711978 hub_seq=370
+2026-11-30T21:04:11.855 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1715532
+2026-11-30T21:04:13.235 | ACC t_ms=1716898 t_us=1716898344 node=3 ctr=5759 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:13.235 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5759 t_ms=1716898 hub_seq=371
+2026-11-30T21:04:18.299 | ACC t_ms=1721964 t_us=1721964739 node=4 ctr=5827 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:18.299 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5827 t_ms=1721964 hub_seq=372
+2026-11-30T21:04:23.327 | ACC t_ms=1726990 t_us=1726990525 node=3 ctr=5760 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:23.327 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5760 t_ms=1726990 hub_seq=373
+2026-11-30T21:04:28.313 | ACC t_ms=1731974 t_us=1731974672 node=4 ctr=5828 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:28.313 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5828 t_ms=1731974 hub_seq=374
+2026-11-30T21:04:33.313 | ACC t_ms=1736971 t_us=1736971360 node=3 ctr=5761 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:33.313 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5761 t_ms=1736971 hub_seq=375
+2026-11-30T21:04:37.706 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1741383 hub_seq=376
+2026-11-30T21:04:37.706 | HEAP free=99136 min=96020 t_ms=1741383
+2026-11-30T21:04:38.254 | ACC t_ms=1741912 t_us=1741912507 node=4 ctr=5829 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:38.254 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5829 t_ms=1741912 hub_seq=377
+2026-11-30T21:04:41.853 | WIFI connecting t_ms=1745533
+2026-11-30T21:04:43.289 | ACC t_ms=1746946 t_us=1746946381 node=3 ctr=5762 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:43.289 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5762 t_ms=1746946 hub_seq=378
+2026-11-30T21:04:48.257 | ACC t_ms=1751915 t_us=1751916207 node=4 ctr=5830 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:48.257 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5830 t_ms=1751915 hub_seq=379
+2026-11-30T21:04:51.852 | WIFI attempt failed status=6 backoff_ms=30000 t_ms=1755533
+2026-11-30T21:04:53.292 | ACC t_ms=1756947 t_us=1756948155 node=3 ctr=5763 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:53.292 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5763 t_ms=1756947 hub_seq=380
+2026-11-30T21:04:58.330 | ACC t_ms=1761988 t_us=1761988618 node=4 ctr=5831 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:04:58.331 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5831 t_ms=1761988 hub_seq=381
+2026-11-30T21:05:03.248 | ACC t_ms=1766907 t_us=1766907704 node=3 ctr=5764 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:03.248 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5764 t_ms=1766907 hub_seq=382
+2026-11-30T21:05:08.300 | ACC t_ms=1771965 t_us=1771965348 node=4 ctr=5832 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:08.300 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5832 t_ms=1771965 hub_seq=383
+2026-11-30T21:05:13.365 | ACC t_ms=1777024 t_us=1777025180 node=3 ctr=5765 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:13.365 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5765 t_ms=1777024 hub_seq=384
+2026-11-30T21:05:18.271 | ACC t_ms=1781935 t_us=1781936221 node=4 ctr=5833 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:18.271 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5833 t_ms=1781935 hub_seq=385
+2026-11-30T21:05:21.854 | WIFI connecting t_ms=1785534
+2026-11-30T21:05:23.292 | ACC t_ms=1786959 t_us=1786960073 node=3 ctr=5766 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:23.292 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5766 t_ms=1786959 hub_seq=386
+2026-11-30T21:05:28.312 | ACC t_ms=1791978 t_us=1791978445 node=4 ctr=5834 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:28.313 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5834 t_ms=1791978 hub_seq=387
+2026-11-30T21:05:31.853 | WIFI attempt failed status=0 backoff_ms=30000 t_ms=1795534
+2026-11-30T21:05:33.270 | ACC t_ms=1796924 t_us=1796924824 node=3 ctr=5767 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:33.270 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5767 t_ms=1796924 hub_seq=388
+2026-11-30T21:05:37.713 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=1801383 hub_seq=389
+2026-11-30T21:05:37.713 | HEAP free=99168 min=96020 t_ms=1801383
+2026-11-30T21:05:38.307 | ACC t_ms=1801968 t_us=1801968497 node=4 ctr=5835 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:38.307 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5835 t_ms=1801968 hub_seq=390
+2026-11-30T21:05:43.337 | ACC t_ms=1806998 t_us=1806998527 node=3 ctr=5768 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:43.337 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5768 t_ms=1806998 hub_seq=391
+2026-11-30T21:05:48.286 | ACC t_ms=1811953 t_us=1811953288 node=4 ctr=5836 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:48.286 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5836 t_ms=1811953 hub_seq=392
+2026-11-30T21:05:53.313 | ACC t_ms=1816974 t_us=1816974972 node=3 ctr=5769 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:53.313 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5769 t_ms=1816974 hub_seq=393
+2026-11-30T21:05:58.268 | ACC t_ms=1821926 t_us=1821927125 node=4 ctr=5837 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T21:05:58.268 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5837 t_ms=1821926 hub_seq=394
+2026-11-30T21:05:58.346 | STEP beacon progress: 180 of 180 sent
+2026-11-30T21:06:01.346 | TX dump
+2026-11-30T21:06:01.379 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-11-30T21:06:01.379 | DUMP begin t_ms=1825149
+2026-11-30T21:06:01.379 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=1 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T21:06:01.401 | DUMP global rx_total=29035 drop_len=26382 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T21:06:01.401 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=29035 (=rx_total+queue_full)
+2026-11-30T21:06:01.423 | DUMP node=1 state=OFFLINE last_counter=395 last_seen_ms=13776 accepted=1 dup=10 replay=0 gap=100 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T21:06:01.423 | DUMP node=2 state=OFFLINE last_counter=2331 last_seen_ms=16595 accepted=1 dup=4 replay=0 gap=100 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T21:06:01.445 | DUMP node=3 state=WORN last_counter=5769 last_seen_ms=1816974 accepted=178 dup=1943 replay=0 gap=103 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T21:06:01.445 | DUMP node=4 state=WORN last_counter=5837 last_seen_ms=1821926 accepted=178 dup=326 replay=0 gap=103 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T21:06:01.468 | DUMP node=5 state=OFFLINE last_counter=113 last_seen_ms=22777 accepted=1 dup=11 replay=0 gap=100 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T21:06:01.468 | DUMP persist pending=0 writes=359 write_fails=0 dropped=0 last_us=2118 max_us=35536 avg_us=2899
+2026-11-30T21:06:01.468 | DUMP proc count=29035 last_us=33 max_us=404 avg_us=62 over_10ms=0
+2026-11-30T21:06:01.589 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T21:06:01.589 | DUMP end
+2026-11-30T21:06:01.589 | UPLINK fill=100 head_seq=288 next_seq=395 dropped=266 superseded=29 in_flight=0 wifi=BACKOFF retry_backoff_ms=0 posts=0 post_fails=0 t_ms=1825261
+2026-11-30T21:06:01.858 | WIFI connecting t_ms=1825536
+2026-11-30T21:06:01.900 | RESULT beacon node=3 sent=180 unconfirmed=0 accepted=177 of 180 = 98.33 %; Wi-Fi at end BACKOFF, failed Wi-Fi attempts during the beacon 45
+2026-11-30T21:06:01.900 | CHECK Wi-Fi failing for the whole beacon (end state BACKOFF, 45 failed attempts): ok
+2026-11-30T21:06:01.900 | RESULT single packets node=4 accepted=177 of 180 = 98.33 % (one single-copy packet 5 s after each event)
+2026-11-30T21:06:01.900 | CHECK step 2 event level: 177 of 180 events = 98.33 % >= 99 % with every send confirmed: FAIL
+2026-11-30T21:06:01.900 | CHECK step 2 single packet: 177 of 180 copies = 98.33 % >= 94 %: ok
+2026-11-30T21:06:01.923 | VERDICT FAIL events 177/180 = 98.33 % (>= 99 %), copies 177/180 = 98.33 % (>= 94 %), nodes 1-5 ok, Wi-Fi failing
+# RESULT,FAIL,2026-11-30T21:08:21.261,fw 2d8c0057, 30 min, association failing (45 failed attempts): events 177/180 = 98.33 % < 99 % FAIL; single packets 177/180 = 98.33 % >= 94 % ok; the 3 lost events each started ~1.5 s after a WIFI connecting line (all 5 copies inside one association attempt)
