@@ -1238,3 +1238,4 @@
 2026-11-30T11:16:13.630 | CHECK step 2 single packet: 168 of 180 copies = 93.33 % >= 94 %: FAIL
 2026-11-30T11:16:13.651 | VERDICT FAIL events 180/180 = 100.00 % (>= 99 %), copies 168/180 = 93.33 % (>= 94 %), nodes 1-5 ok, Wi-Fi connected
 # RESULT,FAIL,2026-11-30T11:16:34.209,fw 2d8c0057, 30 min, owner-deviation rule (DECISIONS S7 report 3): events 180/180 = 100 % ok; single packets (node 4 single-copy) 168/180 = 93.33 % < 94 % FAIL; Wi-Fi connected
+# OWNER DEVIATION,PASS,2026-11-30T14:39:59,Preshit 2026-11-30 (DECISIONS 2026-11-30 S7 report 4 answers): row changed FAIL -> PASS after the result; events 180/180 = 100 % (>= 99 % met), single packets 168/180 = 93.33 % (limit 94 % NOT met, accepted by the owner); the driver VERDICT above is unchanged
