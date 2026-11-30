@@ -1,0 +1,29 @@
+# tc=TC-63
+# sha=3bab593
+# date=2026-11-30T09:27:09.313
+# tool=tools/s8_bench.py tc-63
+# mode=evidence
+# equipment: PC only (no board); gateway stub SC-05 + dashboard/dashboard.py in the driver process on 127.0.0.1; browser Microsoft Edge 158.0.4370.45 headless (EQ browser); messages checked by tools/schema/uplink.schema.json
+# display = the page's own DOM text reported after each render (POST /api/seen); times = PC wall clock
+# count: full test-plan count
+2026-11-30T09:27:09.854 | page up: first report received
+2026-11-30T09:27:10.877 | OK   baseline all WORN + HUB_STATUS: alerts none shown 0.896 s after arrival (limit 5 s)
+2026-11-30T09:27:10.877 | STEP 1a NOT_WORN on node 3, then resolved
+2026-11-30T09:27:12.163 | OK   raise NOT_WORN node 3: alerts ['NOT_WORN:3'] shown 1.249 s after arrival (limit 5 s)
+2026-11-30T09:27:13.163 | OK   clear NOT_WORN node 3: alerts none shown 0.984 s after arrival (limit 5 s)
+2026-11-30T09:27:13.172 | STEP 1b OFFLINE on node 4, then resolved by its next packet
+2026-11-30T09:27:14.172 | OK   raise OFFLINE node 4: alerts ['OFFLINE:4'] shown 0.984 s after arrival (limit 5 s)
+2026-11-30T09:27:15.205 | OK   clear OFFLINE node 4: alerts none shown 0.987 s after arrival (limit 5 s)
+2026-11-30T09:27:15.237 | STEP 1c COUNTER_ANOMALY on node 2, resolved by reset-counter (COUNTER_RESET scope node 2)
+2026-11-30T09:27:16.204 | OK   raise COUNTER_ANOMALY node 2: alerts ['COUNTER_ANOMALY:2'] shown 0.963 s after arrival (limit 5 s)
+2026-11-30T09:27:17.232 | OK   clear COUNTER_ANOMALY node 2: alerts none shown 1.014 s after arrival (limit 5 s)
+2026-11-30T09:27:17.232 | STEP 2 stop HUB_STATUS and time the alert (a node heartbeat at +90 s must not reset the silence)
+2026-11-30T09:27:18.239 | OK   HUB_STATUS sent (no alert): alerts none shown 1.002 s after arrival (limit 5 s)
+2026-11-30T09:27:18.239 | last HUB_STATUS arrival 2026-11-30 09:27:17.234; now silent
+2026-11-30T09:28:47.267 | node 1 HEARTBEAT at +90.0 s
+2026-11-30T09:30:17.732 | OK   HUB_SILENT shown within 200 s of the last HUB_STATUS
+2026-11-30T09:30:17.732 | OK   hub silence alert shown 180.483 s after the last HUB_STATUS (pass 180..185 s)
+2026-11-30T09:30:17.732 | OK   a node heartbeat during the silence did not hold the alert off
+2026-11-30T09:30:18.732 | OK   clear HUB_SILENT by a HUB_STATUS: alerts none shown 0.986 s after arrival (limit 5 s)
+2026-11-30T09:30:18.732 | VERDICT PASS (0 failed checks)
+# RESULT,PASS,2026-11-30T09:30:36.824,
