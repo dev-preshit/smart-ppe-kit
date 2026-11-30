@@ -90,29 +90,29 @@ class Hub:
                     self.packet(n)
                     self.compliance()
             x = r.random()
-            if x < 0.18 and len(put_back) < 2:
+            if x < 0.07 and len(put_back) < 2:
                 n = r.choice([k for k in self.nodes if k not in put_back])
                 self.nodes[n]["state"] = "NOT_WORN"
                 self.packet(n)
                 self.compliance()
                 put_back[n] = now + r.choice([12, 20, 45, 70, 90])        # some longer than the 30 s demo threshold
-            elif x < 0.22 and not put_back:
+            elif x < 0.085 and not put_back:
                 n = r.randint(1, 5)
                 self.nodes[n]["state"] = "OFFLINE"
                 self.post({"msg_type": "NODE_OFFLINE", "node_id": n, "state": "OFFLINE", "detail": {"last_seen_age_s": 780}})
                 self.compliance()
                 put_back[n] = now + r.uniform(20, 40)
-            elif x < 0.24:
+            elif x < 0.09:
                 n = r.randint(1, 5)
                 self.post({"msg_type": "COUNTER_ANOMALY", "node_id": n, "detail": {"received_counter": 5, "last_counter": 900}})
                 self.post({"msg_type": "COUNTER_RESET", "detail": {"scope": "node", "node_id": n}}) if r.random() < 0.5 else None
-            elif x < 0.26 and not put_back:
+            elif x < 0.10 and not put_back:
                 n = r.choice([1, 2])
                 self.nodes[n].update(state="NOT_WORN", flags=0x04)            # FSR sensor fault: node reports NOT_WORN
                 self.packet(n)
                 self.compliance()
                 put_back[n] = now + 15
-            elif x < 0.55:
+            elif x < 0.45:
                 n = r.randint(1, 5)
                 if self.nodes[n]["state"] == "WORN":
                     self.nodes[n]["battery"] = max(5, self.nodes[n]["battery"] - r.randint(0, 3))

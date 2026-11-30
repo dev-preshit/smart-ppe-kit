@@ -560,13 +560,19 @@ def audit_log(request):
 
 
 # --- frontend (built React app) -------------------------------------------------------------------------------------
+ASSET_TYPES = {".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".woff": "font/woff",
+               ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon"}
+
+
 def frontend(request, path=""):
     dist = settings.FRONTEND_DIST
     if path.startswith("assets/"):
         f = (dist / path).resolve()
         if dist.resolve() not in f.parents or not f.is_file():
             raise Http404()
-        return FileResponse(open(f, "rb"))
+        # explicit types: on Windows the registry may map .js to text/plain, and browsers refuse such a module script
+        ctype = ASSET_TYPES.get(f.suffix.lower(), "application/octet-stream")
+        return FileResponse(open(f, "rb"), content_type=ctype)
     index = dist / "index.html"
     if not index.is_file():
         return HttpResponse("Frontend not built: cd webapp/frontend && npm install && npm run build", status=503,
