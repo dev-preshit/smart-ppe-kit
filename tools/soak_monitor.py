@@ -38,7 +38,7 @@ def iso_s(t):
     return datetime.datetime.fromisoformat(t).timestamp()
 
 
-def analyze_serial(path):
+def analyze_serial(path, warmup_h=0.0):
     boots, heaps, node_reboots, planned_marks = [], [], {}, []
     first_t = last_t = None
     with open(path, encoding="utf-8", errors="replace") as f:
@@ -74,12 +74,18 @@ def analyze_serial(path):
         planned = any(0 <= t - p <= PLANNED_WINDOW_S for p in planned_marks)
         resets.append({"t_s": round(t - first_t, 1) if first_t else None, "reset_reason": rr, "planned": planned})
     heap = None
-    if heaps:   # NFR-08: the heap low-water mark (esp_get_minimum_free_heap_size) at the first HEAP line vs. the lowest one
-        start = heaps[0][2]
-        mn = min(x[2] for x in heaps)
-        heap = {"start_min_free": start, "min_free": mn, "first_free": heaps[0][1], "lowest_free": min(x[1] for x in heaps),
-                "samples": len(heaps), "drop_pct": round(100.0 * (start - mn) / start, 3)}
-    return {"duration_h": round((last_t - first_t) / 3600.0, 3) if first_t else 0, "hub_resets": resets,
+    # DECISIONS 2026-11-30 Q6 A: the start value is the first HEAP line after the warm-up (0 = the first HEAP line)
+    judged = [x for x in heaps if first_t is not None and x[0] - first_t >= warmup_h * 3600.0]
+    if judged:  # NFR-08: the heap low-water mark (esp_get_minimum_free_heap_size) at the start value vs. the lowest one
+        start = judged[0][2]
+        mn = min(x[2] for x in judged)
+        heap = {"start_min_free": start, "min_free": mn, "first_free": judged[0][1], "lowest_free": min(x[1] for x in judged),
+                "last_free": judged[-1][1], "samples": len(judged), "drop_pct": round(100.0 * (start - mn) / start, 3),
+                "warmup_h": warmup_h, "start_t_s": round(judged[0][0] - first_t, 1)}
+        if warmup_h and heaps:
+            heap["warmup_first_min_free"] = heaps[0][2]
+    judged_h = ((last_t - judged[0][0]) / 3600.0) if judged else 0.0
+    return {"duration_h": round((last_t - first_t) / 3600.0, 3) if first_t else 0, "judged_h": round(judged_h, 3), "hub_resets": resets,
             "node_reboots": node_reboots, "heap": heap}
 
 
@@ -105,9 +111,10 @@ def main(argv=None):
     ap.add_argument("--serial", required=True)
     ap.add_argument("--gateway")
     ap.add_argument("--planned-node-reboots", type=int, default=0, help="node resets done on purpose during the run")
-    ap.add_argument("--hours", type=float, help="required run length (TC-77: 4 in S7, 24 in S9)")
+    ap.add_argument("--hours", type=float, help="required run length (TC-77: 4 in S7, 24 in S9), after the warm-up")
+    ap.add_argument("--warmup-h", type=float, default=0.0, help="hours before the heap start value is taken (TC-77 S7: 1)")
     a = ap.parse_args(argv)
-    rep = analyze_serial(a.serial)
+    rep = analyze_serial(a.serial, a.warmup_h)
     unplanned_hub = [r for r in rep["hub_resets"] if not r["planned"]]
     node_total = sum(rep["node_reboots"].values())
     ok = True
@@ -120,8 +127,8 @@ def main(argv=None):
         ok = False; reasons.append("no HEAP lines")
     elif rep["heap"]["min_free"] < 0.99 * rep["heap"]["start_min_free"]:
         ok = False; reasons.append("minimum free heap fell %.3f %% (> 1 %%)" % rep["heap"]["drop_pct"])
-    if a.hours and rep["duration_h"] < a.hours:
-        ok = False; reasons.append("run %.2f h < %.2f h" % (rep["duration_h"], a.hours))
+    if a.hours and rep["judged_h"] < a.hours - 0.02:          # the last HEAP line can be up to 60 s before the end
+        ok = False; reasons.append("run %.2f h after the warm-up < %.2f h" % (rep["judged_h"], a.hours))
     if a.gateway:
         n, iv = status_intervals(a.gateway)
         rep["hub_status"] = {"count": n, "intervals_s_min": min(iv) if iv else None, "intervals_s_max": max(iv) if iv else None,

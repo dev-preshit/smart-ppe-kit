@@ -655,7 +655,9 @@ def cmd_beacon(a):
     n_pkts = int(a.minutes * 6)
     r = Run(a, a.tc, ["plan: step 1 one packet (5 copies) from each of nodes 1-5, all accepted; step 2 beacon node %d, one "
                       "single-copy packet every 10 s for %g min (%d packets) with Wi-Fi %s; pass: accepted >= 99 %%"
-                      % (a.node, a.minutes, n_pkts, want_wifi)])
+                      % (a.node, a.minutes, n_pkts, want_wifi)]
+          + (["reduced count, deadline: %d packets instead of 360 (DECISIONS 2026-11-30 fast-track cut list)" % n_pkts]
+             if a.minutes < 60 else []))
     try:
         r.open_injector()                                  # 5 copies for step 1
         nodes0, wifi0 = dump_nodes(r)
@@ -718,15 +720,17 @@ def cmd_soak(a):
     import soak_monitor
     import contextlib
     import io
-    r = Run(a, a.tc, ["plan: %g h; injector nodes 1-5 heartbeat every 60 s, WORN/NOT_WORN change every 10 min per node "
-                      "(staggered 2 min); hub HEAP line every 60 s; analyzer soak_monitor --hours %g" % (a.hours, a.hours)])
+    total_h = a.warmup + a.hours
+    r = Run(a, a.tc, ["plan: %g h warm-up + %g h judged; injector nodes 1-5 heartbeat every 60 s, WORN/NOT_WORN change every 10 min "
+                      "per node (staggered 2 min); hub HEAP line every 60 s; analyzer soak_monitor --hours %g --warmup-h %g (heap start "
+                      "value after the warm-up, DECISIONS 2026-11-30 Q6 A)" % (a.warmup, a.hours, a.hours, a.warmup)])
     try:
         r.open_injector()
         r.fresh_boot()
         ctr = {n: c + 1000 for n, c in r.dump_counters().items()}
         state = {n: 1 for n in range(1, 6)}
         t0 = time.time()
-        end = t0 + a.hours * 3600.0
+        end = t0 + total_h * 3600.0
         minute = 0
         while time.time() < end:
             for n in range(1, 6):
@@ -737,13 +741,13 @@ def cmd_soak(a):
                 r.send(n, ctr[n], state[n], FLAG_EV if change else FLAG_HB)
             minute += 1
             if minute % 30 == 0:
-                r.note("STEP soak progress: %d min of %d" % (minute, int(a.hours * 60)))
+                r.note("STEP soak progress: %d min of %d" % (minute, int(total_h * 60)))
             while time.time() < t0 + minute * 60.0 and time.time() < end:
                 time.sleep(0.5)
         r.wait_empty(60)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            rc = soak_monitor.main(["--serial", r.path, "--gateway", r.gw_path, "--hours", str(a.hours)])
+            rc = soak_monitor.main(["--serial", r.path, "--gateway", r.gw_path, "--hours", str(a.hours), "--warmup-h", str(a.warmup)])
         for ln in buf.getvalue().splitlines():
             r.note("ANALYZE " + ln)
         last = buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else "no analyzer output"
@@ -983,7 +987,7 @@ def cmd_tc72(a):
     """TC-72 re-run step 4: processing time with Wi-Fi active (uplink posting while packets are injected)."""
     import inject
     r = Run(a, "TC-72", ["plan: fresh boot; 1000 valid packets (nodes 1-5) via the hub inject hook at ~30/s while the uplink "
-                         "posts (Wi-Fi connected); then a burst of 25 (5 nodes x 5 copies) written in one go; pass: proc max <= "
+                         "posts (Wi-Fi connected); then a burst of 25 (5 nodes x 5 copies), hook lines 5 ms apart; pass: proc max <= "
                          "10 ms, over_10ms 0, queue_full 0, burst 25/25 processed (accepted +1, dup +4 per node), UPL ok lines seen"])
     try:
         r.fresh_boot()
@@ -1002,8 +1006,10 @@ def cmd_tc72(a):
         for n in range(1, 6):
             ctr[n] += 1
             burst += [inject.signed(n, ctr[n], 1)] * 5
-        r.note("STEP burst of 25 in one write")
-        r.cap.ser.write("".join("inject %s\n" % p.hex() for p in burst).encode())
+        r.note("STEP burst of 25, hook lines paced 5 ms apart (DECISIONS 2026-11-30 Q3 A: one write overflowed the hub serial RX)")
+        for p in burst:
+            r.cap.ser.write(("inject %s\n" % p.hex()).encode())
+            time.sleep(0.005)
         time.sleep(3.0)
         s2 = snap(r)
         d = inject.diff(s1, s2)
@@ -1061,7 +1067,8 @@ def main(argv=None):
     p.set_defaults(fn=cmd_beacon)
     p = sub.add_parser("soak")
     p.add_argument("--tc", default="TC-77"); p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
-    p.add_argument("--hours", type=float, default=4.0)
+    p.add_argument("--hours", type=float, default=4.0, help="judged hours after the warm-up")
+    p.add_argument("--warmup", type=float, default=1.0, help="hours before the heap start value (Q6 A: 1)")
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_soak)
     p = sub.add_parser("rerun")
