@@ -3,7 +3,6 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include "esp_timer.h"
-#include "esp_coexist.h"
 #include "freertos/message_buffer.h"
 
 static HubUplinkQueue g_q;
@@ -146,11 +145,6 @@ static void uplink_task(void*) {
   HubUplinkSender snd;
   WiFi.persistent(false);                 // the credentials live in our NVS namespace only
   WiFi.mode(WIFI_STA);                    // FR-45: station only, never an AP
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-  const esp_err_t cx = esp_coex_preference_set(ESP_COEX_PREFER_BT);   // BUG-010: the BLE scan gets more radio time (FR-20)
-#pragma GCC diagnostic pop
-  Serial.printf("COEX prefer=BT err=%d\n", (int)cx);
   WiFi.setAutoReconnect(false);           // W-04..W-06 are ours
   const bool creds = g_cfg.ssid[0] && g_cfg.has_gw;
   HubWifiAction act = wifi.start(creds, now_ms());

@@ -638,9 +638,10 @@ def dump_nodes(r):
     nodes, wifi = {}, None
     time.sleep(0.3)                                        # the UPLINK line follows DUMP end
     for ln in r.cap.lines[m:]:
-        mm = re.search(r"^DUMP node=(\d) .*last_counter=(\d+) .*accepted=(\d+)", ln)
+        mm = re.search(r"^DUMP node=(\d) .*last_counter=(\d+) .*accepted=(\d+)(?: dup=(\d+))?", ln)
         if mm:
-            nodes[int(mm.group(1))] = {"last_counter": int(mm.group(2)), "accepted": int(mm.group(3))}
+            nodes[int(mm.group(1))] = {"last_counter": int(mm.group(2)), "accepted": int(mm.group(3)),
+                                       "dup": int(mm.group(4) or 0)}
         mw = re.search(r"^UPLINK .*\bwifi=(\w+)", ln)
         if mw:
             wifi = mw.group(1)
@@ -653,9 +654,16 @@ def cmd_beacon(a):
     import inject
     want_wifi = a.wifi
     n_pkts = int(a.minutes * 6)
-    r = Run(a, a.tc, ["plan: step 1 one packet (5 copies) from each of nodes 1-5, all accepted; step 2 beacon node %d, one "
-                      "single-copy packet every 10 s for %g min (%d packets) with Wi-Fi %s; pass: accepted >= 99 %%"
-                      % (a.node, a.minutes, n_pkts, want_wifi)]
+    ev = a.copies > 1
+    plan = ("plan: step 1 one packet (5 copies) from each of nodes 1-5, all accepted; step 2 beacon node %d, one "
+            "single-copy packet every 10 s for %g min (%d packets) with Wi-Fi %s; pass: accepted >= 99 %%"
+            % (a.node, a.minutes, n_pkts, want_wifi))
+    if ev:
+        plan = ("plan: step 1 one packet (5 copies) from each of nodes 1-5, all accepted; step 2 node %d, one scripted event of %d "
+                "copies %d ms apart every 10 s for %g min (%d events) with Wi-Fi %s; pass (owner deviation, DECISIONS 2026-11-30 "
+                "S7 report 3): events with >= 1 copy accepted >= %g %% AND copies received (accepted + dup) >= %g %%"
+                % (a.node, a.copies, a.spacing, a.minutes, n_pkts, want_wifi, a.event_pass, a.copy_pass))
+    r = Run(a, a.tc, [plan]
           + (["reduced count, deadline: %d packets instead of 360 (DECISIONS 2026-11-30 fast-track cut list)" % n_pkts]
              if a.minutes < 60 else []))
     try:
@@ -675,10 +683,11 @@ def cmd_beacon(a):
         ok1 = got == [1, 2, 3, 4, 5]
         r.note("CHECK step 1: accepted from nodes %s (want 1-5): %s" % (got, "ok" if ok1 else "FAIL"))
         r.inj.s.close()
-        r.inj = inject.InjectorLink(a.inj, copies=1, spacing_ms=500)
+        r.inj = inject.InjectorLink(a.inj, copies=a.copies, spacing_ms=a.spacing)
         acc0 = nodes1[a.node]["accepted"]
+        dup0 = nodes1[a.node].get("dup", 0)
         m0 = r.mark()
-        r.note("STEP 2 beacon: node %d, %d single-copy packets, 10 s apart" % (a.node, n_pkts))
+        r.note("STEP 2 beacon: node %d, %d %s, 10 s apart" % (a.node, n_pkts, "events of %d copies" % a.copies if ev else "single-copy packets"))
         t0, sent, unconfirmed = time.time(), 0, 0
         for i in range(n_pkts):
             while time.time() < t0 + i * 10.0:
@@ -694,6 +703,7 @@ def cmd_beacon(a):
         time.sleep(3.0)
         nodes2, wifi2 = dump_nodes(r)
         acc = nodes2[a.node]["accepted"] - acc0
+        copies_rx = acc + nodes2[a.node].get("dup", 0) - dup0
         wifi_lines = sum(1 for ln in r.cap.lines[m0:] if re.search(r"^WIFI attempt failed", ln))
         ok_wifi2 = {"connected": wifi2 == "CONNECTED", "off": wifi2 == "DISABLED" and wifi_lines == 0}.get(
             want_wifi, wifi2 not in ("CONNECTED", "DISABLED") and wifi_lines > 0)
@@ -702,6 +712,23 @@ def cmd_beacon(a):
                "during the beacon %d" % (a.node, sent, unconfirmed, acc, n_pkts, pct, wifi2, wifi_lines))
         r.note("CHECK Wi-Fi %s for the whole beacon (end state %s, %d failed attempts): %s" % (want_wifi, wifi2, wifi_lines,
                                                                                             "ok" if ok_wifi2 else "FAIL"))
+        if ev:
+            n_copies = n_pkts * a.copies
+            cpct = 100.0 * copies_rx / n_copies
+            r.note("RESULT copies node=%d received=%d of %d = %.2f %% (accepted %d + dup %d)" % (a.node, copies_rx, n_copies, cpct, acc,
+                                                                                            copies_rx - acc))
+            ok_e = unconfirmed == 0 and pct >= a.event_pass
+            ok_c = cpct >= a.copy_pass
+            r.note("CHECK step 2 event level: %d of %d events = %.2f %% >= %g %% with every send confirmed: %s"
+                   % (acc, n_pkts, pct, a.event_pass, "ok" if ok_e else "FAIL"))
+            r.note("CHECK step 2 single packet: %d of %d copies = %.2f %% >= %g %%: %s" % (copies_rx, n_copies, cpct, a.copy_pass,
+                                                                                       "ok" if ok_c else "FAIL"))
+            if unconfirmed:
+                return r.close("BLOCKED", "%d sends not confirmed by the injector (setup)" % unconfirmed)
+            ok = ok1 and ok_e and ok_c and ok_wifi2
+            return r.close("PASS" if ok else "FAIL", "events %d/%d = %.2f %% (>= %g %%), copies %d/%d = %.2f %% (>= %g %%), nodes 1-5 %s, "
+                           "Wi-Fi %s" % (acc, n_pkts, pct, a.event_pass, copies_rx, n_copies, cpct, a.copy_pass,
+                                         "ok" if ok1 else "MISSING", want_wifi))
         ok2 = unconfirmed == 0 and pct >= 99.0
         r.note("CHECK step 2: %.2f %% >= 99 %% with every send confirmed by the injector: %s" % (pct, "ok" if ok2 else "FAIL"))
         if unconfirmed:
@@ -1063,6 +1090,9 @@ def main(argv=None):
     p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
     p.add_argument("--wifi", choices=("connected", "failing", "off"), required=True, help="off: hub without Wi-Fi settings (uplink DISABLED)")
     p.add_argument("--node", type=int, default=3); p.add_argument("--minutes", type=float, default=60.0)
+    p.add_argument("--copies", type=int, default=1, help="5 = scripted events (DECISIONS 2026-11-30 S7 report 3)")
+    p.add_argument("--spacing", type=int, default=500, help="ms between copies")
+    p.add_argument("--event-pass", type=float, default=99.0); p.add_argument("--copy-pass", type=float, default=94.0)
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_beacon)
     p = sub.add_parser("soak")
