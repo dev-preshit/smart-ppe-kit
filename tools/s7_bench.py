@@ -838,6 +838,53 @@ def cmd_tc71(a):
             ncap.close()
 
 
+def cmd_tc51(a):
+    """TC-51 row from the TC-50 log analysis (DECISIONS 2026-11-30 S7 report 2 Q5 A): step 1 = the host serializer tests
+    tagged TC-51 (test/host binary output given with --host-out), steps 2-3 = s7_check tc51 (schema of every stored
+    message, hub_seq gap-free per epoch) on the gateway file of a TC-50 evidence run. No board is used."""
+    import s7_check
+    import contextlib
+    import io
+    repo = os.path.dirname(HERE)
+    src = os.path.join(repo, "test_logs", "S7", a.from_log + ".gw.jsonl")
+    if not os.path.exists(src):
+        sys.exit("ERROR: no gateway file %s" % src)
+    path = logger.log_path("TC-51", sprint="S7")
+    if os.path.exists(path):
+        sys.exit("ERROR: %s already exists" % path)
+    if subprocess.run(["git", "diff", "--quiet", "HEAD"], cwd=repo).returncode != 0:
+        sys.exit("ERROR: tracked files are modified: commit before an evidence run (HEAD sha names the log)")
+    host = [ln.rstrip() for ln in open(a.host_out, encoding="utf-8", errors="replace") if "\tTC-51\t" in ln or ln.startswith("SUMMARY")]
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        for h in ["tc=TC-51", "sha=%s" % logger.git_sha7(), "date=%s" % logger.now_iso(),
+                  "tool=s7_bench.py tc51 (no board: host tests + analysis of %s)" % a.from_log, "mode=evidence",
+                  "method: DECISIONS 2026-11-30 S7 report 2 Q5 A (TC-51 row from the TC-50 log analysis)",
+                  "gateway_log=%s.gw.jsonl" % a.from_log]:
+            f.write("# %s\n" % h)
+    tests = [ln for ln in host if ln.startswith("TEST")]
+    ok1 = bool(tests) and all("\tPASS" in ln for ln in tests) and any(re.search(r"\bfailed=0\b", ln) for ln in host
+                                                                       if ln.startswith("SUMMARY"))
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = s7_check.main(["tc51", "--gateway", src])
+    out = buf.getvalue().strip().splitlines()
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        def note(s):
+            f.write("%s | %s\n" % (logger.now_iso(), s))
+        for ln in host:
+            note("HOST " + ln)
+        note("CHECK step 1 host serializer tests TC-51 (every msg_type): %s" % ("ok" if ok1 else "FAIL"))
+        for ln in out:
+            note("ANALYZE " + ln)
+        ok2 = rc == 0
+        note("CHECK steps 2-3 on %s (schema of every stored message, hub_seq gap-free per epoch): %s" % (a.from_log, "ok" if ok2 else "FAIL"))
+        v = "PASS" if ok1 and ok2 else "FAIL"
+        note("VERDICT %s TC-51: host serializer %s, %s" % (v, "ok" if ok1 else "FAIL", out[-1] if out else "no analyzer output"))
+    print("log: %s" % path)
+    print("VERDICT %s" % v)
+    return 0 if v == "PASS" else 1
+
+
 def cmd_soak(a):
     """TC-77 (S7: 4 h preliminary, S9: 24 h): the rig running normally. Nodes 1-5 by the injector, one heartbeat each per
     minute and a state change every 10 min per node (staggered), gateway stub storing everything, Wi-Fi connected.
@@ -1194,6 +1241,10 @@ def main(argv=None):
     p.add_argument("--event-pass", type=float, default=99.0); p.add_argument("--copy-pass", type=float, default=94.0)
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_beacon)
+    p = sub.add_parser("tc51")
+    p.add_argument("--from-log", required=True, help="TC-50 evidence log name, e.g. TC-50_7992814")
+    p.add_argument("--host-out", required=True, help="output of test/host ppe_host_tests.exe")
+    p.set_defaults(fn=cmd_tc51)
     p = sub.add_parser("tc71")
     p.add_argument("--tc", default="TC-71"); p.add_argument("--hub", required=True); p.add_argument("--node-port", required=True)
     p.add_argument("--node", type=int, default=1); p.add_argument("--events", type=int, default=100)
