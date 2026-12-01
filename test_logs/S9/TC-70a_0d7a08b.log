@@ -1,0 +1,106 @@
+# tc=TC-70a
+# sha=0d7a08b
+# date=2026-12-02T02:29:16.951
+# tool=s7_bench.py (capture through tools/logger.py, gateway stub in process)
+# mode=evidence
+# equipment: EQ-09 = this PC (gateway stub in the driver process); EQ-06 = spare ESP32-C3 with tools/injector; hub reset by the USB RTS line (A-37)
+# fw_check=ok hub=2d8c0057 common=f17ef75b
+# gateway_log=TC-70a_0d7a08b.gw.jsonl
+# stub_port=8080 token=checked schema=on
+# plan: TC-70 boot (FSR) node COM4 (node 1, foot hook build, real sleep, grace 25 s, settle 0 ms), 5 remove trials by hand; remove time = PC prompt REMOVE NOW (recorder SYNC at the prompt); motor ON = first rising edge on recorder ch0 (COM8 GPIO 4 <- hub GPIO 5); limit GRACE_S + SETTLE_MS + 3 s = 28 s (NFR-01)
+# method: DECISIONS 2026-12-01 S9 report 1 Q1 B (no logic analyzer on the contact input; owner removes after the prompt, measured >= real latency, reaction error about 1 s not measured)
+# reduced count, deadline: 5 trials per node type instead of 30 (DECISIONS 2026-11-30 fast-track cut list)
+# setup: hub hook 'set heartbeat 3600' so the empty slots 2-5 do not go OFFLINE and hold the alert (report 1 P1)
+# node: FW common=f17ef75b node=9a582e01 dirty=0 type=0 hooks=1
+2026-12-02T02:29:16.953 | STEP reset the hub by the USB RTS line
+2026-12-02T02:29:17.185 | ESP-ROM:esp32s3-20210327
+2026-12-02T02:29:17.185 | Build:Mar 27 2021
+2026-12-02T02:29:17.185 | rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-02T02:29:17.185 | SPIWP:0xee
+2026-12-02T02:29:17.185 | mode:DIO, clock div:1
+2026-12-02T02:29:17.185 | load:0x3fce2820,len:0x10cc
+2026-12-02T02:29:17.185 | load:0x403c8700,len:0xc2c
+2026-12-02T02:29:17.185 | load:0x403cb700,len:0x30b0
+2026-12-02T02:29:17.185 | entry 0x403c88b8
+2026-12-02T02:29:17.678 | 
+2026-12-02T02:29:17.678 | HUB boot (S3 receive path)
+2026-12-02T02:29:17.678 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-12-02T02:29:17.678 | BOOT reset_reason=1
+2026-12-02T02:29:17.678 | BOOT registry_ok=1 accept_enabled=1 vest=0x01
+2026-12-02T02:29:17.678 | BOOT node 1 last_counter=2731 state=UNKNOWN
+2026-12-02T02:29:17.678 | BOOT node 2 last_counter=9556 state=UNKNOWN
+2026-12-02T02:29:17.751 | BOOT node 3 last_counter=8388 state=UNKNOWN
+2026-12-02T02:29:17.751 | BOOT node 4 last_counter=8389 state=UNKNOWN
+2026-12-02T02:29:17.751 | BOOT node 5 last_counter=8390 state=UNKNOWN
+2026-12-02T02:29:17.751 | MSG msg_type=HUB_BOOT vest_id=1 reset_reason=1 fw=s5-hub-logic t_ms=383 hub_seq=0
+2026-12-02T02:29:17.751 | BOOT scan started=1 interval=100 ms window=100 ms
+2026-12-02T02:29:17.751 | HUB running=1
+2026-12-02T02:29:17.860 | UPLINK start wifi=on ssid=<ssid> gw=192.168.29.208:8080 token=set t_ms=445
+2026-12-02T02:29:17.860 | WIFI connecting t_ms=447
+2026-12-02T02:29:19.381 | WIFI connected ip=192.168.29.40 rssi=-62 t_ms=1968
+2026-12-02T02:29:20.032 | STEP boot epoch 1 at the gateway
+2026-12-02T02:29:20.032 | TX set heartbeat 3600
+2026-12-02T02:29:20.170 | PPE_HOOK set heartbeat 3600 ok heartbeat_s=3600 margin_s=60 offline_timeout_s=7260 t_ms=2744
+2026-12-02T02:29:20.170 | UPL ok seq=0 type=HUB_BOOT code=200 took_ms=790 fill=0 t_ms=2758
+2026-12-02T02:29:20.533 | TX dump
+2026-12-02T02:29:20.558 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-12-02T02:29:20.558 | DUMP begin t_ms=3235
+2026-12-02T02:29:20.558 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=3600 margin_s=60 offline_timeout_s=7260 msg_pending=0 msg_dropped=0
+2026-12-02T02:29:20.580 | DUMP global rx_total=14 drop_len=14 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-12-02T02:29:20.580 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=14 (=rx_total+queue_full)
+2026-12-02T02:29:20.602 | DUMP node=1 state=UNKNOWN last_counter=2731 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-12-02T02:29:20.602 | DUMP node=2 state=UNKNOWN last_counter=9556 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-12-02T02:29:20.624 | DUMP node=3 state=UNKNOWN last_counter=8388 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-12-02T02:29:20.624 | DUMP node=4 state=UNKNOWN last_counter=8389 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-12-02T02:29:20.647 | DUMP node=5 state=UNKNOWN last_counter=8390 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-12-02T02:29:20.647 | DUMP persist pending=0 writes=0 write_fails=0 dropped=0 last_us=0 max_us=0 avg_us=0
+2026-12-02T02:29:20.647 | DUMP proc count=14 last_us=91 max_us=153 avg_us=96 over_10ms=0
+2026-12-02T02:29:20.647 | DUMP scan restarts=0 consecutive_fails=0
+2026-12-02T02:29:20.647 | DUMP end
+2026-12-02T02:29:20.684 | CHECK hub offline_timeout_s=7260 (>= 7200): ok
+2026-12-02T02:29:20.764 | UPLINK fill=0 head_seq=0 next_seq=1 dropped=0 superseded=0 in_flight=0 wifi=CONNECTED retry_backoff_ms=1000 posts=1 post_fails=0 t_ms=3336
+2026-12-02T02:29:23.270 | CHECK motor quiet after the hub boot (all slots UNKNOWN): 0 ON edges: ok
+2026-12-02T02:29:23.271 | TX inject 14ffffff600102005a3c290000d9cdb95cf74b3e89
+2026-12-02T02:29:23.301 | ACC t_ms=5978 t_us=5978525 node=2 ctr=10556 state=0 batt=90 flags=0x60 missed=999 prev=UNKNOWN now=NOT_WORN
+2026-12-02T02:29:23.301 | MSG msg_type=PACKET vest_id=1 node_id=2 state=NOT_WORN pkt_type=EVENT battery=90 flags=96 counter=10556 t_ms=5978 hub_seq=1
+2026-12-02T02:29:23.409 | PPE_HOOK inject len=21 queued
+2026-12-02T02:29:23.847 | UPL ok seq=1 type=PACKET code=200 took_ms=460 fill=0 t_ms=6439
+2026-12-02T02:29:26.271 | TX inject 14ffffff600102015a3d29000044108c30af7ffdd9
+2026-12-02T02:29:26.386 | ACC t_ms=8982 t_us=8982517 node=2 ctr=10557 state=1 batt=90 flags=0x60 missed=0 prev=NOT_WORN now=WORN
+2026-12-02T02:29:26.386 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=10557 t_ms=8982 hub_seq=2
+2026-12-02T02:29:26.386 | PPE_HOOK inject len=21 queued
+2026-12-02T02:29:26.423 | CHECK wire: injected node 2 NOT_WORN accepted=True, 3 motor ON edges on recorder ch0 in 3 s (want >= 2); node 2 WORN accepted=True: ok
+2026-12-02T02:29:26.423 | PROMPT SETUP OK. TC-70 BOOT (FSR): 5 trials start now. Watch this window.
+2026-12-02T02:29:26.501 | UPL ok seq=2 type=PACKET code=200 took_ms=82 fill=0 t_ms=9080
+2026-12-02T02:29:29.676 | PROMPT TRIAL 1 of 5: PUT ON now (phone or book ON the FSR pad) and keep it on
+2026-12-02T02:29:58.685 | ACC t_ms=41290 t_us=41290615 node=1 ctr=2732 state=1 batt=255 flags=0x60 missed=0 prev=UNKNOWN now=WORN
+2026-12-02T02:29:58.685 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=255 flags=96 counter=2732 t_ms=41290 hub_seq=3
+2026-12-02T02:29:58.691 | STEP trial 1: hub accepted WORN
+2026-12-02T02:29:58.793 | UPL ok seq=3 type=PACKET code=200 took_ms=80 fill=0 t_ms=41380
+2026-12-02T02:30:01.702 | STEP trial 1: motor off for 3 s
+2026-12-02T02:30:12.704 | PROMPT TRIAL 1 of 5: REMOVE NOW (LIFT it off the pad)
+2026-12-02T02:30:18.794 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=61383 hub_seq=4
+2026-12-02T02:30:18.794 | HEAP free=97592 min=87388 t_ms=61383
+2026-12-02T02:30:19.140 | UPL ok seq=4 type=HUB_STATUS code=200 took_ms=325 fill=0 t_ms=61724
+2026-12-02T02:30:38.965 | ACC t_ms=81531 t_us=81531435 node=1 ctr=2733 state=0 batt=255 flags=0x60 missed=0 prev=WORN now=NOT_WORN
+2026-12-02T02:30:38.965 | MSG msg_type=PACKET vest_id=1 node_id=1 state=NOT_WORN pkt_type=EVENT battery=255 flags=96 counter=2733 t_ms=81531 hub_seq=5
+2026-12-02T02:30:38.981 | TRIAL 1 latency_s=26.124 (sync_us=4018774012) hub NOT_WORN ACC seen: ok
+2026-12-02T02:30:38.982 | PROMPT TRIAL 2 of 5: PUT ON now (phone or book ON the FSR pad) and keep it on
+2026-12-02T02:30:39.138 | UPL ok seq=5 type=PACKET code=200 took_ms=189 fill=0 t_ms=81733
+2026-12-02T02:31:18.795 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=121383 hub_seq=6
+2026-12-02T02:31:18.795 | HEAP free=97624 min=87388 t_ms=121383
+2026-12-02T02:31:18.921 | UPL ok seq=6 type=HUB_STATUS code=200 took_ms=118 fill=0 t_ms=121510
+2026-12-02T02:31:19.439 | ACC t_ms=122013 t_us=122013958 node=1 ctr=2734 state=1 batt=255 flags=0x60 missed=0 prev=NOT_WORN now=WORN
+2026-12-02T02:31:19.439 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=255 flags=96 counter=2734 t_ms=122013 hub_seq=7
+2026-12-02T02:31:19.474 | STEP trial 2: hub accepted WORN
+2026-12-02T02:31:19.660 | UPL ok seq=7 type=PACKET code=200 took_ms=223 fill=0 t_ms=122253
+2026-12-02T02:31:22.486 | STEP trial 2: motor off for 3 s
+2026-12-02T02:31:33.489 | PROMPT TRIAL 2 of 5: REMOVE NOW (LIFT it off the pad)
+2026-12-02T02:32:16.939 | TRIAL 2 latency_s=none (sync_us=4099560009) hub NOT_WORN ACC NOT seen: OVER LIMIT
+2026-12-02T02:32:16.939 | PROMPT TRIAL 3 of 5: PUT ON now (phone or book ON the FSR pad) and keep it on
+2026-12-02T02:32:18.791 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=181383 hub_seq=8
+2026-12-02T02:32:18.791 | HEAP free=97624 min=87388 t_ms=181383
+2026-12-02T02:32:18.964 | UPL ok seq=8 type=HUB_STATUS code=200 took_ms=164 fill=0 t_ms=181557
+2026-12-02T02:33:17.471 | PROMPT STOPPED: trial 3: no WORN packet of node 1 within 60 s after PUT ON. Tell Claude.
+2026-12-02T02:33:18.236 | RESULT tc70 type=foot partial latencies_s=[26.12, none]
+2026-12-02T02:33:18.267 | VERDICT FAIL trial 3: no WORN packet of node 1 within 60 s after PUT ON
