@@ -72,3 +72,5 @@ firmware/hub/wifi_secrets.h
 !test_logs/S6/*.log
 # S7 bench evidence is committed (S7_STATUS next step 4, as S5/S6)
 !test_logs/S7/*.log
+# S9 bench evidence is committed (as S5/S6/S7)
+!test_logs/S9/*.log
