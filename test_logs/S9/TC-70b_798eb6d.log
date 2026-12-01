@@ -1,0 +1,160 @@
+# tc=TC-70b
+# sha=798eb6d
+# date=2026-12-02T03:14:25.633
+# tool=s7_bench.py (capture through tools/logger.py, gateway stub in process)
+# mode=evidence
+# equipment: EQ-09 = this PC (gateway stub in the driver process); EQ-06 = spare ESP32-C3 with tools/injector; hub reset by the USB RTS line (A-37)
+# fw_check=ok hub=2d8c0057 common=f17ef75b
+# gateway_log=TC-70b_798eb6d.gw.jsonl
+# stub_port=8080 token=checked schema=on
+# plan: TC-70 glove node COM9 (node 1, glove hook build, real sleep, grace 25 s, settle 0 ms), 5 remove trials by hand; remove time = PC prompt REMOVE NOW (recorder SYNC at the prompt); motor ON = first rising edge on recorder ch0 (COM8 GPIO 4 <- hub GPIO 5); limit GRACE_S + SETTLE_MS + 3 s = 28 s (NFR-01)
+# method: DECISIONS 2026-12-01 S9 report 1 Q1 B (no logic analyzer on the contact input; owner removes after the prompt, measured >= real latency, reaction error about 1 s not measured)
+# reduced count, deadline: 5 trials per node type instead of 30 (DECISIONS 2026-11-30 fast-track cut list)
+# setup: hub hook 'set heartbeat 3600' so the empty slots 2-5 do not go OFFLINE and hold the alert (report 1 P1)
+# node: FW common=f17ef75b node=9a582e01 dirty=0 type=1 hooks=1
+2026-12-02T03:14:25.635 | STEP reset the hub by the USB RTS line
+2026-12-02T03:14:25.867 | ESP-ROM:esp32s3-20210327
+2026-12-02T03:14:25.867 | Build:Mar 27 2021
+2026-12-02T03:14:25.868 | rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-02T03:14:25.868 | SPIWP:0xee
+2026-12-02T03:14:25.868 | mode:DIO, clock div:1
+2026-12-02T03:14:25.868 | load:0x3fce2820,len:0x10cc
+2026-12-02T03:14:25.868 | load:0x403c8700,len:0xc2c
+2026-12-02T03:14:25.868 | load:0x403cb700,len:0x30b0
+2026-12-02T03:14:25.868 | entry 0x403c88b8
+2026-12-02T03:14:26.383 | ESP-ROM:esp32s3-20210327
+2026-12-02T03:14:26.383 | Build:Mar 27 2021
+2026-12-02T03:14:26.383 | rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-02T03:14:26.383 | SPIWP:0xee
+2026-12-02T03:14:26.383 | mode:DIO, clock div:1
+2026-12-02T03:14:26.383 | load:0x3fce2820,len:0x10cc
+2026-12-02T03:14:26.383 | load:0x403c8700,len:0xc2c
+2026-12-02T03:14:26.383 | load:0x403cb700,len:0x30b0
+2026-12-02T03:14:26.383 | entry 0x403c88b8
+2026-12-02T03:14:26.873 | 
+2026-12-02T03:14:26.873 | HUB boot (S3 receive path)
+2026-12-02T03:14:26.873 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-12-02T03:14:26.873 | BOOT reset_reason=1
+2026-12-02T03:14:26.873 | BOOT registry_ok=1 accept_enabled=1 vest=0x01
+2026-12-02T03:14:26.873 | BOOT node 1 last_counter=18307 state=UNKNOWN
+2026-12-02T03:14:26.873 | BOOT node 2 last_counter=10557 state=UNKNOWN
+2026-12-02T03:14:26.968 | BOOT node 3 last_counter=8388 state=UNKNOWN
+2026-12-02T03:14:26.969 | BOOT node 4 last_counter=8389 state=UNKNOWN
+2026-12-02T03:14:26.969 | BOOT node 5 last_counter=8390 state=UNKNOWN
+2026-12-02T03:14:26.969 | MSG msg_type=HUB_BOOT vest_id=1 reset_reason=1 fw=s5-hub-logic t_ms=383 hub_seq=0
+2026-12-02T03:14:26.969 | BOOT scan started=1 interval=100 ms window=100 ms
+2026-12-02T03:14:26.969 | HUB running=1
+2026-12-02T03:14:27.101 | UPLINK start wifi=on ssid=<ssid> gw=192.168.29.208:8080 token=set t_ms=484
+2026-12-02T03:14:27.101 | WIFI connecting t_ms=486
+2026-12-02T03:14:28.602 | WIFI connected ip=192.168.29.40 rssi=-61 t_ms=1987
+2026-12-02T03:14:28.774 | UPL ok seq=0 type=HUB_BOOT code=200 took_ms=178 fill=0 t_ms=2165
+2026-12-02T03:14:28.815 | STEP boot epoch 1 at the gateway
+2026-12-02T03:14:28.815 | TX set heartbeat 3600
+2026-12-02T03:14:28.945 | PPE_HOOK set heartbeat 3600 ok heartbeat_s=3600 margin_s=60 offline_timeout_s=7260 t_ms=2332
+2026-12-02T03:14:29.316 | TX dump
+2026-12-02T03:14:29.341 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-12-02T03:14:29.341 | DUMP begin t_ms=2823
+2026-12-02T03:14:29.341 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=3600 margin_s=60 offline_timeout_s=7260 msg_pending=0 msg_dropped=0
+2026-12-02T03:14:29.363 | DUMP global rx_total=8 drop_len=8 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-12-02T03:14:29.363 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=8 (=rx_total+queue_full)
+2026-12-02T03:14:29.385 | DUMP node=1 state=UNKNOWN last_counter=18307 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-12-02T03:14:29.385 | DUMP node=2 state=UNKNOWN last_counter=10557 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-12-02T03:14:29.407 | DUMP node=3 state=UNKNOWN last_counter=8388 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-12-02T03:14:29.407 | DUMP node=4 state=UNKNOWN last_counter=8389 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-12-02T03:14:29.430 | DUMP node=5 state=UNKNOWN last_counter=8390 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-12-02T03:14:29.430 | DUMP persist pending=0 writes=0 write_fails=0 dropped=0 last_us=0 max_us=0 avg_us=0
+2026-12-02T03:14:29.430 | DUMP proc count=8 last_us=27 max_us=97 avg_us=77 over_10ms=0
+2026-12-02T03:14:29.430 | DUMP scan restarts=0 consecutive_fails=0
+2026-12-02T03:14:29.430 | DUMP end
+2026-12-02T03:14:29.467 | CHECK hub offline_timeout_s=7260 (>= 7200): ok
+2026-12-02T03:14:29.553 | UPLINK fill=0 head_seq=0 next_seq=1 dropped=0 superseded=0 in_flight=0 wifi=CONNECTED retry_backoff_ms=1000 posts=1 post_fails=0 t_ms=2924
+2026-12-02T03:14:32.053 | CHECK motor quiet after the hub boot (all slots UNKNOWN): 0 ON edges: ok
+2026-12-02T03:14:32.054 | TX inject 14ffffff600102005a252d0000ceb104829055e4b8
+2026-12-02T03:14:32.085 | ACC t_ms=5567 t_us=5567518 node=2 ctr=11557 state=0 batt=90 flags=0x60 missed=999 prev=UNKNOWN now=NOT_WORN
+2026-12-02T03:14:32.085 | PPE_HOOK inject len=21 queued
+2026-12-02T03:14:32.191 | MSG msg_type=PACKET vest_id=1 node_id=2 state=NOT_WORN pkt_type=EVENT battery=90 flags=96 counter=11557 t_ms=5567 hub_seq=1
+2026-12-02T03:14:32.488 | UPL ok seq=1 type=PACKET code=200 took_ms=297 fill=0 t_ms=5882
+2026-12-02T03:14:35.054 | TX inject 14ffffff600102015a262d00008f9fe76d53718ef4
+2026-12-02T03:14:35.204 | ACC t_ms=8571 t_us=8571514 node=2 ctr=11558 state=1 batt=90 flags=0x60 missed=0 prev=NOT_WORN now=WORN
+2026-12-02T03:14:35.204 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=11558 t_ms=8571 hub_seq=2
+2026-12-02T03:14:35.204 | PPE_HOOK inject len=21 queued
+2026-12-02T03:14:35.206 | CHECK wire: injected node 2 NOT_WORN accepted=True, 3 motor ON edges on recorder ch0 in 3 s (want >= 2); node 2 WORN accepted=True: ok
+2026-12-02T03:14:35.206 | PROMPT SETUP OK. TC-70 GLOVE: 5 trials start now. Watch this window.
+2026-12-02T03:14:35.362 | UPL ok seq=2 type=PACKET code=200 took_ms=177 fill=0 t_ms=8759
+2026-12-02T03:14:38.458 | PROMPT TRIAL 1 of 5: PUT ON now (magnet ON the hall sensor) and keep it on
+2026-12-02T03:15:04.680 | ACC t_ms=38058 t_us=38058911 node=1 ctr=18308 state=1 batt=255 flags=0x60 missed=0 prev=UNKNOWN now=WORN
+2026-12-02T03:15:04.680 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=255 flags=96 counter=18308 t_ms=38058 hub_seq=3
+2026-12-02T03:15:04.708 | STEP trial 1: hub accepted WORN
+2026-12-02T03:15:04.915 | UPL ok seq=3 type=PACKET code=200 took_ms=231 fill=0 t_ms=38309
+2026-12-02T03:15:07.721 | STEP trial 1: motor off for 3 s
+2026-12-02T03:15:18.723 | PROMPT TRIAL 1 of 5: REMOVE NOW (TAKE the magnet away)
+2026-12-02T03:15:27.994 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=61383 hub_seq=4
+2026-12-02T03:15:27.994 | HEAP free=97572 min=83200 t_ms=61383
+2026-12-02T03:15:28.166 | UPL ok seq=4 type=HUB_STATUS code=200 took_ms=161 fill=0 t_ms=61550
+2026-12-02T03:15:44.101 | ACC t_ms=77484 t_us=77484408 node=1 ctr=18309 state=0 batt=255 flags=0x60 missed=0 prev=WORN now=NOT_WORN
+2026-12-02T03:15:44.101 | MSG msg_type=PACKET vest_id=1 node_id=1 state=NOT_WORN pkt_type=EVENT battery=255 flags=96 counter=18309 t_ms=77484 hub_seq=5
+2026-12-02T03:15:44.199 | TRIAL 1 latency_s=25.253 (sync_us=2428010713) hub NOT_WORN ACC seen: ok
+2026-12-02T03:15:44.199 | PROMPT TRIAL 2 of 5: PUT ON now (magnet ON the hall sensor) and keep it on
+2026-12-02T03:15:44.226 | UPL ok seq=5 type=PACKET code=200 took_ms=128 fill=0 t_ms=77618
+2026-12-02T03:16:16.658 | ACC t_ms=110034 t_us=110034870 node=1 ctr=18310 state=1 batt=255 flags=0x60 missed=0 prev=NOT_WORN now=WORN
+2026-12-02T03:16:16.658 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=255 flags=96 counter=18310 t_ms=110034 hub_seq=6
+2026-12-02T03:16:16.697 | STEP trial 2: hub accepted WORN
+2026-12-02T03:16:17.018 | UPL ok seq=6 type=PACKET code=200 took_ms=373 fill=0 t_ms=110411
+2026-12-02T03:16:19.708 | STEP trial 2: motor off for 3 s
+2026-12-02T03:16:27.987 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=121383 hub_seq=7
+2026-12-02T03:16:27.988 | HEAP free=97616 min=83200 t_ms=121383
+2026-12-02T03:16:28.207 | UPL ok seq=7 type=HUB_STATUS code=200 took_ms=208 fill=0 t_ms=121599
+2026-12-02T03:16:30.711 | PROMPT TRIAL 2 of 5: REMOVE NOW (TAKE the magnet away)
+2026-12-02T03:16:56.190 | ACC t_ms=149573 t_us=149574244 node=1 ctr=18311 state=0 batt=255 flags=0x60 missed=0 prev=WORN now=NOT_WORN
+2026-12-02T03:16:56.190 | MSG msg_type=PACKET vest_id=1 node_id=1 state=NOT_WORN pkt_type=EVENT battery=255 flags=96 counter=18311 t_ms=149573 hub_seq=8
+2026-12-02T03:16:56.289 | TRIAL 2 latency_s=25.353 (sync_us=2499999713) hub NOT_WORN ACC seen: ok
+2026-12-02T03:16:56.290 | PROMPT TRIAL 3 of 5: PUT ON now (magnet ON the hall sensor) and keep it on
+2026-12-02T03:16:56.331 | UPL ok seq=8 type=PACKET code=200 took_ms=142 fill=0 t_ms=149720
+2026-12-02T03:17:27.987 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=181383 hub_seq=9
+2026-12-02T03:17:27.987 | HEAP free=97604 min=83200 t_ms=181383
+2026-12-02T03:17:28.126 | UPL ok seq=9 type=HUB_STATUS code=200 took_ms=117 fill=0 t_ms=181517
+2026-12-02T03:17:28.706 | ACC t_ms=182089 t_us=182089492 node=1 ctr=18312 state=1 batt=255 flags=0x60 missed=0 prev=NOT_WORN now=WORN
+2026-12-02T03:17:28.706 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=255 flags=96 counter=18312 t_ms=182089 hub_seq=10
+2026-12-02T03:17:28.732 | STEP trial 3: hub accepted WORN
+2026-12-02T03:17:28.816 | UPL ok seq=10 type=PACKET code=200 took_ms=122 fill=0 t_ms=182218
+2026-12-02T03:17:31.743 | STEP trial 3: motor off for 3 s
+2026-12-02T03:17:42.745 | PROMPT TRIAL 3 of 5: REMOVE NOW (TAKE the magnet away)
+2026-12-02T03:18:08.089 | ACC t_ms=221469 t_us=221469527 node=1 ctr=18313 state=0 batt=255 flags=0x60 missed=0 prev=WORN now=NOT_WORN
+2026-12-02T03:18:08.089 | MSG msg_type=PACKET vest_id=1 node_id=1 state=NOT_WORN pkt_type=EVENT battery=255 flags=96 counter=18313 t_ms=221469 hub_seq=11
+2026-12-02T03:18:08.216 | UPL ok seq=11 type=PACKET code=200 took_ms=135 fill=0 t_ms=221613
+2026-12-02T03:18:08.226 | TRIAL 3 latency_s=25.211 (sync_us=2572035713) hub NOT_WORN ACC seen: ok
+2026-12-02T03:18:08.226 | PROMPT TRIAL 4 of 5: PUT ON now (magnet ON the hall sensor) and keep it on
+2026-12-02T03:18:27.982 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=241383 hub_seq=12
+2026-12-02T03:18:27.982 | HEAP free=97604 min=83200 t_ms=241383
+2026-12-02T03:18:28.188 | UPL ok seq=12 type=HUB_STATUS code=200 took_ms=201 fill=0 t_ms=241594
+2026-12-02T03:18:40.570 | ACC t_ms=253949 t_us=253949951 node=1 ctr=18314 state=1 batt=255 flags=0x60 missed=0 prev=NOT_WORN now=WORN
+2026-12-02T03:18:40.570 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=255 flags=96 counter=18314 t_ms=253949 hub_seq=13
+2026-12-02T03:18:40.583 | STEP trial 4: hub accepted WORN
+2026-12-02T03:18:40.964 | UPL ok seq=13 type=PACKET code=200 took_ms=415 fill=0 t_ms=254369
+2026-12-02T03:18:43.596 | STEP trial 4: motor off for 3 s
+2026-12-02T03:18:54.599 | PROMPT TRIAL 4 of 5: REMOVE NOW (TAKE the magnet away)
+2026-12-02T03:19:19.833 | ACC t_ms=293226 t_us=293226696 node=1 ctr=18315 state=0 batt=255 flags=0x60 missed=0 prev=WORN now=NOT_WORN
+2026-12-02T03:19:19.833 | MSG msg_type=PACKET vest_id=1 node_id=1 state=NOT_WORN pkt_type=EVENT battery=255 flags=96 counter=18315 t_ms=293226 hub_seq=14
+2026-12-02T03:19:19.978 | TRIAL 4 latency_s=25.111 (sync_us=2643890713) hub NOT_WORN ACC seen: ok
+2026-12-02T03:19:19.978 | PROMPT TRIAL 5 of 5: PUT ON now (magnet ON the hall sensor) and keep it on
+2026-12-02T03:19:20.024 | UPL ok seq=14 type=PACKET code=200 took_ms=194 fill=0 t_ms=293423
+2026-12-02T03:19:28.089 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=301383 hub_seq=15
+2026-12-02T03:19:28.089 | HEAP free=97604 min=83200 t_ms=301383
+2026-12-02T03:19:28.089 | UPL ok seq=15 type=HUB_STATUS code=200 took_ms=101 fill=0 t_ms=301485
+2026-12-02T03:19:52.345 | ACC t_ms=325743 t_us=325744095 node=1 ctr=18316 state=1 batt=255 flags=0x60 missed=0 prev=NOT_WORN now=WORN
+2026-12-02T03:19:52.345 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=255 flags=96 counter=18316 t_ms=325743 hub_seq=16
+2026-12-02T03:19:52.390 | STEP trial 5: hub accepted WORN
+2026-12-02T03:19:52.452 | UPL ok seq=16 type=PACKET code=200 took_ms=111 fill=0 t_ms=325856
+2026-12-02T03:19:55.404 | STEP trial 5: motor off for 3 s
+2026-12-02T03:20:06.406 | PROMPT TRIAL 5 of 5: REMOVE NOW (TAKE the magnet away)
+2026-12-02T03:20:27.990 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=361383 hub_seq=17
+2026-12-02T03:20:27.990 | HEAP free=97604 min=83200 t_ms=361383
+2026-12-02T03:20:28.116 | UPL ok seq=17 type=HUB_STATUS code=200 took_ms=121 fill=0 t_ms=361517
+2026-12-02T03:20:34.525 | ACC t_ms=367908 t_us=367908591 node=1 ctr=18317 state=0 batt=255 flags=0x60 missed=0 prev=WORN now=NOT_WORN
+2026-12-02T03:20:34.525 | MSG msg_type=PACKET vest_id=1 node_id=1 state=NOT_WORN pkt_type=EVENT battery=255 flags=96 counter=18317 t_ms=367908 hub_seq=18
+2026-12-02T03:20:34.582 | TRIAL 5 latency_s=27.983 (sync_us=2715699713) hub NOT_WORN ACC seen: ok
+2026-12-02T03:20:34.582 | PROMPT ALL 5 TRIALS DONE. Put it back ON and leave it. Tell Claude 'done'.
+2026-12-02T03:20:34.731 | UPL ok seq=18 type=PACKET code=200 took_ms=219 fill=0 t_ms=368136
+2026-12-02T03:20:35.351 | RESULT tc70 type=glove trials=5 latencies_s=[25.25, 25.35, 25.21, 25.11, 27.98] limit_s=28.0
+2026-12-02T03:20:35.382 | VERDICT PASS TC-70 glove: 5/5 trials, max 27.98 s (limit 28.0 s): 25.25, 25.35, 25.21, 25.11, 27.98
+# RESULT,PASS,2026-12-02T03:20:51.086,glove 5/5, max 27.98 s (limit 28.0), hall sensor
