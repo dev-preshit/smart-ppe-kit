@@ -11,8 +11,8 @@
 | BUG-007 | Motor output stays ON about 540 ms when the task watchdog fires during an ON pulse (M-08 'output low before the restart' not implemented) | P1 | Fixed | TC-30b rehearsal, S5 (1c18cc6) | NFR-05, FR-30 | f971297 | planned: repeated TC-30b wdt step inside ON pulses | - |
 | BUG-008 | Motor pin back HIGH 231 ms across a scan-stall restart: safe off undone by the motor task before ESP.restart (B-01/M-08) | P1 | Fixed, retest pending | TC-74, S5 (f38ed18) | NFR-05, FR-30 | - | TC-74 1 h re-run | - |
 | BUG-009 | Node restarts by itself on battery at a wake (silent restart loops; counter block skips), dev board with TP4056 into the 5V pin; cause unknown (supply or firmware) | P2 (P1 if seen on the product supply) | Deferred (owner, 2026-11-29; re-check S9 product supply) | TC-14, S4 (fb9fa87 try 1, 5861082 try 4) | FR-14, FR-11 | - | to be defined with the fix | - |
-| BUG-010 | Beacon reception 97.2 % (< 99 %) while Wi-Fi association keeps failing (BLE/Wi-Fi coexistence suspected) | P2 | Open | TC-53b, S7 (37f8159) | FR-53, FR-20 | | | |
-| BUG-011 | Hub processing time 10.5 ms (5 of 1305 over 10 ms) with the S7 uplink active (rx task blocked by its serial MSG prints suspected) | P2 | Open | TC-72, S7 (e44b8a2) | NFR-03, FR-53 | | | |
+| BUG-010 | Beacon reception 97.2 % (< 99 %) while Wi-Fi association keeps failing (BLE/Wi-Fi coexistence suspected) | P2 | Deferred (S9) | TC-53b, S7 (37f8159) | FR-53, FR-20 | | | |
+| BUG-011 | Hub processing time 10.5 ms (5 of 1305 over 10 ms) with the S7 uplink active (rx task blocked by its serial MSG prints suspected) | P2 | Closed (TC-72 7992814) | TC-72, S7 (e44b8a2) | NFR-03, FR-53 | | | |
 
 Product-code defects found in the S1 review are the rows above from BUG-002 on. Spec and test-plan defects are not bugs; they are listed in `docs/s1_conflict_report.md`
 for the owner to add to `docs/s0_findings_v1.md` section 4.

@@ -1,0 +1,509 @@
+# tc=TC-50
+# sha=7992814
+# date=2026-11-30T14:44:45.253
+# tool=s7_bench.py (capture through tools/logger.py, gateway stub in process)
+# mode=evidence
+# equipment: EQ-09 = this PC (gateway stub in the driver process); EQ-06 = spare ESP32-C3 with tools/injector; hub reset by the USB RTS line (A-37)
+# fw_check=ok hub=2d8c0057 common=f17ef75b
+# gateway_log=TC-50_7992814.gw.jsonl
+# stub_port=8080 token=checked schema=on
+# plan: boot 1 = hub reset, heartbeat 60 / margin 0 by hook (OFFLINE after 120 s), PACKET events and heartbeats on nodes 1-5, COMPLIANCE changes, BOOT=1 packet (NODE_REBOOT), replay (COUNTER_ANOMALY), reset-counter 5 (COUNTER_RESET), fault nvs-write (HUB_FAULT), node 5 silent (NODE_OFFLINE), HUB_STATUS every 60 s, one lost response; boot 2 = hub reset by RTS, more packets; pass: every hub message stored exactly once with the same fields, lost response stored once
+2026-11-30T14:44:45.558 | STEP reset the hub by the USB RTS line
+2026-11-30T14:44:45.795 | ESP-ROM:esp32s3-20210327
+2026-11-30T14:44:45.795 | Build:Mar 27 2021
+2026-11-30T14:44:45.795 | rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-11-30T14:44:45.795 | SPIWP:0xee
+2026-11-30T14:44:45.795 | mode:DIO, clock div:1
+2026-11-30T14:44:45.795 | load:0x3fce2820,len:0x10cc
+2026-11-30T14:44:45.795 | load:0x403c8700,len:0xc2c
+2026-11-30T14:44:45.795 | load:0x403cb700,len:0x30b0
+2026-11-30T14:44:45.795 | entry 0x403c88b8
+2026-11-30T14:44:46.283 | 
+2026-11-30T14:44:46.283 | HUB boot (S3 receive path)
+2026-11-30T14:44:46.283 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-11-30T14:44:46.283 | BOOT reset_reason=1
+2026-11-30T14:44:46.283 | BOOT registry_ok=1 accept_enabled=1 vest=0x01
+2026-11-30T14:44:46.283 | BOOT node 1 last_counter=4466 state=UNKNOWN
+2026-11-30T14:44:46.283 | BOOT node 2 last_counter=4486 state=UNKNOWN
+2026-11-30T14:44:46.357 | BOOT node 3 last_counter=4468 state=UNKNOWN
+2026-11-30T14:44:46.357 | BOOT node 4 last_counter=4469 state=UNKNOWN
+2026-11-30T14:44:46.357 | BOOT node 5 last_counter=4470 state=UNKNOWN
+2026-11-30T14:44:46.357 | MSG msg_type=HUB_BOOT vest_id=1 reset_reason=1 fw=s5-hub-logic t_ms=383 hub_seq=0
+2026-11-30T14:44:46.357 | BOOT scan started=1 interval=100 ms window=100 ms
+2026-11-30T14:44:46.357 | HUB running=1
+2026-11-30T14:44:46.473 | UPLINK start wifi=on ssid=<ssid> gw=192.168.29.208:8080 token=set t_ms=446
+2026-11-30T14:44:46.473 | WIFI connecting t_ms=448
+2026-11-30T14:44:48.091 | WIFI connected ip=192.168.29.40 rssi=-57 t_ms=2069
+2026-11-30T14:44:48.133 | STEP boot epoch 1 at the gateway
+2026-11-30T14:44:48.133 | TX dump
+2026-11-30T14:44:48.156 | UPL ok seq=0 type=HUB_BOOT code=200 took_ms=147 fill=0 t_ms=2216
+2026-11-30T14:44:48.156 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-11-30T14:44:48.156 | DUMP begin t_ms=2234
+2026-11-30T14:44:48.178 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T14:44:48.178 | DUMP global rx_total=67 drop_len=67 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T14:44:48.178 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=67 (=rx_total+queue_full)
+2026-11-30T14:44:48.201 | DUMP node=1 state=UNKNOWN last_counter=4466 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T14:44:48.201 | DUMP node=2 state=UNKNOWN last_counter=4486 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T14:44:48.223 | DUMP node=3 state=UNKNOWN last_counter=4468 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T14:44:48.223 | DUMP node=4 state=UNKNOWN last_counter=4469 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T14:44:48.245 | DUMP node=5 state=UNKNOWN last_counter=4470 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T14:44:48.245 | DUMP persist pending=0 writes=0 write_fails=0 dropped=0 last_us=0 max_us=0 avg_us=0
+2026-11-30T14:44:48.374 | DUMP proc count=67 last_us=34 max_us=149 avg_us=55 over_10ms=0
+2026-11-30T14:44:48.374 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T14:44:48.374 | DUMP end
+2026-11-30T14:44:48.374 | UPLINK fill=0 head_seq=0 next_seq=1 dropped=0 superseded=0 in_flight=0 wifi=CONNECTED retry_backoff_ms=1000 posts=1 post_fails=0 t_ms=2335
+2026-11-30T14:44:48.385 | TX set heartbeat 60
+2026-11-30T14:44:48.512 | PPE_HOOK set heartbeat 60 ok heartbeat_s=60 margin_s=60 offline_timeout_s=180 t_ms=2487
+2026-11-30T14:44:48.537 | TX set margin 0
+2026-11-30T14:44:48.666 | PPE_HOOK set margin 0 ok heartbeat_s=60 margin_s=0 offline_timeout_s=120 t_ms=2638
+2026-11-30T14:44:48.689 | INJ node=1 ctr=5467 state=1 flags=0x60 t_send_mono_ms=5629 hex=14ffffff600101015a5b1500003b324ceca6abdabc
+2026-11-30T14:44:48.900 | ACC t_ms=2858 t_us=2858864 node=1 ctr=5467 state=1 batt=90 flags=0x60 missed=1000 prev=UNKNOWN now=WORN
+2026-11-30T14:44:48.900 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5467 t_ms=2858 hub_seq=1
+2026-11-30T14:44:49.057 | UPL ok seq=1 type=PACKET code=200 took_ms=166 fill=0 t_ms=3042
+2026-11-30T14:44:50.934 | INJ node=2 ctr=5487 state=1 flags=0x60 t_send_mono_ms=7874 hex=14ffffff600102015a6f150000d9ef2ecd29da6eb6
+2026-11-30T14:44:51.074 | ACC t_ms=5033 t_us=5033539 node=2 ctr=5487 state=1 batt=90 flags=0x60 missed=1000 prev=UNKNOWN now=WORN
+2026-11-30T14:44:51.074 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5487 t_ms=5033 hub_seq=2
+2026-11-30T14:44:51.604 | UPL ok seq=2 type=PACKET code=200 took_ms=536 fill=0 t_ms=5578
+2026-11-30T14:44:53.162 | INJ node=3 ctr=5469 state=1 flags=0x60 t_send_mono_ms=10102 hex=14ffffff600103015a5d150000c70379e293183f10
+2026-11-30T14:44:53.302 | ACC t_ms=7262 t_us=7262518 node=3 ctr=5469 state=1 batt=90 flags=0x60 missed=1000 prev=UNKNOWN now=WORN
+2026-11-30T14:44:53.302 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5469 t_ms=7262 hub_seq=3
+2026-11-30T14:44:53.971 | UPL ok seq=3 type=PACKET code=200 took_ms=676 fill=0 t_ms=7954
+2026-11-30T14:44:55.396 | INJ node=4 ctr=5470 state=1 flags=0x60 t_send_mono_ms=12336 hex=14ffffff600104015a5e150000fbe14dfb13b0c55e
+2026-11-30T14:44:55.567 | ACC t_ms=9533 t_us=9533381 node=4 ctr=5470 state=1 batt=90 flags=0x60 missed=1000 prev=UNKNOWN now=WORN
+2026-11-30T14:44:55.567 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5470 t_ms=9533 hub_seq=4
+2026-11-30T14:44:55.803 | UPL ok seq=4 type=PACKET code=200 took_ms=252 fill=0 t_ms=9786
+2026-11-30T14:44:57.624 | INJ node=5 ctr=5471 state=1 flags=0x60 t_send_mono_ms=14563 hex=14ffffff600105015a5f1500001a5da7734021be33
+2026-11-30T14:44:58.225 | ACC t_ms=12297 t_us=12297907 node=5 ctr=5471 state=1 batt=90 flags=0x60 missed=1000 prev=UNKNOWN now=WORN
+2026-11-30T14:44:58.225 | MSG msg_type=PACKET vest_id=1 node_id=5 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5471 t_ms=12297 hub_seq=5
+2026-11-30T14:44:58.344 | MSG msg_type=COMPLIANCE vest_id=1 state=COMPLIANT nodes_not_ok=[] t_ms=12297 hub_seq=6
+2026-11-30T14:44:58.768 | UPL ok seq=5 type=PACKET code=200 took_ms=440 fill=1 t_ms=12746
+2026-11-30T14:44:58.968 | UPL ok seq=6 type=COMPLIANCE code=200 took_ms=201 fill=0 t_ms=12948
+2026-11-30T14:44:59.868 | INJ node=3 ctr=5470 state=0 flags=0x60 t_send_mono_ms=16808 hex=14ffffff600103005a5e1500008b1bd59feef42613
+2026-11-30T14:44:59.960 | ACC t_ms=14032 t_us=14032910 node=3 ctr=5470 state=0 batt=90 flags=0x60 missed=0 prev=WORN now=NOT_WORN
+2026-11-30T14:44:59.960 | MSG msg_type=PACKET vest_id=1 node_id=3 state=NOT_WORN pkt_type=EVENT battery=90 flags=96 counter=5470 t_ms=14032 hub_seq=7
+2026-11-30T14:45:00.071 | MSG msg_type=COMPLIANCE vest_id=1 state=NON_COMPLIANT nodes_not_ok=[3] t_ms=14032 hub_seq=8
+2026-11-30T14:45:00.334 | UPL ok seq=7 type=PACKET code=200 took_ms=263 fill=1 t_ms=14311
+2026-11-30T14:45:01.519 | UPL ok seq=8 type=COMPLIANCE code=200 took_ms=1188 fill=0 t_ms=15500
+2026-11-30T14:45:02.109 | STEP stub: lose the answer of the next stored message
+2026-11-30T14:45:02.109 | INJ node=3 ctr=5471 state=1 flags=0x60 t_send_mono_ms=19049 hex=14ffffff600103015a5f150000d44d8c9a4811d81f
+2026-11-30T14:45:02.210 | ACC t_ms=16282 t_us=16282897 node=3 ctr=5471 state=1 batt=90 flags=0x60 missed=0 prev=NOT_WORN now=WORN
+2026-11-30T14:45:02.210 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5471 t_ms=16282 hub_seq=9
+2026-11-30T14:45:02.328 | MSG msg_type=COMPLIANCE vest_id=1 state=COMPLIANT nodes_not_ok=[] t_ms=16282 hub_seq=10
+2026-11-30T14:45:02.965 | UPL fail seq=9 type=PACKET code=-5 took_ms=646 fill=2 retry_in_ms=1000 t_ms=16945
+2026-11-30T14:45:04.198 | UPL ok seq=9 type=PACKET code=200 took_ms=210 fill=1 t_ms=18174
+2026-11-30T14:45:04.339 | INJ node=4 ctr=5540 state=1 flags=0x70 t_send_mono_ms=21279 hex=14ffffff700104015aa4150000decd684978e3124e
+2026-11-30T14:45:04.366 | ACC t_ms=18439 t_us=18439429 node=4 ctr=5540 state=1 batt=90 flags=0x70 missed=69 prev=WORN now=WORN
+2026-11-30T14:45:04.366 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=112 counter=5540 t_ms=18439 hub_seq=11
+2026-11-30T14:45:04.480 | MSG msg_type=NODE_REBOOT vest_id=1 node_id=4 state=WORN missed=69 t_ms=18439 hub_seq=12
+2026-11-30T14:45:04.604 | UPL ok seq=10 type=COMPLIANCE code=200 took_ms=404 fill=2 t_ms=18579
+2026-11-30T14:45:05.010 | UPL ok seq=11 type=PACKET code=200 took_ms=330 fill=1 t_ms=18910
+2026-11-30T14:45:05.010 | UPL ok seq=12 type=NODE_REBOOT code=200 took_ms=81 fill=0 t_ms=18992
+2026-11-30T14:45:06.562 | INJ node=2 ctr=5482 state=1 flags=0x60 t_send_mono_ms=23502 hex=14ffffff600102015a6a150000f314abd7dc784723
+2026-11-30T14:45:06.732 | ANOMALY t_ms=20702 node=2 received=5482 last=5487
+2026-11-30T14:45:06.732 | MSG msg_type=COUNTER_ANOMALY vest_id=1 node_id=2 received_counter=5482 last_counter=5487 t_ms=20702 hub_seq=13
+2026-11-30T14:45:07.094 | UPL ok seq=13 type=COUNTER_ANOMALY code=200 took_ms=370 fill=0 t_ms=21082
+2026-11-30T14:45:08.794 | TX reset-counter 5
+2026-11-30T14:45:08.919 | MSG msg_type=COUNTER_RESET vest_id=1 scope=node node_id=5 t_ms=22894 hub_seq=14
+2026-11-30T14:45:08.919 | OK reset-counter node=5 last_counter=0
+2026-11-30T14:45:08.946 | INJ node=5 ctr=11 state=1 flags=0x40 t_send_mono_ms=25886 hex=14ffffff400105015a0b000000f57e620b05b31f15
+2026-11-30T14:45:09.077 | ACC t_ms=23046 t_us=23046730 node=5 ctr=11 state=1 batt=90 flags=0x40 missed=10 prev=WORN now=WORN
+2026-11-30T14:45:09.077 | MSG msg_type=PACKET vest_id=1 node_id=5 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=11 t_ms=23046 hub_seq=15
+2026-11-30T14:45:09.202 | UPL ok seq=14 type=COUNTER_RESET code=200 took_ms=289 fill=1 t_ms=23190
+2026-11-30T14:45:09.543 | UPL ok seq=15 type=PACKET code=200 took_ms=325 fill=0 t_ms=23515
+2026-11-30T14:45:11.186 | TX fault nvs-write
+2026-11-30T14:45:11.404 | PPE_HOOK fault nvs-write: the next NVS write fails t_ms=25288
+2026-11-30T14:45:11.404 | MSG msg_type=HUB_FAULT vest_id=1 code=NVS_WRITE t_ms=25383 hub_seq=16
+2026-11-30T14:45:11.437 | INJ node=1 ctr=5468 state=1 flags=0x60 t_send_mono_ms=28377 hex=14ffffff600101015a5c150000156fd430562cbbc7
+2026-11-30T14:45:11.528 | UPL ok seq=16 type=HUB_FAULT code=200 took_ms=182 fill=0 t_ms=25577
+2026-11-30T14:45:11.528 | ACC t_ms=25606 t_us=25607280 node=1 ctr=5468 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:11.635 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5468 t_ms=25606 hub_seq=17
+2026-11-30T14:45:11.776 | UPL ok seq=17 type=PACKET code=200 took_ms=135 fill=0 t_ms=25752
+2026-11-30T14:45:13.674 | INJ node=2 ctr=5488 state=1 flags=0x40 t_send_mono_ms=30614 hex=14ffffff400102015a701500000f263d96356bec90
+2026-11-30T14:45:13.874 | ACC t_ms=27844 t_us=27845281 node=2 ctr=5488 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:13.874 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5488 t_ms=27844 hub_seq=18
+2026-11-30T14:45:14.234 | UPL ok seq=18 type=PACKET code=200 took_ms=360 fill=0 t_ms=28212
+2026-11-30T14:45:15.901 | INJ node=3 ctr=5472 state=1 flags=0x40 t_send_mono_ms=32841 hex=14ffffff400103015a601500004d6ba121ec4a8dbf
+2026-11-30T14:45:16.039 | ACC t_ms=30001 t_us=30002125 node=3 ctr=5472 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:16.039 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5472 t_ms=30001 hub_seq=19
+2026-11-30T14:45:16.286 | UPL ok seq=19 type=PACKET code=200 took_ms=255 fill=0 t_ms=30267
+2026-11-30T14:45:18.172 | INJ node=4 ctr=5541 state=1 flags=0x60 t_send_mono_ms=35112 hex=14ffffff600104015aa5150000d98a9ca62b256e4e
+2026-11-30T14:45:18.376 | ACC t_ms=32347 t_us=32348027 node=4 ctr=5541 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:18.376 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5541 t_ms=32347 hub_seq=20
+2026-11-30T14:45:19.017 | UPL ok seq=20 type=PACKET code=200 took_ms=638 fill=0 t_ms=33005
+2026-11-30T14:45:20.404 | INJ node=1 ctr=5469 state=1 flags=0x40 t_send_mono_ms=37344 hex=14ffffff400101015a5d1500003f0d2743f60adc5b
+2026-11-30T14:45:20.545 | ACC t_ms=34506 t_us=34506881 node=1 ctr=5469 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:20.545 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5469 t_ms=34506 hub_seq=21
+2026-11-30T14:45:21.196 | UPL ok seq=21 type=PACKET code=200 took_ms=646 fill=0 t_ms=35171
+2026-11-30T14:45:22.645 | INJ node=2 ctr=5489 state=1 flags=0x40 t_send_mono_ms=39584 hex=14ffffff400102015a7115000099877bb47838f134
+2026-11-30T14:45:22.784 | ACC t_ms=36745 t_us=36745724 node=2 ctr=5489 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:22.784 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5489 t_ms=36745 hub_seq=22
+2026-11-30T14:45:23.130 | UPL ok seq=22 type=PACKET code=200 took_ms=358 fill=0 t_ms=37109
+2026-11-30T14:45:24.890 | INJ node=3 ctr=5473 state=1 flags=0x60 t_send_mono_ms=41830 hex=14ffffff600103015a61150000035c07af67ded1a6
+2026-11-30T14:45:25.061 | ACC t_ms=39031 t_us=39031903 node=3 ctr=5473 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:25.061 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5473 t_ms=39031 hub_seq=23
+2026-11-30T14:45:25.419 | UPL ok seq=23 type=PACKET code=200 took_ms=351 fill=0 t_ms=39400
+2026-11-30T14:45:27.118 | INJ node=4 ctr=5542 state=1 flags=0x40 t_send_mono_ms=44058 hex=14ffffff400104015aa615000008526dc5c70c2d0b
+2026-11-30T14:45:27.818 | ACC t_ms=41790 t_us=41791114 node=4 ctr=5542 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:27.818 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5542 t_ms=41790 hub_seq=24
+2026-11-30T14:45:27.956 | UPL ok seq=24 type=PACKET code=200 took_ms=143 fill=0 t_ms=41943
+2026-11-30T14:45:29.340 | INJ node=1 ctr=5470 state=1 flags=0x40 t_send_mono_ms=46280 hex=14ffffff400101015a5e1500007e627e20c1fc6b16
+2026-11-30T14:45:29.465 | ACC t_ms=43440 t_us=43440657 node=1 ctr=5470 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:29.465 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5470 t_ms=43440 hub_seq=25
+2026-11-30T14:45:29.604 | UPL ok seq=25 type=PACKET code=200 took_ms=150 fill=0 t_ms=43593
+2026-11-30T14:45:31.574 | INJ node=2 ctr=5490 state=1 flags=0x60 t_send_mono_ms=48514 hex=14ffffff600102015a72150000cab6597ece019c64
+2026-11-30T14:45:31.715 | ACC t_ms=45675 t_us=45675590 node=2 ctr=5490 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:31.715 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5490 t_ms=45675 hub_seq=26
+2026-11-30T14:45:32.074 | UPL ok seq=26 type=PACKET code=200 took_ms=362 fill=0 t_ms=46055
+2026-11-30T14:45:33.807 | INJ node=3 ctr=5474 state=1 flags=0x40 t_send_mono_ms=50747 hex=14ffffff400103015a621500001e4c0ee869d53fb9
+2026-11-30T14:45:33.947 | ACC t_ms=47909 t_us=47909812 node=3 ctr=5474 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:33.947 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5474 t_ms=47909 hub_seq=27
+2026-11-30T14:45:34.697 | UPL ok seq=27 type=PACKET code=200 took_ms=766 fill=0 t_ms=48681
+2026-11-30T14:45:36.040 | INJ node=4 ctr=5543 state=1 flags=0x40 t_send_mono_ms=52980 hex=14ffffff400104015aa71500002c7450182ce1b4d3
+2026-11-30T14:45:36.197 | ACC t_ms=50172 t_us=50172286 node=4 ctr=5543 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:36.197 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5543 t_ms=50172 hub_seq=28
+2026-11-30T14:45:36.353 | UPL ok seq=28 type=PACKET code=200 took_ms=156 fill=0 t_ms=50337
+2026-11-30T14:45:38.268 | INJ node=1 ctr=5471 state=1 flags=0x60 t_send_mono_ms=55208 hex=14ffffff600101015a5f150000189123cfcdcf02aa
+2026-11-30T14:45:38.470 | ACC t_ms=52442 t_us=52443263 node=1 ctr=5471 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:38.470 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5471 t_ms=52442 hub_seq=29
+2026-11-30T14:45:39.095 | UPL ok seq=29 type=PACKET code=200 took_ms=628 fill=0 t_ms=53085
+2026-11-30T14:45:40.500 | INJ node=2 ctr=5491 state=1 flags=0x40 t_send_mono_ms=57440 hex=14ffffff400102015a731500000c831b5aa206c237
+2026-11-30T14:45:40.640 | ACC t_ms=54602 t_us=54602725 node=2 ctr=5491 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:40.640 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5491 t_ms=54602 hub_seq=30
+2026-11-30T14:45:41.278 | UPL ok seq=30 type=PACKET code=200 took_ms=658 fill=0 t_ms=55263
+2026-11-30T14:45:42.727 | INJ node=3 ctr=5475 state=1 flags=0x40 t_send_mono_ms=59667 hex=14ffffff400103015a63150000aa0c7e4daaed7ecf
+2026-11-30T14:45:42.868 | ACC t_ms=56828 t_us=56828610 node=3 ctr=5475 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:42.868 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5475 t_ms=56828 hub_seq=31
+2026-11-30T14:45:43.352 | UPL ok seq=31 type=PACKET code=200 took_ms=487 fill=0 t_ms=57329
+2026-11-30T14:45:44.957 | INJ node=4 ctr=5544 state=1 flags=0x60 t_send_mono_ms=61897 hex=14ffffff600104015aa8150000aee9e5db33d1ea8c
+2026-11-30T14:45:45.127 | ACC t_ms=59095 t_us=59095687 node=4 ctr=5544 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:45.127 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5544 t_ms=59095 hub_seq=32
+2026-11-30T14:45:45.562 | UPL ok seq=32 type=PACKET code=200 took_ms=431 fill=0 t_ms=59540
+2026-11-30T14:45:47.184 | INJ node=1 ctr=5472 state=1 flags=0x40 t_send_mono_ms=64124 hex=14ffffff400101015a60150000ebb9b4ea63e8e637
+2026-11-30T14:45:47.292 | ACC t_ms=61324 t_us=61324333 node=1 ctr=5472 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:47.292 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5472 t_ms=61324 hub_seq=33
+2026-11-30T14:45:47.402 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=61383 hub_seq=34
+2026-11-30T14:45:47.402 | HEAP free=96280 min=83076 t_ms=61383
+2026-11-30T14:45:47.949 | UPL ok seq=33 type=PACKET code=200 took_ms=586 fill=1 t_ms=61926
+2026-11-30T14:45:48.773 | UPL ok seq=34 type=HUB_STATUS code=200 took_ms=827 fill=0 t_ms=62754
+2026-11-30T14:45:49.417 | INJ node=2 ctr=5492 state=1 flags=0x40 t_send_mono_ms=66357 hex=14ffffff400102015a74150000c1c9192d7161c07b
+2026-11-30T14:45:49.620 | ACC t_ms=63587 t_us=63587720 node=2 ctr=5492 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:49.621 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5492 t_ms=63587 hub_seq=35
+2026-11-30T14:45:50.075 | UPL ok seq=35 type=PACKET code=200 took_ms=472 fill=0 t_ms=64065
+2026-11-30T14:45:51.659 | INJ node=3 ctr=5476 state=1 flags=0x60 t_send_mono_ms=68599 hex=14ffffff600103015a64150000bb69462b50af1fea
+2026-11-30T14:45:51.877 | ACC t_ms=65838 t_us=65838673 node=3 ctr=5476 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:51.877 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5476 t_ms=65838 hub_seq=36
+2026-11-30T14:45:52.142 | UPL ok seq=36 type=PACKET code=200 took_ms=283 fill=0 t_ms=66128
+2026-11-30T14:45:53.887 | INJ node=4 ctr=5545 state=1 flags=0x40 t_send_mono_ms=70827 hex=14ffffff400104015aa9150000602e28f85e76113f
+2026-11-30T14:45:54.027 | ACC t_ms=67990 t_us=67990691 node=4 ctr=5545 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:54.027 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5545 t_ms=67990 hub_seq=37
+2026-11-30T14:45:54.373 | UPL ok seq=37 type=PACKET code=200 took_ms=354 fill=0 t_ms=68362
+2026-11-30T14:45:56.122 | INJ node=1 ctr=5473 state=1 flags=0x40 t_send_mono_ms=73062 hex=14ffffff400101015a611500009e7feaf603ee2c5a
+2026-11-30T14:45:56.292 | ACC t_ms=70263 t_us=70263726 node=1 ctr=5473 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:56.292 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5473 t_ms=70263 hub_seq=38
+2026-11-30T14:45:56.430 | UPL ok seq=38 type=PACKET code=200 took_ms=137 fill=0 t_ms=70419
+2026-11-30T14:45:58.373 | INJ node=2 ctr=5493 state=1 flags=0x60 t_send_mono_ms=75313 hex=14ffffff600102015a751500004d0d7b8819506d6e
+2026-11-30T14:45:58.543 | ACC t_ms=72513 t_us=72513944 node=2 ctr=5493 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:45:58.543 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5493 t_ms=72513 hub_seq=39
+2026-11-30T14:45:59.071 | UPL ok seq=39 type=PACKET code=200 took_ms=543 fill=0 t_ms=73062
+2026-11-30T14:46:00.614 | INJ node=3 ctr=5477 state=1 flags=0x40 t_send_mono_ms=77554 hex=14ffffff400103015a651500003a476876f3d1bda1
+2026-11-30T14:46:01.285 | ACC t_ms=75251 t_us=75252176 node=3 ctr=5477 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:01.285 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5477 t_ms=75251 hub_seq=40
+2026-11-30T14:46:01.939 | UPL ok seq=40 type=PACKET code=200 took_ms=659 fill=0 t_ms=75921
+2026-11-30T14:46:02.839 | INJ node=4 ctr=5546 state=1 flags=0x40 t_send_mono_ms=79779 hex=14ffffff400104015aaa150000a9355a63471eeac2
+2026-11-30T14:46:03.043 | ACC t_ms=77008 t_us=77009218 node=4 ctr=5546 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:03.043 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5546 t_ms=77008 hub_seq=41
+2026-11-30T14:46:03.183 | UPL ok seq=41 type=PACKET code=200 took_ms=143 fill=0 t_ms=77164
+2026-11-30T14:46:05.071 | INJ node=1 ctr=5474 state=1 flags=0x60 t_send_mono_ms=82011 hex=14ffffff600101015a621500009e3b597560936646
+2026-11-30T14:46:05.211 | ACC t_ms=79173 t_us=79173684 node=1 ctr=5474 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:05.211 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5474 t_ms=79173 hub_seq=42
+2026-11-30T14:46:05.523 | UPL ok seq=42 type=PACKET code=200 took_ms=328 fill=0 t_ms=79512
+2026-11-30T14:46:07.293 | INJ node=2 ctr=5494 state=1 flags=0x40 t_send_mono_ms=84233 hex=14ffffff400102015a7615000035750063331ec37f
+2026-11-30T14:46:07.433 | ACC t_ms=81397 t_us=81397613 node=2 ctr=5494 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:07.433 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5494 t_ms=81397 hub_seq=43
+2026-11-30T14:46:07.695 | UPL ok seq=43 type=PACKET code=200 took_ms=271 fill=0 t_ms=81683
+2026-11-30T14:46:09.519 | INJ node=3 ctr=5478 state=1 flags=0x40 t_send_mono_ms=86459 hex=14ffffff400103015a66150000cbe4d266d9d8eefb
+2026-11-30T14:46:09.674 | ACC t_ms=83651 t_us=83651648 node=3 ctr=5478 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:09.674 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5478 t_ms=83651 hub_seq=44
+2026-11-30T14:46:10.156 | UPL ok seq=44 type=PACKET code=200 took_ms=483 fill=0 t_ms=84146
+2026-11-30T14:46:11.743 | INJ node=4 ctr=5547 state=1 flags=0x60 t_send_mono_ms=88682 hex=14ffffff600104015aab1500005c2d6a3894526189
+2026-11-30T14:46:11.945 | ACC t_ms=85914 t_us=85914688 node=4 ctr=5547 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:11.946 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5547 t_ms=85914 hub_seq=45
+2026-11-30T14:46:12.399 | UPL ok seq=45 type=PACKET code=200 took_ms=453 fill=0 t_ms=86379
+2026-11-30T14:46:13.975 | INJ node=1 ctr=5475 state=1 flags=0x40 t_send_mono_ms=90915 hex=14ffffff400101015a6315000011d4c68a5ef209aa
+2026-11-30T14:46:14.116 | ACC t_ms=88078 t_us=88078666 node=1 ctr=5475 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:14.116 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5475 t_ms=88078 hub_seq=46
+2026-11-30T14:46:14.456 | UPL ok seq=46 type=PACKET code=200 took_ms=355 fill=0 t_ms=88434
+2026-11-30T14:46:16.230 | INJ node=2 ctr=5495 state=1 flags=0x40 t_send_mono_ms=93170 hex=14ffffff400102015a77150000a1d9bf259a17ef5a
+2026-11-30T14:46:16.368 | ACC t_ms=90332 t_us=90332359 node=2 ctr=5495 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:16.368 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5495 t_ms=90332 hub_seq=47
+2026-11-30T14:46:16.507 | UPL ok seq=47 type=PACKET code=200 took_ms=156 fill=0 t_ms=90490
+2026-11-30T14:46:18.467 | INJ node=3 ctr=5479 state=1 flags=0x60 t_send_mono_ms=95407 hex=14ffffff600103015a671500003628d673f24d8832
+2026-11-30T14:46:18.607 | ACC t_ms=92570 t_us=92570391 node=3 ctr=5479 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:18.607 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5479 t_ms=92570 hub_seq=48
+2026-11-30T14:46:18.979 | UPL ok seq=48 type=PACKET code=200 took_ms=387 fill=0 t_ms=92957
+2026-11-30T14:46:20.688 | INJ node=4 ctr=5548 state=1 flags=0x40 t_send_mono_ms=97628 hex=14ffffff400104015aac1500004664907736d7f4a2
+2026-11-30T14:46:20.858 | ACC t_ms=94829 t_us=94830261 node=4 ctr=5548 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:20.858 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5548 t_ms=94829 hub_seq=49
+2026-11-30T14:46:21.605 | UPL ok seq=49 type=PACKET code=200 took_ms=750 fill=0 t_ms=95587
+2026-11-30T14:46:22.914 | INJ node=1 ctr=5476 state=1 flags=0x40 t_send_mono_ms=99854 hex=14ffffff400101015a64150000640c3ef3f8a5fffd
+2026-11-30T14:46:23.626 | ACC t_ms=97590 t_us=97590480 node=1 ctr=5476 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:23.627 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5476 t_ms=97590 hub_seq=50
+2026-11-30T14:46:23.858 | UPL ok seq=50 type=PACKET code=200 took_ms=232 fill=0 t_ms=97839
+2026-11-30T14:46:25.149 | INJ node=2 ctr=5496 state=1 flags=0x60 t_send_mono_ms=102089 hex=14ffffff600102015a781500002003ffe49211d952
+2026-11-30T14:46:25.351 | ACC t_ms=99319 t_us=99319494 node=2 ctr=5496 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:25.351 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5496 t_ms=99319 hub_seq=51
+2026-11-30T14:46:25.632 | UPL ok seq=51 type=PACKET code=200 took_ms=301 fill=0 t_ms=99620
+2026-11-30T14:46:27.380 | INJ node=3 ctr=5480 state=1 flags=0x40 t_send_mono_ms=104320 hex=14ffffff400103015a6815000050920140c61a7b6e
+2026-11-30T14:46:28.016 | ACC t_ms=101982 t_us=101982893 node=3 ctr=5480 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:28.016 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5480 t_ms=101982 hub_seq=52
+2026-11-30T14:46:28.872 | UPL ok seq=52 type=PACKET code=200 took_ms=851 fill=0 t_ms=102850
+2026-11-30T14:46:29.606 | INJ node=4 ctr=5549 state=1 flags=0x40 t_send_mono_ms=106546 hex=14ffffff400104015aad150000bd89bc30e3b84a9c
+2026-11-30T14:46:29.777 | ACC t_ms=103746 t_us=103746516 node=4 ctr=5549 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:29.777 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5549 t_ms=103746 hub_seq=53
+2026-11-30T14:46:30.213 | UPL ok seq=53 type=PACKET code=200 took_ms=441 fill=0 t_ms=104191
+2026-11-30T14:46:31.829 | INJ node=1 ctr=5477 state=1 flags=0x60 t_send_mono_ms=108769 hex=14ffffff600101015a65150000233d808326f25bcf
+2026-11-30T14:46:32.031 | ACC t_ms=106000 t_us=106001150 node=1 ctr=5477 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:32.031 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5477 t_ms=106000 hub_seq=54
+2026-11-30T14:46:32.356 | UPL ok seq=54 type=PACKET code=200 took_ms=331 fill=0 t_ms=106342
+2026-11-30T14:46:34.067 | INJ node=2 ctr=5497 state=1 flags=0x40 t_send_mono_ms=111007 hex=14ffffff400102015a791500004c7311c3864f2e05
+2026-11-30T14:46:34.703 | ACC t_ms=108669 t_us=108670233 node=2 ctr=5497 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:34.703 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5497 t_ms=108669 hub_seq=55
+2026-11-30T14:46:35.261 | UPL ok seq=55 type=PACKET code=200 took_ms=562 fill=0 t_ms=109244
+2026-11-30T14:46:36.288 | INJ node=3 ctr=5481 state=1 flags=0x40 t_send_mono_ms=113228 hex=14ffffff400103015a691500009002b4859c771a5c
+2026-11-30T14:46:36.428 | ACC t_ms=110392 t_us=110393069 node=3 ctr=5481 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:36.428 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5481 t_ms=110392 hub_seq=56
+2026-11-30T14:46:36.894 | UPL ok seq=56 type=PACKET code=200 took_ms=480 fill=0 t_ms=110884
+2026-11-30T14:46:38.514 | INJ node=4 ctr=5550 state=1 flags=0x60 t_send_mono_ms=115454 hex=14ffffff600104015aae15000006dc15882d6c3c47
+2026-11-30T14:46:38.685 | ACC t_ms=112651 t_us=112651427 node=4 ctr=5550 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:38.685 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5550 t_ms=112651 hub_seq=57
+2026-11-30T14:46:39.042 | UPL ok seq=57 type=PACKET code=200 took_ms=364 fill=0 t_ms=113027
+2026-11-30T14:46:40.735 | INJ node=1 ctr=5478 state=1 flags=0x40 t_send_mono_ms=117675 hex=14ffffff400101015a6615000007fc70af09152f14
+2026-11-30T14:46:41.433 | ACC t_ms=115404 t_us=115404790 node=1 ctr=5478 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:41.433 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5478 t_ms=115404 hub_seq=58
+2026-11-30T14:46:41.683 | UPL ok seq=58 type=PACKET code=200 took_ms=255 fill=0 t_ms=115662
+2026-11-30T14:46:42.957 | INJ node=2 ctr=5498 state=1 flags=0x40 t_send_mono_ms=119897 hex=14ffffff400102015a7a150000574f11943bbc7452
+2026-11-30T14:46:43.596 | ACC t_ms=117561 t_us=117561477 node=2 ctr=5498 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:43.596 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5498 t_ms=117561 hub_seq=59
+2026-11-30T14:46:43.705 | UPL ok seq=59 type=PACKET code=200 took_ms=130 fill=0 t_ms=117692
+2026-11-30T14:46:45.183 | INJ node=3 ctr=5482 state=1 flags=0x60 t_send_mono_ms=122122 hex=14ffffff600103015a6a15000092566557c21ce359
+2026-11-30T14:46:45.322 | ACC t_ms=119286 t_us=119286394 node=3 ctr=5482 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:45.322 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5482 t_ms=119286 hub_seq=60
+2026-11-30T14:46:45.665 | UPL ok seq=60 type=PACKET code=200 took_ms=358 fill=0 t_ms=119650
+2026-11-30T14:46:47.406 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=121383 hub_seq=61
+2026-11-30T14:46:47.406 | HEAP free=97464 min=83076 t_ms=121383
+2026-11-30T14:46:47.422 | INJ node=4 ctr=5551 state=1 flags=0x40 t_send_mono_ms=124362 hex=14ffffff400104015aaf150000a42efc1027b6dff2
+2026-11-30T14:46:47.593 | ACC t_ms=121566 t_us=121566420 node=4 ctr=5551 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:47.593 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5551 t_ms=121566 hub_seq=62
+2026-11-30T14:46:48.109 | UPL ok seq=61 type=HUB_STATUS code=200 took_ms=709 fill=1 t_ms=122099
+2026-11-30T14:46:48.933 | UPL ok seq=62 type=PACKET code=200 took_ms=815 fill=0 t_ms=122914
+2026-11-30T14:46:49.648 | INJ node=1 ctr=5479 state=1 flags=0x40 t_send_mono_ms=126588 hex=14ffffff400101015a67150000bf4927dc4ac333fe
+2026-11-30T14:46:49.852 | ACC t_ms=123824 t_us=123824422 node=1 ctr=5479 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:49.852 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5479 t_ms=123824 hub_seq=63
+2026-11-30T14:46:49.993 | UPL ok seq=63 type=PACKET code=200 took_ms=138 fill=0 t_ms=123973
+2026-11-30T14:46:51.869 | INJ node=2 ctr=5499 state=1 flags=0x60 t_send_mono_ms=128809 hex=14ffffff600102015a7b1500005bd58371fd63186a
+2026-11-30T14:46:52.009 | ACC t_ms=125973 t_us=125973411 node=2 ctr=5499 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:52.009 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5499 t_ms=125973 hub_seq=64
+2026-11-30T14:46:52.539 | UPL ok seq=64 type=PACKET code=200 took_ms=546 fill=0 t_ms=126519
+2026-11-30T14:46:54.096 | INJ node=3 ctr=5483 state=1 flags=0x40 t_send_mono_ms=131036 hex=14ffffff400103015a6b150000b6ae05f1da2cef10
+2026-11-30T14:46:54.236 | ACC t_ms=128201 t_us=128201380 node=3 ctr=5483 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:54.236 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5483 t_ms=128201 hub_seq=65
+2026-11-30T14:46:54.516 | UPL ok seq=65 type=PACKET code=200 took_ms=277 fill=0 t_ms=128496
+2026-11-30T14:46:56.336 | INJ node=4 ctr=5552 state=1 flags=0x40 t_send_mono_ms=133276 hex=14ffffff400104015ab015000053d5dfa0c857e625
+2026-11-30T14:46:56.508 | ACC t_ms=130477 t_us=130478246 node=4 ctr=5552 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:56.508 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5552 t_ms=130477 hub_seq=66
+2026-11-30T14:46:56.647 | UPL ok seq=66 type=PACKET code=200 took_ms=141 fill=0 t_ms=130637
+2026-11-30T14:46:58.577 | INJ node=1 ctr=5480 state=1 flags=0x60 t_send_mono_ms=135516 hex=14ffffff600101015a68150000ab2cba32868a32cf
+2026-11-30T14:46:58.747 | ACC t_ms=132710 t_us=132711258 node=1 ctr=5480 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:46:58.747 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5480 t_ms=132710 hub_seq=67
+2026-11-30T14:46:59.182 | UPL ok seq=67 type=PACKET code=200 took_ms=443 fill=0 t_ms=133160
+2026-11-30T14:47:00.800 | INJ node=2 ctr=5500 state=1 flags=0x40 t_send_mono_ms=137740 hex=14ffffff400102015a7c15000025e51ac829879e33
+2026-11-30T14:47:01.002 | ACC t_ms=134972 t_us=134973081 node=2 ctr=5500 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:01.002 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5500 t_ms=134972 hub_seq=68
+2026-11-30T14:47:01.576 | UPL ok seq=68 type=PACKET code=200 took_ms=583 fill=0 t_ms=135563
+2026-11-30T14:47:03.022 | INJ node=3 ctr=5484 state=1 flags=0x40 t_send_mono_ms=139962 hex=14ffffff400103015a6c150000703d199f0c132754
+2026-11-30T14:47:03.162 | ACC t_ms=137127 t_us=137127886 node=3 ctr=5484 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:03.162 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5484 t_ms=137127 hub_seq=69
+2026-11-30T14:47:03.317 | UPL ok seq=69 type=PACKET code=200 took_ms=160 fill=0 t_ms=137302
+2026-11-30T14:47:05.271 | INJ node=4 ctr=5553 state=1 flags=0x60 t_send_mono_ms=142211 hex=14ffffff600104015ab11500000a872f06270eb999
+2026-11-30T14:47:05.411 | ACC t_ms=139375 t_us=139375999 node=4 ctr=5553 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:05.411 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5553 t_ms=139375 hub_seq=70
+2026-11-30T14:47:05.770 | UPL ok seq=70 type=PACKET code=200 took_ms=380 fill=0 t_ms=139761
+2026-11-30T14:47:07.503 | INJ node=1 ctr=5481 state=1 flags=0x40 t_send_mono_ms=144442 hex=14ffffff400101015a691500008bcd1bfac334136e
+2026-11-30T14:47:07.641 | ACC t_ms=141608 t_us=141608392 node=1 ctr=5481 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:07.641 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5481 t_ms=141608 hub_seq=71
+2026-11-30T14:47:07.922 | UPL ok seq=71 type=PACKET code=200 took_ms=287 fill=0 t_ms=141907
+2026-11-30T14:47:09.416 | MSG msg_type=NODE_OFFLINE vest_id=1 node_id=5 state=OFFLINE last_seen_age_s=120 t_ms=143383 hub_seq=72
+2026-11-30T14:47:09.416 | MSG msg_type=COMPLIANCE vest_id=1 state=NON_COMPLIANT nodes_not_ok=[5] t_ms=143383 hub_seq=73
+2026-11-30T14:47:09.725 | INJ node=2 ctr=5501 state=1 flags=0x40 t_send_mono_ms=146665 hex=14ffffff400102015a7d15000044eb93e0f70a34da
+2026-11-30T14:47:09.786 | UPL ok seq=72 type=NODE_OFFLINE code=200 took_ms=440 fill=1 t_ms=143827
+2026-11-30T14:47:09.786 | ACC t_ms=143869 t_us=143869349 node=2 ctr=5501 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:09.974 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5501 t_ms=143869 hub_seq=74
+2026-11-30T14:47:09.974 | UPL ok seq=73 type=COMPLIANCE code=200 took_ms=132 fill=1 t_ms=143959
+2026-11-30T14:47:10.145 | UPL ok seq=74 type=PACKET code=200 took_ms=168 fill=0 t_ms=144127
+2026-11-30T14:47:11.950 | INJ node=3 ctr=5485 state=1 flags=0x60 t_send_mono_ms=148890 hex=14ffffff600103015a6d1500003f4d9c5174b5a500
+2026-11-30T14:47:12.152 | ACC t_ms=146130 t_us=146131114 node=3 ctr=5485 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:12.153 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5485 t_ms=146130 hub_seq=75
+2026-11-30T14:47:12.521 | UPL ok seq=75 type=PACKET code=200 took_ms=358 fill=0 t_ms=146505
+2026-11-30T14:47:14.171 | INJ node=4 ctr=5554 state=1 flags=0x40 t_send_mono_ms=151111 hex=14ffffff400104015ab21500001a61b1c955895e11
+2026-11-30T14:47:14.310 | ACC t_ms=148275 t_us=148275557 node=4 ctr=5554 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:14.310 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5554 t_ms=148275 hub_seq=76
+2026-11-30T14:47:14.669 | UPL ok seq=76 type=PACKET code=200 took_ms=363 fill=0 t_ms=148648
+2026-11-30T14:47:16.404 | INJ node=1 ctr=5482 state=1 flags=0x40 t_send_mono_ms=153344 hex=14ffffff400101015a6a1500001cbd4d30a4bba2d9
+2026-11-30T14:47:16.575 | ACC t_ms=150546 t_us=150546839 node=1 ctr=5482 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:16.575 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5482 t_ms=150546 hub_seq=77
+2026-11-30T14:47:16.717 | UPL ok seq=77 type=PACKET code=200 took_ms=158 fill=0 t_ms=150706
+2026-11-30T14:47:18.633 | INJ node=2 ctr=5502 state=1 flags=0x60 t_send_mono_ms=155573 hex=14ffffff600102015a7e15000022fa40de3e3e46d9
+2026-11-30T14:47:19.334 | ACC t_ms=153304 t_us=153305124 node=2 ctr=5502 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:19.334 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5502 t_ms=153304 hub_seq=78
+2026-11-30T14:47:19.595 | UPL ok seq=78 type=PACKET code=200 took_ms=279 fill=0 t_ms=153585
+2026-11-30T14:47:20.877 | INJ node=3 ctr=5486 state=1 flags=0x40 t_send_mono_ms=157817 hex=14ffffff400103015a6e1500007b86244867dd37e5
+2026-11-30T14:47:21.077 | ACC t_ms=155049 t_us=155050124 node=3 ctr=5486 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:21.077 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5486 t_ms=155049 hub_seq=79
+2026-11-30T14:47:21.711 | UPL ok seq=79 type=PACKET code=200 took_ms=639 fill=0 t_ms=155704
+2026-11-30T14:47:23.096 | INJ node=4 ctr=5555 state=1 flags=0x40 t_send_mono_ms=160036 hex=14ffffff400104015ab31500006d7a6402f9987ab0
+2026-11-30T14:47:23.237 | ACC t_ms=157201 t_us=157201802 node=4 ctr=5555 state=1 batt=90 flags=0x40 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:23.237 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=HEARTBEAT battery=90 flags=64 counter=5555 t_ms=157201 hub_seq=80
+2026-11-30T14:47:23.453 | UPL ok seq=80 type=PACKET code=200 took_ms=238 fill=0 t_ms=157442
+2026-11-30T14:47:25.327 | INJ node=1 ctr=5483 state=1 flags=0x60 t_send_mono_ms=162267 hex=14ffffff600101015a6b150000a171e5d7923f6265
+2026-11-30T14:47:25.468 | ACC t_ms=159433 t_us=159433626 node=1 ctr=5483 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:25.468 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5483 t_ms=159433 hub_seq=81
+2026-11-30T14:47:25.809 | UPL ok seq=81 type=PACKET code=200 took_ms=359 fill=0 t_ms=159801
+2026-11-30T14:47:27.560 | TX dump
+2026-11-30T14:47:27.586 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-11-30T14:47:27.586 | DUMP begin t_ms=161665
+2026-11-30T14:47:27.586 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=1 heartbeat_s=60 margin_s=0 offline_timeout_s=120 msg_pending=0 msg_dropped=0
+2026-11-30T14:47:27.608 | DUMP global rx_total=6442 drop_len=6056 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T14:47:27.609 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=6442 (=rx_total+queue_full)
+2026-11-30T14:47:27.631 | DUMP node=1 state=WORN last_counter=5483 last_seen_ms=159433 accepted=17 dup=72 replay=0 gap=1000 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T14:47:27.631 | DUMP node=2 state=WORN last_counter=5502 last_seen_ms=153304 accepted=16 dup=75 replay=5 gap=1000 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T14:47:27.653 | DUMP node=3 state=WORN last_counter=5486 last_seen_ms=155049 accepted=18 dup=77 replay=0 gap=1000 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T14:47:27.653 | DUMP node=4 state=WORN last_counter=5555 last_seen_ms=157201 accepted=17 dup=79 replay=0 gap=1069 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T14:47:27.675 | DUMP node=5 state=OFFLINE last_counter=11 last_seen_ms=23046 accepted=2 dup=8 replay=0 gap=1010 hmac_fail=0 battery=90 flags=0x40
+2026-11-30T14:47:27.675 | DUMP persist pending=0 writes=72 write_fails=1 dropped=0 last_us=2634 max_us=3255 avg_us=2614
+2026-11-30T14:47:27.675 | DUMP proc count=6442 last_us=32 max_us=487 avg_us=68 over_10ms=0
+2026-11-30T14:47:27.795 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T14:47:27.795 | DUMP end
+2026-11-30T14:47:27.795 | UPLINK fill=0 head_seq=0 next_seq=82 dropped=0 superseded=0 in_flight=0 wifi=CONNECTED retry_backoff_ms=1000 posts=83 post_fails=1 t_ms=161777
+2026-11-30T14:47:27.812 | STEP reset the hub by the USB RTS line
+2026-11-30T14:47:28.046 | ESP-ROM:esp32s3-20210327
+2026-11-30T14:47:28.046 | Build:Mar 27 2021
+2026-11-30T14:47:28.046 | rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-11-30T14:47:28.046 | SPIWP:0xee
+2026-11-30T14:47:28.046 | mode:DIO, clock div:1
+2026-11-30T14:47:28.046 | load:0x3fce2820,len:0x10cc
+2026-11-30T14:47:28.046 | load:0x403c8700,len:0xc2c
+2026-11-30T14:47:28.046 | load:0x403cb700,len:0x30b0
+2026-11-30T14:47:28.046 | entry 0x403c88b8
+2026-11-30T14:47:28.537 | 
+2026-11-30T14:47:28.537 | HUB boot (S3 receive path)
+2026-11-30T14:47:28.537 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-11-30T14:47:28.537 | BOOT reset_reason=1
+2026-11-30T14:47:28.537 | BOOT registry_ok=1 accept_enabled=1 vest=0x01
+2026-11-30T14:47:28.537 | BOOT node 1 last_counter=5483 state=UNKNOWN
+2026-11-30T14:47:28.537 | BOOT node 2 last_counter=5502 state=UNKNOWN
+2026-11-30T14:47:28.608 | BOOT node 3 last_counter=5486 state=UNKNOWN
+2026-11-30T14:47:28.608 | BOOT node 4 last_counter=5555 state=UNKNOWN
+2026-11-30T14:47:28.608 | BOOT node 5 last_counter=11 state=UNKNOWN
+2026-11-30T14:47:28.608 | MSG msg_type=HUB_BOOT vest_id=1 reset_reason=1 fw=s5-hub-logic t_ms=383 hub_seq=0
+2026-11-30T14:47:28.608 | BOOT scan started=1 interval=100 ms window=100 ms
+2026-11-30T14:47:28.608 | HUB running=1
+2026-11-30T14:47:28.725 | UPLINK start wifi=on ssid=<ssid> gw=192.168.29.208:8080 token=set t_ms=443
+2026-11-30T14:47:28.726 | WIFI connecting t_ms=445
+2026-11-30T14:47:30.224 | WIFI connected ip=192.168.29.40 rssi=-55 t_ms=1946
+2026-11-30T14:47:30.446 | STEP boot epoch 2 at the gateway
+2026-11-30T14:47:30.446 | INJ node=1 ctr=5484 state=1 flags=0x60 t_send_mono_ms=167386 hex=14ffffff600101015a6c150000531bf40a16961a72
+2026-11-30T14:47:30.467 | UPL ok seq=0 type=HUB_BOOT code=200 took_ms=337 fill=0 t_ms=2283
+2026-11-30T14:47:30.467 | ACC t_ms=2290 t_us=2290965 node=1 ctr=5484 state=1 batt=90 flags=0x60 missed=0 prev=UNKNOWN now=WORN
+2026-11-30T14:47:30.580 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5484 t_ms=2290 hub_seq=1
+2026-11-30T14:47:31.032 | UPL ok seq=1 type=PACKET code=200 took_ms=452 fill=0 t_ms=2754
+2026-11-30T14:47:32.685 | INJ node=2 ctr=5503 state=1 flags=0x60 t_send_mono_ms=169625 hex=14ffffff600102015a7f150000cce9923222ec159d
+2026-11-30T14:47:33.356 | ACC t_ms=5068 t_us=5068997 node=2 ctr=5503 state=1 batt=90 flags=0x60 missed=0 prev=UNKNOWN now=WORN
+2026-11-30T14:47:33.356 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5503 t_ms=5068 hub_seq=2
+2026-11-30T14:47:33.698 | UPL ok seq=2 type=PACKET code=200 took_ms=346 fill=0 t_ms=5420
+2026-11-30T14:47:34.913 | INJ node=3 ctr=5487 state=1 flags=0x60 t_send_mono_ms=171853 hex=14ffffff600103015a6f150000399bd3f7619855cf
+2026-11-30T14:47:35.115 | ACC t_ms=6823 t_us=6824015 node=3 ctr=5487 state=1 batt=90 flags=0x60 missed=0 prev=UNKNOWN now=WORN
+2026-11-30T14:47:35.115 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5487 t_ms=6823 hub_seq=3
+2026-11-30T14:47:35.472 | UPL ok seq=3 type=PACKET code=200 took_ms=359 fill=0 t_ms=7199
+2026-11-30T14:47:37.141 | INJ node=4 ctr=5556 state=1 flags=0x60 t_send_mono_ms=174081 hex=14ffffff600104015ab4150000967ad1f20d96edab
+2026-11-30T14:47:37.343 | ACC t_ms=9060 t_us=9061206 node=4 ctr=5556 state=1 batt=90 flags=0x60 missed=0 prev=UNKNOWN now=WORN
+2026-11-30T14:47:37.343 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5556 t_ms=9060 hub_seq=4
+2026-11-30T14:47:37.622 | UPL ok seq=4 type=PACKET code=200 took_ms=265 fill=0 t_ms=9343
+2026-11-30T14:47:39.384 | INJ node=5 ctr=12 state=1 flags=0x60 t_send_mono_ms=176324 hex=14ffffff600105015a0c000000053b4fe63b67a879
+2026-11-30T14:47:39.411 | ACC t_ms=11229 t_us=11230111 node=5 ctr=12 state=1 batt=90 flags=0x60 missed=0 prev=UNKNOWN now=WORN
+2026-11-30T14:47:39.412 | MSG msg_type=PACKET vest_id=1 node_id=5 state=WORN pkt_type=EVENT battery=90 flags=96 counter=12 t_ms=11229 hub_seq=5
+2026-11-30T14:47:39.525 | MSG msg_type=COMPLIANCE vest_id=1 state=COMPLIANT nodes_not_ok=[] t_ms=11229 hub_seq=6
+2026-11-30T14:47:39.666 | UPL ok seq=5 type=PACKET code=200 took_ms=148 fill=1 t_ms=11391
+2026-11-30T14:47:39.837 | UPL ok seq=6 type=COMPLIANCE code=200 took_ms=172 fill=0 t_ms=11563
+2026-11-30T14:47:41.627 | INJ node=1 ctr=5485 state=1 flags=0x60 t_send_mono_ms=178567 hex=14ffffff600101015a6d150000c2136947d4973615
+2026-11-30T14:47:41.768 | ACC t_ms=13473 t_us=13473997 node=1 ctr=5485 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:41.768 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5485 t_ms=13473 hub_seq=7
+2026-11-30T14:47:42.297 | UPL ok seq=7 type=PACKET code=200 took_ms=544 fill=0 t_ms=14027
+2026-11-30T14:47:43.858 | INJ node=2 ctr=5504 state=1 flags=0x60 t_send_mono_ms=180798 hex=14ffffff600102015a80150000e21958b52a0deedc
+2026-11-30T14:47:43.984 | ACC t_ms=15703 t_us=15703644 node=2 ctr=5504 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:43.984 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5504 t_ms=15703 hub_seq=8
+2026-11-30T14:47:44.651 | UPL ok seq=8 type=PACKET code=200 took_ms=667 fill=0 t_ms=16374
+2026-11-30T14:47:46.085 | INJ node=3 ctr=5488 state=1 flags=0x60 t_send_mono_ms=183025 hex=14ffffff600103015a7015000054ffab72d44069dd
+2026-11-30T14:47:46.256 | ACC t_ms=17966 t_us=17967010 node=3 ctr=5488 state=1 batt=90 flags=0x60 missed=0 prev=WORN now=WORN
+2026-11-30T14:47:46.257 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=5488 t_ms=17966 hub_seq=9
+2026-11-30T14:47:46.741 | UPL ok seq=9 type=PACKET code=200 took_ms=489 fill=0 t_ms=18463
+2026-11-30T14:47:48.318 | TX dump
+2026-11-30T14:47:48.350 | FW hub=2d8c0057 common=f17ef75b dirty=0 hooks=1
+2026-11-30T14:47:48.350 | DUMP begin t_ms=20169
+2026-11-30T14:47:48.350 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T14:47:48.372 | DUMP global rx_total=801 drop_len=761 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T14:47:48.373 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=801 (=rx_total+queue_full)
+2026-11-30T14:47:48.395 | DUMP node=1 state=WORN last_counter=5485 last_seen_ms=13473 accepted=2 dup=9 replay=0 gap=0 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T14:47:48.395 | DUMP node=2 state=WORN last_counter=5504 last_seen_ms=15703 accepted=2 dup=7 replay=0 gap=0 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T14:47:48.417 | DUMP node=3 state=WORN last_counter=5488 last_seen_ms=17966 accepted=2 dup=8 replay=0 gap=0 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T14:47:48.417 | DUMP node=4 state=WORN last_counter=5556 last_seen_ms=9060 accepted=1 dup=4 replay=0 gap=0 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T14:47:48.439 | DUMP node=5 state=WORN last_counter=12 last_seen_ms=11229 accepted=1 dup=4 replay=0 gap=0 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T14:47:48.439 | DUMP persist pending=0 writes=8 write_fails=0 dropped=0 last_us=2186 max_us=3056 avg_us=2444
+2026-11-30T14:47:48.439 | DUMP proc count=801 last_us=38 max_us=378 avg_us=66 over_10ms=0
+2026-11-30T14:47:48.439 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T14:47:48.439 | DUMP end
+2026-11-30T14:47:48.567 | UPLINK fill=0 head_seq=0 next_seq=10 dropped=0 superseded=0 in_flight=0 wifi=CONNECTED retry_backoff_ms=1000 posts=10 post_fails=0 t_ms=20270
+2026-11-30T14:47:48.571 | STEP hub messages logged: 92
+2026-11-30T14:47:48.586 | ANALYZE {
+2026-11-30T14:47:48.586 | ANALYZE  "hub_messages": 92,
+2026-11-30T14:47:48.586 | ANALYZE  "types": {
+2026-11-30T14:47:48.586 | ANALYZE   "HUB_BOOT": 2,
+2026-11-30T14:47:48.586 | ANALYZE   "PACKET": 78,
+2026-11-30T14:47:48.586 | ANALYZE   "COMPLIANCE": 5,
+2026-11-30T14:47:48.586 | ANALYZE   "NODE_REBOOT": 1,
+2026-11-30T14:47:48.586 | ANALYZE   "COUNTER_ANOMALY": 1,
+2026-11-30T14:47:48.586 | ANALYZE   "COUNTER_RESET": 1,
+2026-11-30T14:47:48.586 | ANALYZE   "HUB_FAULT": 1,
+2026-11-30T14:47:48.586 | ANALYZE   "HUB_STATUS": 2,
+2026-11-30T14:47:48.586 | ANALYZE   "NODE_OFFLINE": 1
+2026-11-30T14:47:48.586 | ANALYZE  },
+2026-11-30T14:47:48.586 | ANALYZE  "boots": 2,
+2026-11-30T14:47:48.586 | ANALYZE  "epochs": [
+2026-11-30T14:47:48.586 | ANALYZE   1,
+2026-11-30T14:47:48.586 | ANALYZE   2
+2026-11-30T14:47:48.586 | ANALYZE  ],
+2026-11-30T14:47:48.586 | ANALYZE  "lost_responses": [
+2026-11-30T14:47:48.586 | ANALYZE   [
+2026-11-30T14:47:48.586 | ANALYZE    1,
+2026-11-30T14:47:48.586 | ANALYZE    9
+2026-11-30T14:47:48.586 | ANALYZE   ]
+2026-11-30T14:47:48.586 | ANALYZE  ],
+2026-11-30T14:47:48.586 | ANALYZE  "lost_then_dedup": [
+2026-11-30T14:47:48.586 | ANALYZE   [
+2026-11-30T14:47:48.586 | ANALYZE    1,
+2026-11-30T14:47:48.586 | ANALYZE    9
+2026-11-30T14:47:48.586 | ANALYZE   ]
+2026-11-30T14:47:48.586 | ANALYZE  ]
+2026-11-30T14:47:48.586 | ANALYZE }
+2026-11-30T14:47:48.586 | ANALYZE VERDICT PASS
+2026-11-30T14:47:48.588 | ANALYZE {
+2026-11-30T14:47:48.588 | ANALYZE  "stored": 92,
+2026-11-30T14:47:48.588 | ANALYZE  "schema": {
+2026-11-30T14:47:48.588 | ANALYZE   "ok": 92
+2026-11-30T14:47:48.588 | ANALYZE  },
+2026-11-30T14:47:48.588 | ANALYZE  "epochs": 2,
+2026-11-30T14:47:48.588 | ANALYZE  "gaps": {}
+2026-11-30T14:47:48.588 | ANALYZE }
+2026-11-30T14:47:48.588 | ANALYZE VERDICT PASS
+2026-11-30T14:47:48.588 | RESULT TC-51 step 2/3 on this run: VERDICT PASS
+2026-11-30T14:47:48.607 | VERDICT PASS VERDICT PASS
+# RESULT,PASS,2026-11-30T14:50:00.726,fw 2d8c0057: 92 messages stored, schema ok, no hub_seq gaps

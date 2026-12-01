@@ -285,7 +285,7 @@ def cmd_tc76(a):
         r.open_injector()
         # warm-up (first TC-76 try 2026-11-29, FAIL kept): with no stub before the run the hub sits in its 30 s retry
         # backoff (spec 10.2) and the first packets measure that wait. Measure only after one delivery and an empty buffer.
-        r.wait_stored(lambda x: True, 45, "a first delivery after the stub started (hub retry backoff <= 30 s)")
+        r.wait_stored(lambda x: True, 75, "a first delivery after the stub started (retry backoff <= 30 s, or the next 60 s HUB_STATUS when the buffer is empty)")
         r.wait_empty(30)
         r.note("STEP warm-up done: hub delivered to this stub run, buffer empty")
         ctr0 = r.dump_counters().get(2, 0) + 100
@@ -638,9 +638,10 @@ def dump_nodes(r):
     nodes, wifi = {}, None
     time.sleep(0.3)                                        # the UPLINK line follows DUMP end
     for ln in r.cap.lines[m:]:
-        mm = re.search(r"^DUMP node=(\d) .*last_counter=(\d+) .*accepted=(\d+)", ln)
+        mm = re.search(r"^DUMP node=(\d) .*last_counter=(\d+) .*accepted=(\d+)(?: dup=(\d+))?", ln)
         if mm:
-            nodes[int(mm.group(1))] = {"last_counter": int(mm.group(2)), "accepted": int(mm.group(3))}
+            nodes[int(mm.group(1))] = {"last_counter": int(mm.group(2)), "accepted": int(mm.group(3)),
+                                       "dup": int(mm.group(4) or 0)}
         mw = re.search(r"^UPLINK .*\bwifi=(\w+)", ln)
         if mw:
             wifi = mw.group(1)
@@ -653,9 +654,19 @@ def cmd_beacon(a):
     import inject
     want_wifi = a.wifi
     n_pkts = int(a.minutes * 6)
-    r = Run(a, a.tc, ["plan: step 1 one packet (5 copies) from each of nodes 1-5, all accepted; step 2 beacon node %d, one "
-                      "single-copy packet every 10 s for %g min (%d packets) with Wi-Fi %s; pass: accepted >= 99 %%"
-                      % (a.node, a.minutes, n_pkts, want_wifi)])
+    ev = a.copies > 1
+    plan = ("plan: step 1 one packet (5 copies) from each of nodes 1-5, all accepted; step 2 beacon node %d, one "
+            "single-copy packet every 10 s for %g min (%d packets) with Wi-Fi %s; pass: accepted >= 99 %%"
+            % (a.node, a.minutes, n_pkts, want_wifi))
+    if ev:
+        plan = ("plan: step 1 one packet (5 copies) from each of nodes 1-5, all accepted; step 2 node %d, one scripted event of %d "
+                "copies %d ms apart every 10 s for %g min (%d events) with Wi-Fi %s; pass (owner deviation, DECISIONS 2026-11-30 "
+                "S7 report 3): events with >= 1 copy accepted >= %g %% AND single packets (one single-copy packet of node %d "
+                "5 s after each event, accepted delta) >= %g %%"
+                % (a.node, a.copies, a.spacing, a.minutes, n_pkts, want_wifi, a.event_pass, a.probe_node, a.copy_pass))
+    r = Run(a, a.tc, [plan]
+          + (["reduced count, deadline: %d packets instead of 360 (DECISIONS 2026-11-30 fast-track cut list)" % n_pkts]
+             if a.minutes < 60 else []))
     try:
         r.open_injector()                                  # 5 copies for step 1
         nodes0, wifi0 = dump_nodes(r)
@@ -673,10 +684,11 @@ def cmd_beacon(a):
         ok1 = got == [1, 2, 3, 4, 5]
         r.note("CHECK step 1: accepted from nodes %s (want 1-5): %s" % (got, "ok" if ok1 else "FAIL"))
         r.inj.s.close()
-        r.inj = inject.InjectorLink(a.inj, copies=1, spacing_ms=500)
+        r.inj = inject.InjectorLink(a.inj, copies=a.copies, spacing_ms=a.spacing)
         acc0 = nodes1[a.node]["accepted"]
+        pacc0 = nodes1.get(a.probe_node, {}).get("accepted", 0)
         m0 = r.mark()
-        r.note("STEP 2 beacon: node %d, %d single-copy packets, 10 s apart" % (a.node, n_pkts))
+        r.note("STEP 2 beacon: node %d, %d %s, 10 s apart" % (a.node, n_pkts, "events of %d copies" % a.copies if ev else "single-copy packets"))
         t0, sent, unconfirmed = time.time(), 0, 0
         for i in range(n_pkts):
             while time.time() < t0 + i * 10.0:
@@ -687,11 +699,23 @@ def cmd_beacon(a):
                 sent += 1
             else:
                 unconfirmed += 1
+            if ev:                                         # single-packet check: one single-copy packet of the probe node at +5 s
+                while time.time() < t0 + i * 10.0 + 5.0:
+                    time.sleep(0.1)
+                ctr[a.probe_node] += 1
+                r.inj.copies = 1
+                ok_s = r.inj.send(inject.signed(a.probe_node, ctr[a.probe_node], 1, batt=90, flags=FLAG_HB))
+                r.inj.copies = a.copies
+                if not ok_s:
+                    unconfirmed += 1
             if i % 60 == 59:
                 r.note("STEP beacon progress: %d of %d sent" % (i + 1, n_pkts))
         time.sleep(3.0)
         nodes2, wifi2 = dump_nodes(r)
         acc = nodes2[a.node]["accepted"] - acc0
+        # one 5-copy burst is heard several times by the scanner, so 'dup' does not count copies (first try at bf1cfb5,
+        # 1071 of 900, invalid): the single-packet rate is measured on single-copy packets of the probe node instead
+        copies_rx = nodes2.get(a.probe_node, {}).get("accepted", 0) - pacc0
         wifi_lines = sum(1 for ln in r.cap.lines[m0:] if re.search(r"^WIFI attempt failed", ln))
         ok_wifi2 = {"connected": wifi2 == "CONNECTED", "off": wifi2 == "DISABLED" and wifi_lines == 0}.get(
             want_wifi, wifi2 not in ("CONNECTED", "DISABLED") and wifi_lines > 0)
@@ -700,6 +724,23 @@ def cmd_beacon(a):
                "during the beacon %d" % (a.node, sent, unconfirmed, acc, n_pkts, pct, wifi2, wifi_lines))
         r.note("CHECK Wi-Fi %s for the whole beacon (end state %s, %d failed attempts): %s" % (want_wifi, wifi2, wifi_lines,
                                                                                             "ok" if ok_wifi2 else "FAIL"))
+        if ev:
+            n_copies = n_pkts
+            cpct = 100.0 * copies_rx / n_copies
+            r.note("RESULT single packets node=%d accepted=%d of %d = %.2f %% (one single-copy packet 5 s after each event)"
+                   % (a.probe_node, copies_rx, n_copies, cpct))
+            ok_e = unconfirmed == 0 and pct >= a.event_pass
+            ok_c = cpct >= a.copy_pass
+            r.note("CHECK step 2 event level: %d of %d events = %.2f %% >= %g %% with every send confirmed: %s"
+                   % (acc, n_pkts, pct, a.event_pass, "ok" if ok_e else "FAIL"))
+            r.note("CHECK step 2 single packet: %d of %d copies = %.2f %% >= %g %%: %s" % (copies_rx, n_copies, cpct, a.copy_pass,
+                                                                                       "ok" if ok_c else "FAIL"))
+            if unconfirmed:
+                return r.close("BLOCKED", "%d sends not confirmed by the injector (setup)" % unconfirmed)
+            ok = ok1 and ok_e and ok_c and ok_wifi2
+            return r.close("PASS" if ok else "FAIL", "events %d/%d = %.2f %% (>= %g %%), copies %d/%d = %.2f %% (>= %g %%), nodes 1-5 %s, "
+                           "Wi-Fi %s" % (acc, n_pkts, pct, a.event_pass, copies_rx, n_copies, cpct, a.copy_pass,
+                                         "ok" if ok1 else "MISSING", want_wifi))
         ok2 = unconfirmed == 0 and pct >= 99.0
         r.note("CHECK step 2: %.2f %% >= 99 %% with every send confirmed by the injector: %s" % (pct, "ok" if ok2 else "FAIL"))
         if unconfirmed:
@@ -711,6 +752,147 @@ def cmd_beacon(a):
         return r.close("FAIL", str(e))
 
 
+def node_ctr(cap, timeout_s=4.0):
+    """The node's last used counter from its 'show' answer (NODE ... ctr=<n>)."""
+    cap.send("show")
+    ln = cap.wait_for(lambda s: s.startswith("NODE run="), timeout_s)
+    m = re.search(r"\bctr=(\d+)", ln or "")
+    return int(m.group(1)) if m else None
+
+
+def cmd_tc71(a):
+    """TC-71 smoke (S7, DECISIONS 2026-11-30 fast-track: scripted events on a node through the hook, no hands): a real
+    FOOT node with test hooks (sleep off, grace from provisioning) changes state by the 'adc' hook (2000 = WORN, 50 =
+    NOT_WORN); each change is one real event (5 copies 500 ms apart, on air). An event counts as received if the hub has
+    an ACC line of that node with a counter in (counter before, counter after] and the new state. Pass >= 99 %."""
+    r = Run(a, a.tc, ["plan: real FOOT node %s (node %d, test hooks, sleep off) on air, %d state changes by the adc hook, one every "
+                      "%g s, Wi-Fi connected, uplink posting; event received = hub ACC of node %d with a counter between the node's "
+                      "counter before and after the change and the new state; pass >= 99 %% (smoke; full TC-71 in S9)"
+                      % (a.node_port, a.node, a.events, a.period, a.node)]
+            + (["reduced count, deadline: %d events on 1 node instead of 100 per node" % a.events] if a.events < 100 else
+               ["smoke: 100 events on 1 node (S9 runs the full TC-71)"]))
+    ncap = None
+    try:
+        nodes0, wifi0 = dump_nodes(r)
+        ok_w = wifi0 == "CONNECTED"
+        r.note("CHECK Wi-Fi state at start: %s (want CONNECTED): %s" % (wifi0, "ok" if ok_w else "FAIL"))
+        if not ok_w:
+            raise Fail("setup: the hub Wi-Fi is %s" % wifi0)
+        t_wait = time.time() + 150                            # a sleeping node has no USB port: wait for a wake (heartbeat)
+        while ncap is None:
+            try:
+                ncap = logger.Capture(a.node_port, 115200, r.path[:-4] + ".node.log", ["node capture for %s" % r.path])
+            except Exception:
+                if time.time() > t_wait:
+                    raise Fail("setup: node port %s did not appear within 150 s" % a.node_port)
+                time.sleep(0.3)
+        ncap.send("sleep off")
+        time.sleep(1.0)
+        ncap.send("adc 50")                                   # start NOT_WORN
+        time.sleep(a.period)
+        c_start = node_ctr(ncap)
+        if c_start is None:
+            raise Fail("setup: the node does not answer 'show'")
+        r.note("STEP node counter at start %d; %d events follow" % (c_start, a.events))
+        events = []
+        state = 0
+        t0 = time.time()
+        for i in range(a.events):
+            while time.time() < t0 + i * a.period:
+                time.sleep(0.05)
+            c0 = node_ctr(ncap)
+            state ^= 1
+            ncap.send("adc %d" % (2000 if state else 50))
+            while time.time() < t0 + (i + 1) * a.period - 1.0:
+                time.sleep(0.05)
+            c1 = node_ctr(ncap)
+            events.append((i, state, c0, c1))
+            if i % 20 == 19:
+                r.note("STEP tc71 progress: %d of %d events" % (i + 1, a.events))
+        time.sleep(3.0)
+        acc = []
+        for ln in r.cap.lines:
+            m = re.search(r"^ACC .*\bnode=(\d) ctr=(\d+) state=(\d)", ln)
+            if m and int(m.group(1)) == a.node:
+                acc.append((int(m.group(2)), int(m.group(3))))
+        got, lost, bad = 0, [], []
+        for i, st, c0, c1 in events:
+            if c0 is None or c1 is None or c1 <= c0:
+                bad.append(i)
+                continue
+            if any(c0 < c <= c1 and s == st for c, s in acc):
+                got += 1
+            else:
+                lost.append(i)
+        n = len(events) - len(bad)
+        pct = 100.0 * got / n if n else 0.0
+        r.note("RESULT tc71 node=%d events=%d judged=%d received=%d = %.2f %%; lost %s; no node counter change (setup) %s"
+               % (a.node, len(events), n, got, pct, lost[:20], bad[:20]))
+        if len(bad) > len(events) // 10:
+            return r.close("BLOCKED", "%d of %d state changes made no node transmission (setup)" % (len(bad), len(events)))
+        ok = pct >= 99.0
+        r.note("CHECK event reception %.2f %% >= 99 %%: %s" % (pct, "ok" if ok else "FAIL"))
+        return r.close("PASS" if ok else "FAIL", "TC-71 smoke %d/%d events = %.2f %% (>= 99 %%), real node %d on air, Wi-Fi connected"
+                       % (got, n, pct, a.node))
+    except Fail as e:
+        return r.close("FAIL", str(e))
+    finally:
+        if ncap:
+            if not a.leave_awake:                              # --leave-awake: the caller factory-resets the node next
+                try:
+                    ncap.send("sleep on")
+                except Exception:
+                    pass
+            ncap.close()
+
+
+def cmd_tc51(a):
+    """TC-51 row from the TC-50 log analysis (DECISIONS 2026-11-30 S7 report 2 Q5 A): step 1 = the host serializer tests
+    tagged TC-51 (test/host binary output given with --host-out), steps 2-3 = s7_check tc51 (schema of every stored
+    message, hub_seq gap-free per epoch) on the gateway file of a TC-50 evidence run. No board is used."""
+    import s7_check
+    import contextlib
+    import io
+    repo = os.path.dirname(HERE)
+    src = os.path.join(repo, "test_logs", "S7", a.from_log + ".gw.jsonl")
+    if not os.path.exists(src):
+        sys.exit("ERROR: no gateway file %s" % src)
+    path = logger.log_path("TC-51", sprint="S7")
+    if os.path.exists(path):
+        sys.exit("ERROR: %s already exists" % path)
+    if subprocess.run(["git", "diff", "--quiet", "HEAD"], cwd=repo).returncode != 0:
+        sys.exit("ERROR: tracked files are modified: commit before an evidence run (HEAD sha names the log)")
+    host = [ln.rstrip() for ln in open(a.host_out, encoding="utf-8", errors="replace") if "\tTC-51\t" in ln or ln.startswith("SUMMARY")]
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        for h in ["tc=TC-51", "sha=%s" % logger.git_sha7(), "date=%s" % logger.now_iso(),
+                  "tool=s7_bench.py tc51 (no board: host tests + analysis of %s)" % a.from_log, "mode=evidence",
+                  "method: DECISIONS 2026-11-30 S7 report 2 Q5 A (TC-51 row from the TC-50 log analysis)",
+                  "gateway_log=%s.gw.jsonl" % a.from_log]:
+            f.write("# %s\n" % h)
+    tests = [ln for ln in host if ln.startswith("TEST")]
+    ok1 = bool(tests) and all("\tPASS" in ln for ln in tests) and any(re.search(r"\bfailed=0\b", ln) for ln in host
+                                                                       if ln.startswith("SUMMARY"))
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = s7_check.main(["tc51", "--gateway", src])
+    out = buf.getvalue().strip().splitlines()
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        def note(s):
+            f.write("%s | %s\n" % (logger.now_iso(), s))
+        for ln in host:
+            note("HOST " + ln)
+        note("CHECK step 1 host serializer tests TC-51 (every msg_type): %s" % ("ok" if ok1 else "FAIL"))
+        for ln in out:
+            note("ANALYZE " + ln)
+        ok2 = rc == 0
+        note("CHECK steps 2-3 on %s (schema of every stored message, hub_seq gap-free per epoch): %s" % (a.from_log, "ok" if ok2 else "FAIL"))
+        v = "PASS" if ok1 and ok2 else "FAIL"
+        note("VERDICT %s TC-51: host serializer %s, %s" % (v, "ok" if ok1 else "FAIL", out[-1] if out else "no analyzer output"))
+    print("log: %s" % path)
+    print("VERDICT %s" % v)
+    return 0 if v == "PASS" else 1
+
+
 def cmd_soak(a):
     """TC-77 (S7: 4 h preliminary, S9: 24 h): the rig running normally. Nodes 1-5 by the injector, one heartbeat each per
     minute and a state change every 10 min per node (staggered), gateway stub storing everything, Wi-Fi connected.
@@ -718,15 +900,17 @@ def cmd_soak(a):
     import soak_monitor
     import contextlib
     import io
-    r = Run(a, a.tc, ["plan: %g h; injector nodes 1-5 heartbeat every 60 s, WORN/NOT_WORN change every 10 min per node "
-                      "(staggered 2 min); hub HEAP line every 60 s; analyzer soak_monitor --hours %g" % (a.hours, a.hours)])
+    total_h = a.warmup + a.hours
+    r = Run(a, a.tc, ["plan: %g h warm-up + %g h judged; injector nodes 1-5 heartbeat every 60 s, WORN/NOT_WORN change every 10 min "
+                      "per node (staggered 2 min); hub HEAP line every 60 s; analyzer soak_monitor --hours %g --warmup-h %g (heap start "
+                      "value after the warm-up, DECISIONS 2026-11-30 Q6 A)" % (a.warmup, a.hours, a.hours, a.warmup)])
     try:
         r.open_injector()
         r.fresh_boot()
         ctr = {n: c + 1000 for n, c in r.dump_counters().items()}
         state = {n: 1 for n in range(1, 6)}
         t0 = time.time()
-        end = t0 + a.hours * 3600.0
+        end = t0 + total_h * 3600.0
         minute = 0
         while time.time() < end:
             for n in range(1, 6):
@@ -737,13 +921,13 @@ def cmd_soak(a):
                 r.send(n, ctr[n], state[n], FLAG_EV if change else FLAG_HB)
             minute += 1
             if minute % 30 == 0:
-                r.note("STEP soak progress: %d min of %d" % (minute, int(a.hours * 60)))
+                r.note("STEP soak progress: %d min of %d" % (minute, int(total_h * 60)))
             while time.time() < t0 + minute * 60.0 and time.time() < end:
                 time.sleep(0.5)
         r.wait_empty(60)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            rc = soak_monitor.main(["--serial", r.path, "--gateway", r.gw_path, "--hours", str(a.hours)])
+            rc = soak_monitor.main(["--serial", r.path, "--gateway", r.gw_path, "--hours", str(a.hours), "--warmup-h", str(a.warmup)])
         for ln in buf.getvalue().splitlines():
             r.note("ANALYZE " + ln)
         last = buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else "no analyzer output"
@@ -983,7 +1167,7 @@ def cmd_tc72(a):
     """TC-72 re-run step 4: processing time with Wi-Fi active (uplink posting while packets are injected)."""
     import inject
     r = Run(a, "TC-72", ["plan: fresh boot; 1000 valid packets (nodes 1-5) via the hub inject hook at ~30/s while the uplink "
-                         "posts (Wi-Fi connected); then a burst of 25 (5 nodes x 5 copies) written in one go; pass: proc max <= "
+                         "posts (Wi-Fi connected); then a burst of 25 (5 nodes x 5 copies), hook lines 5 ms apart; pass: proc max <= "
                          "10 ms, over_10ms 0, queue_full 0, burst 25/25 processed (accepted +1, dup +4 per node), UPL ok lines seen"])
     try:
         r.fresh_boot()
@@ -1002,8 +1186,10 @@ def cmd_tc72(a):
         for n in range(1, 6):
             ctr[n] += 1
             burst += [inject.signed(n, ctr[n], 1)] * 5
-        r.note("STEP burst of 25 in one write")
-        r.cap.ser.write("".join("inject %s\n" % p.hex() for p in burst).encode())
+        r.note("STEP burst of 25, hook lines paced 5 ms apart (DECISIONS 2026-11-30 Q3 A: one write overflowed the hub serial RX)")
+        for p in burst:
+            r.cap.ser.write(("inject %s\n" % p.hex()).encode())
+            time.sleep(0.005)
         time.sleep(3.0)
         s2 = snap(r)
         d = inject.diff(s1, s2)
@@ -1057,11 +1243,27 @@ def main(argv=None):
     p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
     p.add_argument("--wifi", choices=("connected", "failing", "off"), required=True, help="off: hub without Wi-Fi settings (uplink DISABLED)")
     p.add_argument("--node", type=int, default=3); p.add_argument("--minutes", type=float, default=60.0)
+    p.add_argument("--copies", type=int, default=1, help="5 = scripted events (DECISIONS 2026-11-30 S7 report 3)")
+    p.add_argument("--spacing", type=int, default=500, help="ms between copies")
+    p.add_argument("--probe-node", type=int, default=4, help="node of the single-copy packets (event mode)")
+    p.add_argument("--event-pass", type=float, default=99.0); p.add_argument("--copy-pass", type=float, default=94.0)
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_beacon)
+    p = sub.add_parser("tc51")
+    p.add_argument("--from-log", required=True, help="TC-50 evidence log name, e.g. TC-50_7992814")
+    p.add_argument("--host-out", required=True, help="output of test/host ppe_host_tests.exe")
+    p.set_defaults(fn=cmd_tc51)
+    p = sub.add_parser("tc71")
+    p.add_argument("--tc", default="TC-71"); p.add_argument("--hub", required=True); p.add_argument("--node-port", required=True)
+    p.add_argument("--node", type=int, default=1); p.add_argument("--events", type=int, default=100)
+    p.add_argument("--period", type=float, default=8.0, help="s per event (node grace must be shorter)")
+    p.add_argument("--leave-awake", action="store_true", help="do not send 'sleep on' at the end")
+    p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
+    p.set_defaults(fn=cmd_tc71)
     p = sub.add_parser("soak")
     p.add_argument("--tc", default="TC-77"); p.add_argument("--hub", required=True); p.add_argument("--inj", required=True)
-    p.add_argument("--hours", type=float, default=4.0)
+    p.add_argument("--hours", type=float, default=4.0, help="judged hours after the warm-up")
+    p.add_argument("--warmup", type=float, default=1.0, help="hours before the heap start value (Q6 A: 1)")
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_soak)
     p = sub.add_parser("rerun")
