@@ -1,0 +1,38 @@
+# tc=TC-60
+# sha=3bab593
+# date=2026-11-30T09:24:59.773
+# tool=tools/s8_bench.py tc-60
+# mode=evidence
+# equipment: PC only (no board); gateway stub SC-05 + dashboard/dashboard.py in the driver process on 127.0.0.1; browser Microsoft Edge 158.0.4370.45 headless (EQ browser); messages checked by tools/schema/uplink.schema.json
+# display = the page's own DOM text reported after each render (POST /api/seen); times = PC wall clock
+# count: full test-plan count
+2026-11-30T09:25:00.735 | page up: first report received
+2026-11-30T09:25:00.735 | STEP 0 hub boot: every node UNKNOWN, vest NON_COMPLIANT
+2026-11-30T09:25:01.740 | OK   HUB_BOOT: shown 1.001 s after arrival (limit 5 s)
+2026-11-30T09:25:01.740 | STEP 1 one EVENT per node: states, battery (incl. low and n/a), low-battery flag, last seen (some with age_ms)
+2026-11-30T09:25:02.781 | OK   EVENT node 1 WORN batt 95 age_ms 0: shown 1.032 s after arrival (limit 5 s)
+2026-11-30T09:25:03.794 | OK   EVENT node 2 NOT_WORN batt 15 age_ms 2500: shown 0.995 s after arrival (limit 5 s)
+2026-11-30T09:25:04.804 | OK   EVENT node 3 WORN batt 60 age_ms 0: shown 1.003 s after arrival (limit 5 s)
+2026-11-30T09:25:05.831 | OK   EVENT node 4 WORN batt 20 age_ms 1200: shown 1.009 s after arrival (limit 5 s)
+2026-11-30T09:25:06.821 | OK   EVENT node 5 NOT_WORN batt 255 age_ms 0: shown 0.964 s after arrival (limit 5 s)
+2026-11-30T09:25:06.821 | STEP 2 HEARTBEAT per node with new values; vest becomes COMPLIANT
+2026-11-30T09:25:07.850 | OK   HEARTBEAT node 1 WORN batt 94: shown 1.014 s after arrival (limit 5 s)
+2026-11-30T09:25:08.859 | OK   HEARTBEAT node 2 WORN batt 21: shown 1.004 s after arrival (limit 5 s)
+2026-11-30T09:25:09.888 | OK   HEARTBEAT node 3 WORN batt 8: shown 0.987 s after arrival (limit 5 s)
+2026-11-30T09:25:10.896 | OK   HEARTBEAT node 4 WORN batt 77: shown 0.998 s after arrival (limit 5 s)
+2026-11-30T09:25:11.921 | OK   HEARTBEAT node 5 WORN batt 100: shown 0.986 s after arrival (limit 5 s)
+2026-11-30T09:25:12.931 | OK   COMPLIANCE COMPLIANT: shown 0.971 s after arrival (limit 5 s)
+2026-11-30T09:25:12.931 | STEP 3 HUB_STATUS: states, battery, last seen from last_seen_age_s (buffered, age_ms 3000; sent 4 s after the last packet so its event time is the newest)
+2026-11-30T09:25:17.978 | OK   HUB_STATUS: shown 1.043 s after arrival (limit 5 s)
+2026-11-30T09:25:17.978 | STEP 4 offline: NODE_OFFLINE for nodes 2 and 5, then node 2 comes back
+2026-11-30T09:25:19.002 | OK   NODE_OFFLINE node 2 last_seen_age_s 780: shown 1.014 s after arrival (limit 5 s)
+2026-11-30T09:25:20.008 | OK   NODE_OFFLINE node 5 last_seen_age_s 781: shown 1.005 s after arrival (limit 5 s)
+2026-11-30T09:25:21.026 | OK   EVENT node 2 back WORN: shown 1.000 s after arrival (limit 5 s)
+2026-11-30T09:25:21.026 | STEP 5 vest compliance back: node 3 and 5 WORN
+2026-11-30T09:25:22.054 | OK   EVENT node 3 WORN: shown 0.985 s after arrival (limit 5 s)
+2026-11-30T09:25:23.060 | OK   EVENT node 5 WORN: shown 0.974 s after arrival (limit 5 s)
+2026-11-30T09:25:24.066 | OK   COMPLIANCE COMPLIANT: shown 0.983 s after arrival (limit 5 s)
+2026-11-30T09:25:24.066 | RESULT every field: match; checks 19; latency arrival->display max 1.043 s, mean 0.998 s (limit 5 s)
+2026-11-30T09:25:24.066 | final node table shown: [["1", "LEFT_BOOT", "WORN", "93 %", "ok", "2026-11-30 09:25:01.933", "online"], ["2", "RIGHT_BOOT", "WORN", "18 %", "LOW", "2026-11-30 09:25:20.021", "online"], ["3", "LEFT_GLOVE", "WORN", "9 %", "LOW", "2026-11-30 09:25:21.049", "online"], ["4", "RIGHT_GLOVE", "WORN", "76 %", "ok", "2026-11-30 09:20:13.933", "online"], ["5", "HELMET", "WORN", "98 %", "ok", "2026-11-30 09:25:22.077", "online"]]
+2026-11-30T09:25:24.066 | VERDICT PASS (0 failed checks)
+# RESULT,PASS,2026-11-30T09:30:36.224,
