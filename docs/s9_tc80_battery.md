@@ -1,6 +1,6 @@
 # TC-80 Battery (informational, NFR-11): S9 report
 
-DRAFT 1, 2026-12-01, S9 session. Hub section waits for the S7 meter session (PENDING).
+2026-12-02, S9 session. Row TC-80 BLOCKED: "hub current not measured, deferred by owner, deadline" (DECISIONS 2026-12-02 S7 report 7 Q1 A).
 Test plan TC-80: measure node current asleep, awake and transmitting; hub average current with Wi-Fi; estimate the life
 for 1500 mAh and 2200 mAh. Pass = currents measured and the life reported (no limits in this revision).
 Only measured numbers are in the "Measured" sections. Every life figure is an ESTIMATE.
@@ -36,12 +36,9 @@ I_awake = 17.5 mA. Battery used to 100 % of the rated capacity (no derating, no 
 
 The sleep current decides the life: 0.6 vs 1.6 mA changes it about 2x. The events add little until about 100 per day.
 
-## 3. Hub: PENDING (S7 meter session with Preshit)
+## 3. Hub: NOT MEASURED, BLOCKED by owner
 
-| Quantity | Value | Source |
-|---|---|---|
-| Average current, Wi-Fi connected, scanning, uplink posting | PENDING | S7 TC-80 log |
-| Life ESTIMATE 1500 / 2200 mAh | PENDING (capacity / average) | - |
+Hub current not measured, BLOCKED by owner: no working battery supply on the bench. S7 try (invalid): hub on 1 Li-ion cell via TP4056 into 5Vin sent no message in 120 s, meter 0.02 A (chip most likely not running; cause not measured); LM2596 on 9 V gave no output. The product needs a proper 5 V boost supply. No hub life estimate is given.
 
 ## 4. Not measured / open
 
