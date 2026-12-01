@@ -257,9 +257,16 @@ def cmd_tc70(a):
             raise s7_bench.Fail("setup: no motor edges on the recorder: check the wire recorder GPIO 4 <- hub GPIO 5 and GND")
         big(r, "SETUP OK. TC-70 %s: %d trials start now. Watch this window." % (label.upper(), a.trials), 1)
         time.sleep(3)
+        if node1_state == "WORN":
+            # start from NOT_WORN: a WORN left over (pad already empty) would send its NOT_WORN inside trial 1
+            m = r.mark()
+            big(r, "BEFORE TRIAL 1: take it OFF now (%s) and leave it off" % a.remove_text, 2)
+            if r.wait_line(r"^ACC .*\bnode=1 .*state=%d\b" % NOT_WORN, m, 60)[0] is None:
+                raise s7_bench.Fail("setup: node 1 did not report NOT_WORN within 60 s before trial 1")
+            r.note("STEP node 1 NOT_WORN before trial 1")
         for i in range(1, a.trials + 1):
             # 1. worn, motor off
-            if not (i == 1 and node1_state == "WORN"):
+            if True:
                 m = r.mark()
                 big(r, "TRIAL %d of %d: PUT ON now (%s) and keep it on" % (i, a.trials, a.wear_text), 2)
                 line, _ = r.wait_line(r"^ACC .*\bnode=1 .*state=%d\b" % WORN, m, 60)
