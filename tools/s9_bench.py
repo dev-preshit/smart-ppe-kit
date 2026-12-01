@@ -224,12 +224,15 @@ def cmd_tc70(a):
     rec = None
     lat = []
     try:
-        # hub: long offline timeout, then check it took effect
+        # hub: fresh boot (all slots UNKNOWN; slots already OFFLINE stay OFFLINE otherwise), long offline timeout, check it
+        r.fresh_boot()
         r.cap.send("set heartbeat %d" % HUB_HB_TEST)
         time.sleep(0.5)
         m = r.mark()
         r.cap.send("dump")
-        line, _ = r.wait_line(r"^DUMP hub .*offline_timeout_s=(\d+)", m, 6)
+        if r.wait_line(r"^DUMP end", m, 6)[0] is None:
+            raise s7_bench.Fail("setup: no dump from the hub")
+        line, _ = r.wait_line(r"^DUMP hub .*offline_timeout_s=(\d+)", m, 0.1)
         mt = re.search(r"offline_timeout_s=(\d+)", line or "")
         if not mt or int(mt.group(1)) < 2 * HUB_HB_TEST:
             raise s7_bench.Fail("setup: hub offline_timeout_s is %s after 'set heartbeat %d'" % (mt.group(1) if mt else "unknown", HUB_HB_TEST))
@@ -244,15 +247,28 @@ def cmd_tc70(a):
         if not rec.wait_for(lambda l: l.strip() == "READY", 3):
             raise s7_bench.Fail("setup: the recorder on %s does not answer RESET" % a.rec)
         # wire check: injected node 2 NOT_WORN must give motor ON edges on ch0, then node 2 WORN
-        c2 = (int(n2.group(1)) if n2 else 0) + 1000
+        if not n2:
+            raise s7_bench.Fail("setup: no node 2 line in the hub dump")
+        c2 = int(n2.group(1)) + 1000
+        ready = max(i for i, l in enumerate(rec.lines) if l.strip() == "READY")
+        time.sleep(2.0)
+        quiet = [e for e in rec_edges(rec.lines[ready + 1:]) if e[1] == 0 and e[2] == 1]
+        r.note("CHECK motor quiet after the hub boot (all slots UNKNOWN): %d ON edges: %s" % (len(quiet), "ok" if not quiet else "FAIL"))
+        if quiet:
+            raise s7_bench.Fail("setup: the motor runs after the hub boot with every node UNKNOWN")
         n0 = len(rec.lines)
+        m = r.mark()
         r.cap.send("inject " + inj.signed(2, c2, NOT_WORN).hex())
         time.sleep(3.0)
+        acc_nw = r.wait_line(r"^ACC .*\bnode=2 ctr=%d state=%d\b" % (c2, NOT_WORN), m, 0.1)[0]
         ons = [e for e in rec_edges(rec.lines[n0:]) if e[1] == 0 and e[2] == 1]
+        m = r.mark()
         r.cap.send("inject " + inj.signed(2, c2 + 1, WORN).hex())
-        time.sleep(1.5)
-        r.note("CHECK wire: injected node 2 NOT_WORN gave %d motor ON edges on recorder ch0 in 3 s (want >= 2): %s"
-               % (len(ons), "ok" if len(ons) >= 2 else "FAIL"))
+        acc_w = r.wait_line(r"^ACC .*\bnode=2 ctr=%d state=%d\b" % (c2 + 1, WORN), m, 3)[0]
+        r.note("CHECK wire: injected node 2 NOT_WORN accepted=%s, %d motor ON edges on recorder ch0 in 3 s (want >= 2); node 2 WORN "
+               "accepted=%s: %s" % (bool(acc_nw), len(ons), bool(acc_w), "ok" if acc_nw and acc_w and len(ons) >= 2 else "FAIL"))
+        if not (acc_nw and acc_w):
+            raise s7_bench.Fail("setup: the hub did not accept the injected node 2 packets")
         if len(ons) < 2:
             raise s7_bench.Fail("setup: no motor edges on the recorder: check the wire recorder GPIO 4 <- hub GPIO 5 and GND")
         big(r, "SETUP OK. TC-70 %s: %d trials start now. Watch this window." % (label.upper(), a.trials), 1)
