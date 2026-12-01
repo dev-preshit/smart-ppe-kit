@@ -66,8 +66,9 @@ Rows marked PENDING change when the S9 runs are done. Numbers are measured unles
 17. Test stand-ins at TC-70: glove/helmet crown contact = 3144 hall sensor + magnet; chin = jumper; remove time = PC prompt (reaction error ~1 s). (A-160, A-162)
 7. Hardware: COM4 board GPIO1 broken solder joint; a loose 10k contact let GPIO0 float. (S7 report 5)
 8. After a node NVS erase the node restarts at counter 0; a hub that remembers it drops its packets as replays until the hub registry is reset. (S4 report 7)
-9. Web app (feature/s8-webapp): owner request, demo only, not in SRS v1.2, not tested to TC level, Django development server only; real-hub check PENDING (diagnostic). dashboard/ is the tested deliverable and the presentation fallback. (S8 report 1 Q2, report 3)
-10. PC loopback stalls up to about 5 s (S8 P1, cause unknown); S9 checks it with the real hub's posts (PENDING).
+9. Web app (feature/s8-webapp): owner request, demo only, not in SRS v1.2, not tested to TC level, Django development server only. Real-hub check 2026-12-02 (diagnostic, A-167): NOT shown - the hub could not reach the PC on port 8000 at all (every post timed out; the gateway stub on 8000 got nothing either, on 8080 it works): PC firewall / network setting for port 8000, owner to check. dashboard/ is the tested deliverable and the presentation fallback. (S8 report 1 Q2, report 3)
+10. PC loopback stalls up to about 5 s (S8 P1, cause unknown): not checked with the real hub (web app not reachable, item 9).
+18. Hub release build uses 93 % of program flash (1228505 of 1310720 bytes): little room for new hub features.
 11. Toolchain documents (build_check.py, check_env.py, ci.yml, TOOLCHAIN, READMEs) still say esp32 core 3.0.7; the standard is 3.3.12; the pin-cleanup branch was never made. (DECISIONS base state, OPEN)
 12. The real home Wi-Fi name is in logs pushed before 2026-11-30 (public repo, owner: "leave it"). (S7 report 2)
 13. Missing tags s2-done, s3-done, s5-done (origin has s0-done, s0-docs-done, s1-done, s4-done, s4-done-2, s6-done, s7-done). Owner decides.
