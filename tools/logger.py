@@ -26,6 +26,16 @@ def log_path(tc, sprint="S2", sha=None, root=None):
     return os.path.join(root, sprint, "%s_%s.log" % (tc, sha or git_sha7()))
 
 
+import re
+RE_SSID = re.compile(r"(\bssid=)(?!\()\S+")                       # "(not set)" stays
+
+
+def redact(line):
+    """DECISIONS 2026-11-30: logs write <ssid>, never the real Wi-Fi network name (the repo is public).
+    Only the file copy is redacted; the in-memory lines stay as the device sent them."""
+    return RE_SSID.sub(r"\1<ssid>", line)
+
+
 def now_iso():
     return datetime.datetime.now().isoformat(timespec="milliseconds")
 
@@ -65,13 +75,13 @@ class Capture:
                 line = raw.decode("utf-8", "replace").rstrip("\r")
                 with self._lock:
                     self.lines.append(line)
-                    self.f.write("%s | %s\n" % (now_iso(), line)); self.f.flush()
+                    self.f.write("%s | %s\n" % (now_iso(), redact(line))); self.f.flush()
 
     def note(self, text):
         """A line written by the PC (EXPECT, STEP, RESULT ...), stored in the same log."""
         with self._lock:
             self.lines.append(text)
-            self.f.write("%s | %s\n" % (now_iso(), text)); self.f.flush()
+            self.f.write("%s | %s\n" % (now_iso(), redact(text))); self.f.flush()
 
     def send(self, text):
         with self._lock:

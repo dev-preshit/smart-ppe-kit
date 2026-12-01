@@ -21,6 +21,9 @@ TESTSRC  += test_batt.cpp
 # S6 provisioning (release code)
 LIBSRC   += $(SRC)/ppe_prov.cpp
 TESTSRC  += test_prov.cpp
+# S7 uplink (pure: queue, JSON, backoff, Wi-Fi state machine)
+HUBLIB   += $(HUB)/hub_uplink.cpp
+TESTSRC  += test_hub_uplink.cpp
 BIN      := build/ppe_host_tests
 
 .PHONY: test list clean release_check release_check_node

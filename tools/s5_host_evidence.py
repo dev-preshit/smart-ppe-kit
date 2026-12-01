@@ -6,6 +6,7 @@ the output lines of ONE test case in test_logs/S5/<TC>_<sha7>.log, plus one summ
   python tools/s5_host_evidence.py run --tc TC-26 --rehearsal     # scratch log, can never be recorded
   python tools/s5_host_evidence.py analyze --log test_logs/S5/TC-26_<sha7>.log
   python tools/s5_host_evidence.py result --tc TC-26 --result PASS --note "7 tests"
+  python tools/s5_host_evidence.py run --tc TC-28 --sprint S7       # S7 re-run (test plan 6): log in test_logs/S7, row in summary_s7.csv
 
 PASS needs: make exits 0, the whole suite reports failed=0, and at least the expected number of tests carry the tag
 TC-nn and every one of them says PASS. The driver refuses to append to an existing log. Does not edit tools/logger.py.
@@ -55,7 +56,7 @@ def make_test():
 
 
 def cmd_run(a):
-    path = logger.log_path(a.tc, sprint="scratch" if a.rehearsal else SPRINT)
+    path = logger.log_path(a.tc, sprint="scratch" if a.rehearsal else getattr(a, "sprint", SPRINT))
     if os.path.exists(path):
         print("ERROR: %s exists: a log is one run, never appended" % path)
         return 2
@@ -108,7 +109,7 @@ def cmd_analyze(a):
 
 def cmd_result(a, root=None):
     sha = logger.git_sha7()
-    path = logger.log_path(a.tc, sprint=SPRINT, sha=sha, root=os.path.join(root, "test_logs") if root else None)
+    path = logger.log_path(a.tc, sprint=getattr(a, "sprint", SPRINT), sha=sha, root=os.path.join(root, "test_logs") if root else None)
     if not os.path.exists(path):
         print("ERROR: no evidence log for %s at HEAD %s" % (a.tc, sha))
         sys.exit(2)
@@ -122,7 +123,7 @@ def cmd_result(a, root=None):
         sys.exit(2)
     with open(path, "a", encoding="utf-8", newline="\n") as f:
         f.write("# RESULT,%s,%s,%s\n" % (a.result, logger.now_iso(), a.note or ""))
-    logger.append_summary(a.tc, a.result, sprint=SPRINT, sha=sha, root=os.path.join(root, "test_logs") if root else None)
+    logger.append_summary(a.tc, a.result, sprint=getattr(a, "sprint", SPRINT), sha=sha, root=os.path.join(root, "test_logs") if root else None)
     print("recorded %s %s at %s" % (a.tc, a.result, sha))
     return 0
 
@@ -130,10 +131,12 @@ def cmd_result(a, root=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("run"); p.add_argument("--tc", required=True); p.add_argument("--rehearsal", action="store_true"); p.set_defaults(fn=cmd_run)
+    p = sub.add_parser("run"); p.add_argument("--tc", required=True); p.add_argument("--rehearsal", action="store_true")
+    p.add_argument("--sprint", choices=["S5", "S7"], default=SPRINT); p.set_defaults(fn=cmd_run)
     p = sub.add_parser("analyze"); p.add_argument("--log", required=True); p.set_defaults(fn=cmd_analyze)
     p = sub.add_parser("result"); p.add_argument("--tc", required=True)
-    p.add_argument("--result", required=True, choices=["PASS", "FAIL", "BLOCKED"]); p.add_argument("--note"); p.set_defaults(fn=cmd_result)
+    p.add_argument("--result", required=True, choices=["PASS", "FAIL", "BLOCKED"]); p.add_argument("--note")
+    p.add_argument("--sprint", choices=["S5", "S7"], default=SPRINT); p.set_defaults(fn=cmd_result)
     a = ap.parse_args(argv)
     return a.fn(a)
 

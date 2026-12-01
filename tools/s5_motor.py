@@ -10,6 +10,7 @@ on the marker pin (hub hook `pulse`); the measured error is reported in the log.
   python tools/s5_motor.py cal --hub COM3 --rec COM8                  # evidence log test_logs/S5/CAL-recorder_<sha7>.log
   python tools/s5_motor.py analyze --log <log>                        # re-run the analyzer, no hardware
 
+  python tools/s5_motor.py --sprint S7 tc29a --tc TC-53a --hub COM3 --rec COM8   # S7 TC-53 motor part (Wi-Fi failing)
   python tools/s5_motor.py tc29a --tc TC-29a --hub COM3 --rec COM8    # steps 1-3: start latency, 60 s pattern, stop (about 85 s)
   python tools/s5_motor.py tc29b --tc TC-29b --hub COM3 --rec COM8    # step 4: USB-line reset, all nodes UNKNOWN, no motor activity
   python tools/s5_motor.py tc29c --tc TC-29c --hub COM3 --rec COM8    # step 5: OFFLINE trigger (about 13 min at the defaults)
@@ -1071,6 +1072,8 @@ def cmd_analyze(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--sprint", choices=("S5", "S7"), default="S5",
+                    help="S7: TC-53 motor part (TC-29 timings with Wi-Fi failing) and S7 re-runs, logs in test_logs/S7, rows in summary_s7.csv")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("cal")
     p.add_argument("--hub", required=True)
@@ -1114,6 +1117,7 @@ def main(argv=None):
     p.add_argument("--log", required=True)
     p.set_defaults(fn=cmd_analyze)
     a = ap.parse_args(argv)
+    bench.SPRINT = a.sprint                                 # open_run and cmd_result read it at call time
     return a.fn(a)
 
 

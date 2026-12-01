@@ -63,5 +63,18 @@ class Result(unittest.TestCase):
             self.assertTrue(rows[1].startswith("TC-26,S5,") and rows[1].endswith(",PASS"))
 
 
+class SprintS7(unittest.TestCase):
+    def test_s7_row_goes_to_summary_s7(self):
+        with tempfile.TemporaryDirectory() as root:
+            import logger
+            path = logger.log_path("TC-26", sprint="S7", sha=logger.git_sha7(), root=os.path.join(root, "test_logs"))
+            os.makedirs(os.path.dirname(path))
+            with open(path, "w") as f: f.write("# tc=TC-26\n" + out() + "VERDICT PASS ok\n")
+            a = argparse.Namespace(tc="TC-26", result="PASS", note="n", sprint="S7")
+            self.assertEqual(h.cmd_result(a, root=root), 0)
+            rows = open(os.path.join(root, "test_logs", "summary_s7.csv")).read().strip().splitlines()
+            self.assertTrue(rows[1].startswith("TC-26,S7,"))
+            self.assertFalse(os.path.exists(os.path.join(root, "test_logs", "summary_s5.csv")))
+
 if __name__ == "__main__":
     unittest.main()

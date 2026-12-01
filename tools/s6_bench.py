@@ -1190,6 +1190,7 @@ BOOT_LOST = "NODE BOOT NOT SEEN"
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--sprint", choices=("S6", "S7"), default="S6", help="S7: re-runs, logs in test_logs/S7")
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("tc40", "tc41"):
         s = sub.add_parser(name)
@@ -1221,6 +1222,8 @@ def main(argv=None):
     s.add_argument("--rec", default="COM8")
     s.add_argument("--node-port", default="COM4")
     a = p.parse_args(argv)
+    global SPRINT
+    SPRINT = a.sprint                                       # log paths read it at call time
     try:
         return {"tc40": tc40, "tc41": tc41, "tc41-4": tc41_4, "tc41-5": tc41_5, "tc73": tc73, "tc43": tc43, "tc45-3": tc45_3, "tc44": tc44, "tc46-node": tc46_node, "tc46-hub": tc46_hub, "tc46-4": tc46_4}[a.cmd](a)
     except pv.ProvError as e:

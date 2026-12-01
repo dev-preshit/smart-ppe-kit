@@ -9,6 +9,7 @@
 #include "hub_motor_out.h"
 #include "src/hub_pipeline.h"
 #include "hub_wifi_recheck.h"
+#include "hub_uplink_task.h"
 #include "ppe_prov.h"
 #ifdef PPE_TEST_HOOKS
 #include "src/hub_hooks.h"
@@ -84,6 +85,15 @@ void setup() {
   if (g_running && params_ok && found) hub_apply_params(hb, mg);
 #ifdef PPE_S3_WIFI_RECHECK
   if (g_running) hub_wifi_recheck_start();   // after the scan runs, so the recheck sees BLE and Wi-Fi together
+#else
+  {                                          // S7 uplink (FR-50..54): also in B-04, so HUB_FAULT NO_KEY reaches the gateway
+    static HubUplinkCfg uc;                  // static: pass and token stay off the setup() stack; wiped after the copy
+    if (g_nvs_open) g_store.read_uplink(&uc); else memset(&uc, 0, sizeof uc);
+    char fw[48];
+    snprintf(fw, sizeof fw, "hub=%08lx common=%08lx dirty=%d", (unsigned long)PPE_FW_HUB, (unsigned long)PPE_FW_COMMON, (int)PPE_FW_DIRTY);
+    hub_uplink_start(uc, fw);
+    memset(&uc, 0, sizeof uc);
+  }
 #endif
   Serial.printf("HUB running=%d\n", g_running);
 }

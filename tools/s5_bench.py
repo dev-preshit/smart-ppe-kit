@@ -585,6 +585,7 @@ def cmd_result(a, root=None):
 
 def build_parser():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--sprint", choices=("S5", "S7"), default="S5", help="S7: re-runs, logs in test_logs/S7, rows in summary_s7.csv")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def hw(p):
@@ -611,7 +612,9 @@ def build_parser():
 
 
 def main(argv=None):
+    global SPRINT
     a = build_parser().parse_args(argv)
+    SPRINT = a.sprint                                       # open_run and cmd_result read it at call time
     return a.fn(a)
 
 

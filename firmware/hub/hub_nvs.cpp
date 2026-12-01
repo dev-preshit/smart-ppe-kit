@@ -36,6 +36,18 @@ bool HubNvsStore::read_params(uint32_t* heartbeat_s, uint32_t* margin_s, bool* f
   return true;
 }
 
+bool HubNvsStore::read_uplink(HubUplinkCfg* c) {
+  memset(c, 0, sizeof *c);
+  if (!open_) return false;
+  if (prefs_.isKey("ssid")) prefs_.getString("ssid", c->ssid, sizeof c->ssid);
+  if (prefs_.isKey("pass")) prefs_.getString("pass", c->pass, sizeof c->pass);
+  if (prefs_.isKey("token")) prefs_.getString("token", c->token, sizeof c->token);
+  c->has_gw = prefs_.isKey("gw_ip") && prefs_.isKey("gw_port") && prefs_.getBytes("gw_ip", c->ip, 4) == 4;
+  if (c->has_gw) c->port = prefs_.getUShort("gw_port", 0);
+  if (c->has_gw && c->port == 0) c->has_gw = false;
+  return true;
+}
+
 bool HubNvsStore::read_prov(HubProvData* d) {
   memset(d, 0, sizeof *d);
   if (!open_) return false;

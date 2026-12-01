@@ -95,6 +95,27 @@ class Build(unittest.TestCase):
             self.assertEqual(s5_build.main(["build"]), 2)
             run.assert_not_called()
 
+    def test_release_paths_are_separate(self):
+        self.assertNotEqual(s5_build.paths(True), s5_build.paths(False))
+        self.assertTrue(s5_build.paths(True)[0].endswith("hub_release"))
+
+    def test_release_upload_refuses_a_stale_release_build(self):
+        with mock.patch.object(s5_build, "fw_identity", return_value=HEAD), \
+             mock.patch("builtins.open", mock.mock_open(read_data="hub=00000000 common=00000000 dirty=0\n")), \
+             mock.patch.object(s5_build.subprocess, "run") as run:
+            self.assertEqual(s5_build.main(["upload", "--release", "--port", "COM3"]), 2)
+            run.assert_not_called()
+
+    def test_release_copy_has_no_build_opt(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, "hub"); os.makedirs(src)
+            for n in ("hub.ino", "build_opt.h", "wifi_secrets.h"):
+                open(os.path.join(src, n), "w").close()
+            with mock.patch.object(s5_build, "HUB_DIR", src), mock.patch.object(s5_build, "REPO", d):
+                out = s5_build.release_source(HEAD)
+            self.assertEqual(sorted(os.listdir(out)), ["hub.ino"])
+
     def test_fmt(self):
         self.assertEqual(s5_build.fmt(HEAD), "hub=1234abcd common=0badf00d dirty=0")
 
