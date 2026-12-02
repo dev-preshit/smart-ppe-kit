@@ -1,0 +1,148 @@
+# tc=TC-43
+# sha=df68e3c
+# date=2026-11-30T01:17:15.547
+# tool=s6_bench.py (capture through tools/logger.py)
+# mode=evidence
+# equipment=ESP32-S3 hub on COM3 (CH343, bench build with hooks), spare ESP32-C3 running tools/injector as the node (EQ-06, D4); hub t_ms stamps for all timing; the real node on COM4 (node 1) may also be on air
+# fw_check=ok hub=b495c3f8 common=f17ef75b
+# key=public Appendix A test key
+# node port=COM6 (ESP32-C3, node 1, release build), plan=prov baseline 0 + grace 10 + hb 60 -> packets 1, 2, ... every 60 s; hub last_counter of the node is high from earlier runs
+2026-11-30T01:17:16.251 | UPL fail seq=9 type=HUB_STATUS code=-1 took_ms=2003 fill=2 retry_in_ms=30000 t_ms=284397
+2026-11-30T01:17:16.352 | TX dump
+2026-11-30T01:17:16.384 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T01:17:16.384 | DUMP begin t_ms=284628
+2026-11-30T01:17:16.384 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=1 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T01:17:16.406 | DUMP global rx_total=3183 drop_len=3147 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T01:17:16.406 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=3183 (=rx_total+queue_full)
+2026-11-30T01:17:16.428 | DUMP node=1 state=NOT_WORN last_counter=4 last_seen_ms=255871 accepted=3 dup=13 replay=20 gap=1 hmac_fail=0 battery=255 flags=0x40
+2026-11-30T01:17:16.428 | DUMP node=2 state=UNKNOWN last_counter=2461 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:17:16.450 | DUMP node=3 state=UNKNOWN last_counter=2831 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:17:16.450 | DUMP node=4 state=UNKNOWN last_counter=2444 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:17:16.472 | DUMP node=5 state=UNKNOWN last_counter=2445 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:17:16.472 | DUMP persist pending=0 writes=4 write_fails=0 dropped=0 last_us=2554 max_us=31056 avg_us=9334
+2026-11-30T01:17:16.472 | DUMP proc count=3183 last_us=98 max_us=491 avg_us=80 over_10ms=0
+2026-11-30T01:17:16.594 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T01:17:16.595 | DUMP end
+2026-11-30T01:17:16.595 | UPLINK fill=2 head_seq=9 next_seq=11 dropped=0 superseded=0 in_flight=0 wifi=CONNECTED retry_backoff_ms=30000 posts=20 post_fails=11 t_ms=284740
+2026-11-30T01:17:16.605 | SETUP the hub's last_counter for node 1 is 4: the injector sends the old node's last packet (ctr 100004)
+2026-11-30T01:17:16.605 | INJ old node 1 ctr 100004 copies=3 spacing_ms=300 hex=14ffffff600101015aa48601009c2ba8fcef4dca50
+2026-11-30T01:17:16.734 | ACC t_ms=284877 t_us=284877539 node=1 ctr=100004 state=1 batt=90 flags=0x60 missed=99999 prev=NOT_WORN now=WORN
+2026-11-30T01:17:16.735 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=100004 t_ms=284877 hub_seq=11
+2026-11-30T01:17:18.417 | TX dump
+2026-11-30T01:17:18.445 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T01:17:18.446 | DUMP begin t_ms=286690
+2026-11-30T01:17:18.446 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T01:17:18.467 | DUMP global rx_total=3198 drop_len=3159 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T01:17:18.467 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=3198 (=rx_total+queue_full)
+2026-11-30T01:17:18.490 | DUMP node=1 state=WORN last_counter=100004 last_seen_ms=284877 accepted=4 dup=15 replay=20 gap=100000 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T01:17:18.490 | DUMP node=2 state=UNKNOWN last_counter=2461 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:17:18.512 | DUMP node=3 state=UNKNOWN last_counter=2831 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:17:18.512 | DUMP node=4 state=UNKNOWN last_counter=2444 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:17:18.534 | DUMP node=5 state=UNKNOWN last_counter=2445 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:17:18.534 | DUMP persist pending=0 writes=5 write_fails=0 dropped=0 last_us=2200 max_us=31056 avg_us=7907
+2026-11-30T01:17:18.535 | DUMP proc count=3198 last_us=105 max_us=6563 avg_us=83 over_10ms=0
+2026-11-30T01:17:18.665 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T01:17:18.665 | DUMP end
+2026-11-30T01:17:18.665 | UPLINK fill=3 head_seq=9 next_seq=12 dropped=0 superseded=0 in_flight=0 wifi=CONNECTED retry_backoff_ms=30000 posts=20 post_fails=11 t_ms=286802
+2026-11-30T01:17:18.670 | SETUP hub last_counter node 1 = 100004
+2026-11-30T01:17:18.682 | NODE # OWNER ACTION NEEDED: the node is asleep (COM6 not present): tap its RESET button once
+2026-11-30T01:17:33.226 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=301376 hub_seq=12
+2026-11-30T01:17:33.226 | HEAP free=109484 min=98124 t_ms=301376
+2026-11-30T01:17:46.345 | UPL ok seq=10 type=PACKET code=200 took_ms=102 fill=2 t_ms=314499
+2026-11-30T01:17:46.593 | UPL ok seq=11 type=PACKET code=200 took_ms=242 fill=1 t_ms=314742
+2026-11-30T01:17:46.764 | UPL ok seq=12 type=HUB_STATUS code=200 took_ms=173 fill=0 t_ms=314915
+2026-11-30T01:17:47.747 | ANOMALY t_ms=315893 node=1 received=5 last=100004
+2026-11-30T01:17:47.747 | MSG msg_type=COUNTER_ANOMALY vest_id=1 node_id=1 received_counter=5 last_counter=100004 t_ms=315893 hub_seq=13
+2026-11-30T01:17:48.071 | UPL ok seq=13 type=COUNTER_ANOMALY code=200 took_ms=333 fill=0 t_ms=316228
+2026-11-30T01:17:48.968 | NODE > prov show
+2026-11-30T01:17:49.076 | NODE < PROV role=node node=1 vest=1 key=set settle_ms=0(default) grace_s=10 heartbeat_s=60 ceil=64 cfg_ok=1 run=active fault=none counter=5 restart_pending=0 type=0
+2026-11-30T01:17:49.076 | STEP 1 re-provision the node with baseline 0 (grace 10 s, heartbeat 60 s)
+2026-11-30T01:17:49.076 | NODE > prov grace 10
+2026-11-30T01:17:49.186 | NODE < OK prov grace=10
+2026-11-30T01:17:49.187 | NODE > prov hb 60
+2026-11-30T01:17:49.187 | NODE < NOTE no transmission now; restart 3000 ms after the last prov write
+2026-11-30T01:17:49.295 | NODE < OK prov hb=60
+2026-11-30T01:17:49.296 | NODE > prov baseline 0
+2026-11-30T01:17:49.404 | NODE < OK prov baseline=0
+2026-11-30T01:17:53.407 | NODE > prov show
+2026-11-30T01:17:53.515 | NODE < PROV role=node node=1 vest=1 key=set settle_ms=0(default) grace_s=10 heartbeat_s=60 ceil=64 cfg_ok=1 run=active fault=none counter=0 restart_pending=0 type=0
+2026-11-30T01:17:53.515 | CHECK node restarted with counter 0 (baseline 0): ok
+2026-11-30T01:17:53.515 | STEP 2 wait for the node's packets: dropped, anomaly flagged
+2026-11-30T01:18:33.222 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=361376 hub_seq=14
+2026-11-30T01:18:33.222 | HEAP free=109484 min=98124 t_ms=361376
+2026-11-30T01:18:33.658 | UPL ok seq=14 type=HUB_STATUS code=200 took_ms=425 fill=0 t_ms=361813
+2026-11-30T01:18:53.620 | STEP waiting for the anomaly flag, 90 s left
+2026-11-30T01:19:02.927 | ANOMALY t_ms=391069 node=1 received=2 last=100004
+2026-11-30T01:19:02.927 | MSG msg_type=COUNTER_ANOMALY vest_id=1 node_id=1 received_counter=2 last_counter=100004 t_ms=391069 hub_seq=15
+2026-11-30T01:19:03.037 | CHECK step 2: anomaly line seen, ACC of node 1 before reset-counter 0: ok
+2026-11-30T01:19:03.037 | TX dump
+2026-11-30T01:19:03.063 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T01:19:03.063 | DUMP begin t_ms=391312
+2026-11-30T01:19:03.063 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T01:19:03.085 | DUMP global rx_total=4279 drop_len=4229 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T01:19:03.085 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=4279 (=rx_total+queue_full)
+2026-11-30T01:19:03.108 | DUMP node=1 state=WORN last_counter=100004 last_seen_ms=284877 accepted=4 dup=15 replay=31 gap=100000 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T01:19:03.108 | DUMP node=2 state=UNKNOWN last_counter=2461 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:19:03.130 | DUMP node=3 state=UNKNOWN last_counter=2831 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:19:03.130 | DUMP node=4 state=UNKNOWN last_counter=2444 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:19:03.152 | DUMP node=5 state=UNKNOWN last_counter=2445 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:19:03.152 | DUMP persist pending=0 writes=5 write_fails=0 dropped=0 last_us=2200 max_us=31056 avg_us=7907
+2026-11-30T01:19:03.152 | DUMP proc count=4279 last_us=99 max_us=6563 avg_us=83 over_10ms=0
+2026-11-30T01:19:03.272 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T01:19:03.272 | DUMP end
+2026-11-30T01:19:03.272 | UPLINK fill=1 head_seq=15 next_seq=16 dropped=0 superseded=1 in_flight=1 wifi=CONNECTED retry_backoff_ms=1000 posts=25 post_fails=11 t_ms=391424
+2026-11-30T01:19:03.289 | CHECK step 2 dump: replay +11, last_counter 100004 (unchanged 100004): ok
+2026-11-30T01:19:03.289 | STEP 3 reset-counter 1
+2026-11-30T01:19:03.289 | TX reset-counter 1
+2026-11-30T01:19:03.333 | MSG msg_type=COUNTER_RESET vest_id=1 scope=node node_id=1 t_ms=391566 hub_seq=16
+2026-11-30T01:19:03.334 | OK reset-counter node=1 last_counter=0
+2026-11-30T01:19:03.334 | ACC t_ms=391587 t_us=391587361 node=1 ctr=2 state=0 batt=255 flags=0x40 missed=1 prev=WORN now=NOT_WORN
+2026-11-30T01:19:03.340 | CHECK step 3: OK reset-counter node=1 last_counter=0, COUNTER_RESET reported: ok
+2026-11-30T01:19:03.340 | TX dump
+2026-11-30T01:19:03.365 | MSG msg_type=PACKET vest_id=1 node_id=1 state=NOT_WORN pkt_type=HEARTBEAT battery=255 flags=64 counter=2 t_ms=391587 hub_seq=17
+2026-11-30T01:19:03.365 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T01:19:03.365 | DUMP begin t_ms=391619
+2026-11-30T01:19:03.387 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=1 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T01:19:03.387 | DUMP global rx_total=4283 drop_len=4232 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T01:19:03.409 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=4283 (=rx_total+queue_full)
+2026-11-30T01:19:03.409 | DUMP node=1 state=NOT_WORN last_counter=2 last_seen_ms=391587 accepted=5 dup=15 replay=31 gap=100001 hmac_fail=0 battery=255 flags=0x40
+2026-11-30T01:19:03.431 | DUMP node=2 state=UNKNOWN last_counter=2461 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:19:03.431 | DUMP node=3 state=UNKNOWN last_counter=2831 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:19:03.453 | DUMP node=4 state=UNKNOWN last_counter=2444 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:19:03.454 | DUMP node=5 state=UNKNOWN last_counter=2445 last_seen_ms=351 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T01:19:03.476 | DUMP persist pending=0 writes=7 write_fails=0 dropped=0 last_us=2312 max_us=31056 avg_us=6325UPL ok seq=15 type=COUNTER_ANOMALY code=200 took_ms=637 fill=2 t_ms=391710
+2026-11-30T01:19:03.476 | 
+2026-11-30T01:19:03.476 | DUMP proc count=4283 last_us=313 max_us=6563 avg_us=83 over_10ms=0
+2026-11-30T01:19:03.476 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T01:19:03.476 | DUMP end
+2026-11-30T01:19:03.495 | CHECK dump after reset-counter: last_counter 2 (0, or the last counter accepted after the command: [2]): ok
+2026-11-30T01:19:03.496 | STEP 4 the next packet of the node must be accepted
+2026-11-30T01:19:03.585 | UPLINK fill=2 head_seq=16 next_seq=18 dropped=0 superseded=1 in_flight=1 wifi=CONNECTED retry_backoff_ms=1000 posts=26 post_fails=11 t_ms=391731
+2026-11-30T01:19:03.978 | UPL ok seq=16 type=COUNTER_RESET code=200 took_ms=406 fill=1 t_ms=392126
+2026-11-30T01:19:04.309 | UPL ok seq=17 type=PACKET code=200 took_ms=334 fill=0 t_ms=392461
+2026-11-30T01:19:33.229 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=421376 hub_seq=18
+2026-11-30T01:19:33.229 | HEAP free=109484 min=95052 t_ms=421376
+2026-11-30T01:19:33.574 | UPL ok seq=18 type=HUB_STATUS code=200 took_ms=348 fill=0 t_ms=421729
+2026-11-30T01:20:03.425 | ACC t_ms=451574 t_us=451575260 node=1 ctr=3 state=0 batt=255 flags=0x40 missed=0 prev=NOT_WORN now=NOT_WORN
+2026-11-30T01:20:03.425 | MSG msg_type=PACKET vest_id=1 node_id=1 state=NOT_WORN pkt_type=HEARTBEAT battery=255 flags=64 counter=3 t_ms=451574 hub_seq=19
+2026-11-30T01:20:03.604 | CHECK step 4: next packet ACC t_ms=451574 t_us=451575260 node=1 ctr=3 state=0 batt=255 flags=0x40 missed=0 prev=NOT_WORN now=NOT_WORN: ok
+2026-11-30T01:20:03.626 | VERDICT PASS TC-43: 6 checks, 0 failed; replaced node (baseline 0) dropped and flagged until reset-counter 1, then accepted; COUNTER_RESET reported
+2026-11-30T01:20:03.626 | # RESULT,PASS,2026-11-30T01:20:03.626,replaced node (baseline 0) dropped and flagged until reset-counter 1, then accepted; COUNTER_RESET reported
+2026-11-30T01:20:24.507 | NOTE S7 re-run: gateway stub log TC-43_df68e3c.gw.jsonl (token checked, schema on), driver exit 0, S5 verdict PASS
+2026-11-30T01:20:24.507 | ANALYZE {
+2026-11-30T01:20:24.507 | ANALYZE  "boots_in_log": 0,
+2026-11-30T01:20:24.507 | ANALYZE  "epochs": [
+2026-11-30T01:20:24.507 | ANALYZE   0
+2026-11-30T01:20:24.507 | ANALYZE  ],
+2026-11-30T01:20:24.507 | ANALYZE  "stored": 10,
+2026-11-30T01:20:24.507 | ANALYZE  "mode": "no restart in the capture: all 9 captured messages",
+2026-11-30T01:20:24.507 | ANALYZE  "captured_messages": 9,
+2026-11-30T01:20:24.507 | ANALYZE  "expected": {
+2026-11-30T01:20:24.507 | ANALYZE   "COUNTER_ANOMALY:node_id=1": 2,
+2026-11-30T01:20:24.507 | ANALYZE   "COUNTER_RESET:scope=node": 1
+2026-11-30T01:20:24.507 | ANALYZE  },
+2026-11-30T01:20:24.507 | ANALYZE  "schema_not_ok": 0
+2026-11-30T01:20:24.507 | ANALYZE }
+2026-11-30T01:20:24.507 | ANALYZE VERDICT PASS
+2026-11-30T01:20:24.507 | VERDICT PASS S7 re-run: S5 analyzer PASS, uplink PASS
+# RESULT,PASS,2026-11-30T01:20:33.592,real node COM6 re-provisioned baseline 0: dropped + anomaly until reset-counter 1, then accepted, COUNTER_RESET; gateway: every captured message stored once, COUNTER_ANOMALY node 1 and COUNTER_RESET stored

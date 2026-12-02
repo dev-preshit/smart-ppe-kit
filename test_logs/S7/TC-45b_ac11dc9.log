@@ -1,0 +1,88 @@
+# tc=TC-45b
+# sha=ac11dc9
+# date=2026-11-29T23:07:33.714
+# tool=s7_tc45b.py (netsh, arp, nmap)
+# mode=evidence
+# fw_check=ok hub=b495c3f8 common=f17ef75b
+# hub_ip=192.168.29.40
+# plan: hub station MAC from ARP; Wi-Fi scan shows no hub AP; nmap TCP all ports + UDP top 100; hub alive after
+2026-11-29T23:07:35.846 | STEP ping 192.168.29.40 (rc 0)
+2026-11-29T23:07:35.846 | Pinging 192.168.29.40 with 32 bytes of data:
+2026-11-29T23:07:35.846 | Reply from 192.168.29.40: bytes=32 time=284ms TTL=64
+2026-11-29T23:07:35.846 | Reply from 192.168.29.40: bytes=32 time=23ms TTL=64
+2026-11-29T23:07:35.846 | Reply from 192.168.29.40: bytes=32 time=108ms TTL=64
+2026-11-29T23:07:35.846 | 
+2026-11-29T23:07:35.846 | Ping statistics for 192.168.29.40:
+2026-11-29T23:07:35.846 |     Packets: Sent = 3, Received = 3, Lost = 0 (0% loss),
+2026-11-29T23:07:35.846 | Approximate round trip times in milli-seconds:
+2026-11-29T23:07:35.846 |     Minimum = 23ms, Maximum = 284ms, Average = 138ms
+2026-11-29T23:07:35.871 | STEP arp -a 192.168.29.40 -> station MAC 1c:db:d4:43:f6:cc
+2026-11-29T23:07:36.007 | STEP Wi-Fi scan (netsh wlan show networks mode=bssid): 15 BSSIDs
+2026-11-29T23:07:36.007 |   5a:23:e0:76:28:2d  Vidhya
+2026-11-29T23:07:36.007 |   5a:23:e0:76:28:2c  Vidhya
+2026-11-29T23:07:36.007 |   f0:ed:b8:83:6d:8a  SHIV SAKHI Jio-4G
+2026-11-29T23:07:36.007 |   1e:a1:ed:96:c2:1f  lee beta..ðŸŒš
+2026-11-29T23:07:36.007 |   ae:c7:ce:80:90:c5  OnePlus 13R
+2026-11-29T23:07:36.007 |   aa:88:1f:26:c0:1f  Jio_2
+2026-11-29T23:07:36.007 |   a8:88:1f:16:c0:1f  virappan 5g
+2026-11-29T23:07:36.007 |   40:86:cb:de:bc:a7  DIR-615
+2026-11-29T23:07:36.007 |   3c:84:6a:ae:55:fa  Aniruddha Meghana
+2026-11-29T23:07:36.007 |   8c:90:2d:f1:82:e3  SHIV SAKHI Jio_5G_EXT
+2026-11-29T23:07:36.007 |   84:16:f9:2e:ac:dc  UNKNOWN
+2026-11-29T23:07:36.007 |   8c:90:2d:f1:82:e2  SHIV SAKHI Jio-4G_EXT
+2026-11-29T23:07:36.007 |   76:f0:a4:04:bc:11  GOD
+2026-11-29T23:07:36.007 |   a8:88:1f:16:c0:1e  virappan
+2026-11-29T23:07:36.007 |   f0:ed:b8:83:6d:8b  SHIV SAKHI Jio_5G
+2026-11-29T23:07:36.007 | CHECK no hub access point (no BSSID within +-3 of 1c:db:d4:43:f6:cc, no hub-like SSID): ok
+2026-11-29T23:07:36.195 | STEP Nmap version 7.80 ( https://nmap.org )
+2026-11-29T23:07:39.379 | STEP control nmap -Pn -sS --top-ports 20 192.168.29.1 (rc 0)
+2026-11-29T23:07:39.379 | Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-29 23:07 India Standard Time
+2026-11-29T23:07:39.379 | Nmap scan report for reliance.reliance (192.168.29.1)
+2026-11-29T23:07:39.379 | Host is up, received arp-response (0.060s latency).
+2026-11-29T23:07:39.379 | 
+2026-11-29T23:07:39.379 | PORT     STATE    SERVICE       REASON
+2026-11-29T23:07:39.379 | 21/tcp   filtered ftp           no-response
+2026-11-29T23:07:39.379 | 22/tcp   filtered ssh           no-response
+2026-11-29T23:07:39.379 | 23/tcp   filtered telnet        no-response
+2026-11-29T23:07:39.379 | 25/tcp   filtered smtp          no-response
+2026-11-29T23:07:39.379 | 53/tcp   open     domain        syn-ack ttl 64
+2026-11-29T23:07:39.379 | 80/tcp   open     http          syn-ack ttl 64
+2026-11-29T23:07:39.379 | 110/tcp  filtered pop3          no-response
+2026-11-29T23:07:39.379 | 111/tcp  filtered rpcbind       no-response
+2026-11-29T23:07:39.379 | 135/tcp  filtered msrpc         no-response
+2026-11-29T23:07:39.379 | 139/tcp  filtered netbios-ssn   no-response
+2026-11-29T23:07:39.379 | 143/tcp  filtered imap          no-response
+2026-11-29T23:07:39.379 | 443/tcp  open     https         syn-ack ttl 64
+2026-11-29T23:07:39.379 | 445/tcp  filtered microsoft-ds  no-response
+2026-11-29T23:07:39.379 | 993/tcp  filtered imaps         no-response
+2026-11-29T23:07:39.379 | 995/tcp  filtered pop3s         no-response
+2026-11-29T23:07:39.379 | 1723/tcp filtered pptp          no-response
+2026-11-29T23:07:39.379 | 3306/tcp filtered mysql         no-response
+2026-11-29T23:07:39.379 | 3389/tcp filtered ms-wbt-server no-response
+2026-11-29T23:07:39.379 | 5900/tcp filtered vnc           no-response
+2026-11-29T23:07:39.379 | 8080/tcp open     http-proxy    syn-ack ttl 64
+2026-11-29T23:07:39.379 | MAC Address: A8:88:1F:16:C0:1D (Unknown)
+2026-11-29T23:07:39.379 | 
+2026-11-29T23:07:39.379 | Nmap done: 1 IP address (1 host up) scanned in 3.16 seconds
+2026-11-29T23:07:39.380 | CHECK control: 4 open ports on 192.168.29.1 ['53/tcp', '80/tcp', '443/tcp', '8080/tcp'] (the scan method sees an open port): ok
+2026-11-29T23:32:14.588 | STEP nmap -Pn --disable-arp-ping -sS -p- -T4 --reason 192.168.29.40 (rc 0, 1475 s)
+2026-11-29T23:32:14.588 | Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-29 23:07 India Standard Time
+2026-11-29T23:32:14.588 | Warning: 192.168.29.40 giving up on port because retransmission cap hit (6).
+2026-11-29T23:32:14.588 | Nmap scan report for 192.168.29.40
+2026-11-29T23:32:14.588 | Host is up, received user-set (0.16s latency).
+2026-11-29T23:32:14.588 | All 65535 scanned ports on 192.168.29.40 are closed because of 65535 resets
+2026-11-29T23:32:14.588 | MAC Address: A8:88:1F:16:C0:1E (Unknown)
+2026-11-29T23:32:14.588 | 
+2026-11-29T23:32:14.588 | Nmap done: 1 IP address (1 host up) scanned in 1475.18 seconds
+2026-11-29T23:32:14.588 | CHECK TCP: 0 open of 65535 [] (All 65535 scanned ports on 192.168.29.40 are closed because of 65535 resets): ok
+2026-11-29T23:32:17.290 | STEP nmap -Pn --disable-arp-ping -sU --top-ports 100 -T4 --reason 192.168.29.40 (rc 0, 3 s)
+2026-11-29T23:32:17.290 | Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-29 23:32 India Standard Time
+2026-11-29T23:32:17.290 | Nmap scan report for 192.168.29.40
+2026-11-29T23:32:17.290 | Host is up, received user-set (0.15s latency).
+2026-11-29T23:32:17.290 | All 100 scanned ports on 192.168.29.40 are closed because of 100 port-unreaches
+2026-11-29T23:32:17.290 | 
+2026-11-29T23:32:17.290 | Nmap done: 1 IP address (1 host up) scanned in 2.66 seconds
+2026-11-29T23:32:17.290 | CHECK UDP: 0 open [], 0 open|filtered [] (not counted): ok
+2026-11-29T23:32:17.965 | CHECK hub still running after the scans (fw_check=ok hub=b495c3f8 common=f17ef75b): ok
+2026-11-29T23:32:17.991 | VERDICT PASS hub is a Wi-Fi station only: no access point, 0 open TCP of 65535, 0 open UDP of top 100
+# RESULT,PASS,2026-11-29T23:32:35.985,TC-45 step 2: no hub AP; control 4 open on router; TCP SYN 65535/65535 closed (resets); UDP top 100 closed; hub alive

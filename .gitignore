@@ -36,3 +36,43 @@ pnpm-debug.log*
 firmware/common/secrets.h
 *.pem
 *.key
+# Firmware binaries and serial captures
+*.bin
+*.log
+logs/
+
+# Secrets in any sketch folder (real HMAC key lives here, never committed)
+**/secrets.h
+**/ppe_secrets.h
+
+
+# --- S1: key handling (SRS FR-42). Real keys never enter the repository.
+common/src/secrets.h
+secrets.h
+*.key
+*.pem
+keys/
+
+# --- S1: build and generated output
+test/host/build/
+test/host/gen/
+__pycache__/
+*.pyc
+
+# S3: bench build flags and Wi-Fi credentials never go into the repo
+firmware/hub/build_opt.h
+firmware/hub/wifi_secrets.h
+# S2 bench evidence is committed (A-11)
+!test_logs/S2/*.log
+# S4 bench evidence is committed (A-11)
+!test_logs/S4/*.log
+# S5 bench evidence is committed (A-35, DECISIONS 2026-11-23 Q3)
+!test_logs/S5/*.log
+# S6 bench evidence is committed (S6 report 1 Q2 A, owner answer 2026-11-28)
+!test_logs/S6/*.log
+# S7 bench evidence is committed (S7_STATUS next step 4, as S5/S6)
+!test_logs/S7/*.log
+# S8 bench evidence is committed (S8_STATUS rules, as S5-S7)
+!test_logs/S8/*.log
+# S9 bench evidence is committed (as S5/S6/S7)
+!test_logs/S9/*.log

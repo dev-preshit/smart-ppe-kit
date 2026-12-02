@@ -1,0 +1,391 @@
+# tc=TC-30b
+# sha=6cc7752
+# date=2026-11-30T03:45:58.144
+# tool=s5_bench.py (capture through tools/logger.py)
+# mode=evidence
+# alternative equipment: no EQ-05 power switch and no skiptx; the spare ESP32-C3 running tools/injector acts as the node; the hub is reset by the USB reset line or its RST button (decisions A-33, A-37)
+# fw_check=ok hub=b495c3f8 common=f17ef75b
+# case=tc30b
+2026-11-30T03:45:59.166 | TX PING
+2026-11-30T03:45:59.214 | PONG
+2026-11-30T03:45:59.228 | EXPECT after each reboot fault: HUB_BOOT then the right HUB_FAULT code; no ON above 400 ms; the motor quiet until the alert is armed again
+2026-11-30T03:45:59.228 | PARAM case=tc30b faults=wdt,nvs-read,stall
+2026-11-30T03:45:59.228 | TX RESET
+2026-11-30T03:45:59.322 | READY
+2026-11-30T03:45:59.330 | TX dump
+2026-11-30T03:45:59.362 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T03:45:59.362 | DUMP begin t_ms=951634
+2026-11-30T03:45:59.362 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T03:45:59.384 | DUMP global rx_total=19489 drop_len=19412 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T03:45:59.385 | DUMP queue fill=0 depth=64 max_fill=3 queue_full=0 callbacks_seen=19489 (=rx_total+queue_full)
+2026-11-30T03:45:59.407 | DUMP node=1 state=WORN last_counter=718 last_seen_ms=897609 accepted=4 dup=14 replay=0 gap=152 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T03:45:59.407 | DUMP node=2 state=WORN last_counter=738 last_seen_ms=921125 accepted=6 dup=12 replay=0 gap=169 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T03:45:59.429 | DUMP node=3 state=WORN last_counter=720 last_seen_ms=899215 accepted=4 dup=16 replay=0 gap=152 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T03:45:59.429 | DUMP node=4 state=WORN last_counter=721 last_seen_ms=900018 accepted=4 dup=16 replay=0 gap=152 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T03:45:59.451 | DUMP node=5 state=WORN last_counter=722 last_seen_ms=900821 accepted=1 dup=0 replay=0 gap=155 hmac_fail=0 battery=90 flags=0x60
+2026-11-30T03:45:59.451 | DUMP persist pending=0 writes=20 write_fails=1 dropped=0 last_us=2721 max_us=3119 avg_us=2556
+2026-11-30T03:45:59.451 | DUMP proc count=19489 last_us=95 max_us=9849 avg_us=70 over_10ms=0
+2026-11-30T03:45:59.571 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T03:45:59.571 | DUMP end
+2026-11-30T03:45:59.571 | UPLINK fill=0 head_seq=0 next_seq=41 dropped=0 superseded=1 in_flight=0 wifi=CONNECTED retry_backoff_ms=1000 posts=46 post_fails=6 t_ms=951746
+2026-11-30T03:45:59.590 | TX inject 14ffffff600101015a470300008bc5fde6c63b6d1a
+2026-11-30T03:45:59.742 | ACC t_ms=951898 t_us=951899042 node=1 ctr=839 state=1 batt=90 flags=0x60 missed=120 prev=WORN now=WORN
+2026-11-30T03:45:59.742 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=839 t_ms=951898 hub_seq=41
+2026-11-30T03:45:59.742 | PPE_HOOK inject len=21 queued
+2026-11-30T03:45:59.930 | UPL ok seq=41 type=PACKET code=200 took_ms=195 fill=0 t_ms=952104
+2026-11-30T03:46:00.390 | TX inject 14ffffff600102015a480300008dcae96a12d7a3d0
+2026-11-30T03:46:00.524 | ACC t_ms=952692 t_us=952693073 node=2 ctr=840 state=1 batt=90 flags=0x60 missed=101 prev=WORN now=WORN
+2026-11-30T03:46:00.524 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=840 t_ms=952692 hub_seq=42
+2026-11-30T03:46:00.524 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:00.742 | UPL ok seq=42 type=PACKET code=200 took_ms=214 fill=0 t_ms=952918
+2026-11-30T03:46:01.191 | TX inject 14ffffff600103015a49030000af9c29627f704739
+2026-11-30T03:46:01.334 | ACC t_ms=953495 t_us=953496039 node=3 ctr=841 state=1 batt=90 flags=0x60 missed=120 prev=WORN now=WORN
+2026-11-30T03:46:01.334 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=841 t_ms=953495 hub_seq=43
+2026-11-30T03:46:01.334 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:01.973 | UPL ok seq=43 type=PACKET code=200 took_ms=653 fill=0 t_ms=954151
+2026-11-30T03:46:01.991 | TX inject 14ffffff600104015a4a030000c9ef99befad1f03d
+2026-11-30T03:46:02.129 | ACC t_ms=954298 t_us=954299017 node=4 ctr=842 state=1 batt=90 flags=0x60 missed=120 prev=WORN now=WORN
+2026-11-30T03:46:02.129 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=96 counter=842 t_ms=954298 hub_seq=44
+2026-11-30T03:46:02.129 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:02.792 | TX inject 14ffffff600105015a4b0300009bbe584017e12cb7
+2026-11-30T03:46:02.798 | UPL ok seq=44 type=PACKET code=200 took_ms=665 fill=0 t_ms=954976
+2026-11-30T03:46:02.938 | ACC t_ms=955101 t_us=955102044 node=5 ctr=843 state=1 batt=90 flags=0x60 missed=120 prev=WORN now=WORN
+2026-11-30T03:46:02.939 | MSG msg_type=PACKET vest_id=1 node_id=5 state=WORN pkt_type=EVENT battery=90 flags=96 counter=843 t_ms=955101 hub_seq=45
+2026-11-30T03:46:02.939 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:03.219 | UPL ok seq=45 type=PACKET code=200 took_ms=280 fill=0 t_ms=955396
+2026-11-30T03:46:05.093 | TX inject 14ffffff600102005a5a0300009b7f255080453b12
+2026-11-30T03:46:05.106 | E 2038534113 0 1
+2026-11-30T03:46:05.124 | ACC t_ms=957395 t_us=957395488 node=2 ctr=858 state=0 batt=90 flags=0x60 missed=17 prev=WORN now=NOT_WORN
+2026-11-30T03:46:05.124 | MSG msg_type=PACKET vest_id=1 node_id=2 state=NOT_WORN pkt_type=EVENT battery=90 flags=96 counter=858 t_ms=957395 hub_seq=46
+2026-11-30T03:46:05.246 | MSG msg_type=COMPLIANCE vest_id=1 state=NON_COMPLIANT nodes_not_ok=[2] t_ms=957395 hub_seq=47
+2026-11-30T03:46:05.246 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:05.434 | E 2038835093 0 0
+2026-11-30T03:46:05.850 | UPL ok seq=46 type=PACKET code=200 took_ms=635 fill=1 t_ms=958031
+2026-11-30T03:46:06.175 | UPL ok seq=47 type=COMPLIANCE code=200 took_ms=321 fill=0 t_ms=958352
+2026-11-30T03:46:06.191 | E 2039535082 0 1
+2026-11-30T03:46:06.411 | E 2039835076 0 0
+2026-11-30T03:46:07.094 | STEP alert pattern running before the wdt fault, 3 s left
+2026-11-30T03:46:07.177 | E 2040535065 0 1
+2026-11-30T03:46:07.505 | E 2040835060 0 0
+2026-11-30T03:46:08.157 | E 2041535049 0 1
+2026-11-30T03:46:08.203 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=960375 hub_seq=48
+2026-11-30T03:46:08.203 | HEAP free=109348 min=95204 t_ms=960375
+2026-11-30T03:46:08.311 | UPL ok seq=48 type=HUB_STATUS code=200 took_ms=104 fill=0 t_ms=960496
+2026-11-30T03:46:08.482 | E 2041835043 0 0
+2026-11-30T03:46:09.139 | E 2042535033 0 1
+2026-11-30T03:46:09.467 | E 2042835027 0 0
+2026-11-30T03:46:10.094 | TX fault wdt
+2026-11-30T03:46:10.119 | E 2043535016 0 1
+2026-11-30T03:46:10.228 | PPE_HOOK fault wdt: a task stopped feeding the watchdog, reset in about 5000 ms t_ms=962400
+2026-11-30T03:46:10.445 | E 2043835011 0 0
+2026-11-30T03:46:11.208 | E 2044535000 0 1
+2026-11-30T03:46:11.428 | E 2044834000 0 0
+2026-11-30T03:46:12.190 | E 2045534983 0 1
+2026-11-30T03:46:12.408 | E 2045834978 0 0
+2026-11-30T03:46:13.169 | E 2046534967 0 1
+2026-11-30T03:46:13.497 | E 2046834962 0 0
+2026-11-30T03:46:14.151 | E 2047534950 0 1
+2026-11-30T03:46:14.480 | E 2047834945 0 0
+2026-11-30T03:46:15.102 | E (968597) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+2026-11-30T03:46:15.103 | E (968597) task_wdt:  - ppe_wdtf (CPU 0/1)
+2026-11-30T03:46:15.103 | E (968597) task_wdt: Tasks currently running:
+2026-11-30T03:46:15.103 | E (968597) task_wdt: CPU 0: IDLE0
+2026-11-30T03:46:15.125 | E (968597) task_wdt: CPU 1: IDLE1
+2026-11-30T03:46:15.125 | E (968597) task_wdt: Print CPU 0 (current core) backtrace
+2026-11-30T03:46:15.125 | 
+2026-11-30T03:46:15.125 | 
+2026-11-30T03:46:15.125 | Backtrace: 0x42029966:0x3FC9EEF0 0x4037CF9D:0x3FC9EF20 0x4037FB97:0x3FCB1F60 0x420E1BE9:0x3FCB1F80 0x4038442B:0x3FCB1FA0 0x4038329D:0x3FCB1FC0
+2026-11-30T03:46:15.125 | 
+2026-11-30T03:46:15.290 | E (968597) task_wdt: Aborting.
+2026-11-30T03:46:15.290 | E (968597) task_wdt: Print CPU 1 backtrace
+2026-11-30T03:46:15.290 | 
+2026-11-30T03:46:15.290 | 
+2026-11-30T03:46:15.290 | 
+2026-11-30T03:46:15.290 | 
+2026-11-30T03:46:15.290 | Backtrace: 0x4037fb97:0x3fcb2550 0x420e1be9:0x3fcb2570 0x4038442b:0x3fcb2590 0x4038329d:0x3fcb25b0
+2026-11-30T03:46:15.290 | 
+2026-11-30T03:46:15.290 | 
+2026-11-30T03:46:15.290 | 
+2026-11-30T03:46:15.290 | 
+2026-11-30T03:46:15.290 | ELF file SHA256: b7f065999
+2026-11-30T03:46:15.290 | 
+2026-11-30T03:46:15.418 | Rebooting...
+2026-11-30T03:46:15.418 | ESP-ROM:esp32s3-20210327
+2026-11-30T03:46:15.418 | Build:Mar 27 2021
+2026-11-30T03:46:15.418 | rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-11-30T03:46:15.418 | Saved PC:0x42029971
+2026-11-30T03:46:15.418 | SPIWP:0xee
+2026-11-30T03:46:15.418 | mode:DIO, clock div:1
+2026-11-30T03:46:15.418 | load:0x3fce2820,len:0x10cc
+2026-11-30T03:46:15.418 | load:0x403c8700,len:0xc2c
+2026-11-30T03:46:15.418 | load:0x403cb700,len:0x30b0
+2026-11-30T03:46:15.524 | entry 0x403c88b8
+2026-11-30T03:46:16.014 | 
+2026-11-30T03:46:16.014 | HUB boot (S3 receive path)
+2026-11-30T03:46:16.014 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T03:46:16.014 | BOOT reset_reason=6
+2026-11-30T03:46:16.014 | BOOT registry_ok=1 accept_enabled=1 vest=0x01
+2026-11-30T03:46:16.014 | BOOT node 1 last_counter=839 state=UNKNOWN
+2026-11-30T03:46:16.014 | BOOT node 2 last_counter=858 state=UNKNOWN
+2026-11-30T03:46:16.079 | BOOT node 3 last_counter=841 state=UNKNOWN
+2026-11-30T03:46:16.079 | BOOT node 4 last_counter=842 state=UNKNOWN
+2026-11-30T03:46:16.079 | BOOT node 5 last_counter=843 state=UNKNOWN
+2026-11-30T03:46:16.079 | MSG msg_type=HUB_BOOT vest_id=1 reset_reason=6 fw=s5-hub-logic t_ms=383 hub_seq=0
+2026-11-30T03:46:16.079 | MSG msg_type=HUB_FAULT vest_id=1 code=WDT_RESET t_ms=383 hub_seq=1
+2026-11-30T03:46:16.087 | STEP motor must stay quiet after the wdt reboot, 4 s left
+2026-11-30T03:46:16.214 | BOOT scan started=1 interval=100 ms window=100 ms
+2026-11-30T03:46:16.214 | HUB running=1
+2026-11-30T03:46:16.214 | UPLINK start wifi=on ssid=virappan gw=192.168.29.208:8080 token=set t_ms=455
+2026-11-30T03:46:16.214 | WIFI connecting t_ms=457
+2026-11-30T03:46:20.087 | STEP rearm 1
+2026-11-30T03:46:20.087 | TX dump
+2026-11-30T03:46:20.112 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T03:46:20.112 | DUMP begin t_ms=4453
+2026-11-30T03:46:20.112 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T03:46:20.134 | DUMP global rx_total=46 drop_len=46 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T03:46:20.134 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=46 (=rx_total+queue_full)
+2026-11-30T03:46:20.157 | DUMP node=1 state=UNKNOWN last_counter=839 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T03:46:20.157 | DUMP node=2 state=UNKNOWN last_counter=858 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T03:46:20.179 | DUMP node=3 state=UNKNOWN last_counter=841 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T03:46:20.179 | DUMP node=4 state=UNKNOWN last_counter=842 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T03:46:20.201 | DUMP node=5 state=UNKNOWN last_counter=843 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T03:46:20.201 | DUMP persist pending=0 writes=0 write_fails=0 dropped=0 last_us=0 max_us=0 avg_us=0
+2026-11-30T03:46:20.201 | DUMP proc count=46 last_us=99 max_us=119 avg_us=64 over_10ms=0
+2026-11-30T03:46:20.201 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T03:46:20.201 | DUMP end
+2026-11-30T03:46:20.239 | TX inject 14ffffff600101015abf0300007d39ec555d5f0fe2
+2026-11-30T03:46:20.271 | UPLINK fill=2 head_seq=0 next_seq=2 dropped=0 superseded=0 in_flight=0 wifi=CONNECTING retry_backoff_ms=0 posts=0 post_fails=0 t_ms=4554
+2026-11-30T03:46:20.271 | ACC t_ms=4617 t_us=4617577 node=1 ctr=959 state=1 batt=90 flags=0x60 missed=119 prev=UNKNOWN now=WORN
+2026-11-30T03:46:20.390 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=959 t_ms=4617 hub_seq=2
+2026-11-30T03:46:20.390 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:21.040 | TX inject 14ffffff600102015ac0030000b04f4d1f114fc62f
+2026-11-30T03:46:21.170 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:21.170 | ACC t_ms=5410 t_us=5410508 node=2 ctr=960 state=1 batt=90 flags=0x60 missed=101 prev=UNKNOWN now=WORN
+2026-11-30T03:46:21.170 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=960 t_ms=5410 hub_seq=3
+2026-11-30T03:46:21.325 | WIFI connected ip=192.168.29.40 rssi=-57 t_ms=5578
+2026-11-30T03:46:21.841 | TX inject 14ffffff600103015ac1030000e10ce92921011292
+2026-11-30T03:46:21.979 | ACC t_ms=6213 t_us=6213581 node=3 ctr=961 state=1 batt=90 flags=0x60 missed=119 prev=UNKNOWN now=WORN
+2026-11-30T03:46:21.979 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=961 t_ms=6213 hub_seq=4
+2026-11-30T03:46:21.979 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:22.642 | TX inject 14ffffff600104015ac203000077e5351b055ba6d5
+2026-11-30T03:46:22.762 | ACC t_ms=7017 t_us=7017545 node=4 ctr=962 state=1 batt=90 flags=0x60 missed=119 prev=UNKNOWN now=WORN
+2026-11-30T03:46:22.762 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=96 counter=962 t_ms=7017 hub_seq=5
+2026-11-30T03:46:22.763 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:22.869 | UPL ok seq=0 type=HUB_BOOT code=200 took_ms=1542 fill=5 t_ms=7120
+2026-11-30T03:46:23.442 | TX inject 14ffffff600105015ac30300008c6058176e5aa48a
+2026-11-30T03:46:23.479 | ACC t_ms=7820 t_us=7820558 node=5 ctr=963 state=1 batt=90 flags=0x60 missed=119 prev=UNKNOWN now=WORN
+2026-11-30T03:46:23.479 | MSG msg_type=PACKET vest_id=1 node_id=5 state=WORN pkt_type=EVENT battery=90 flags=96 counter=963 t_ms=7820 hub_seq=6
+2026-11-30T03:46:23.693 | MSG msg_type=COMPLIANCE vest_id=1 state=COMPLIANT nodes_not_ok=[] t_ms=7820 hub_seq=7
+2026-11-30T03:46:23.694 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:23.694 | UPL ok seq=1 type=HUB_FAULT code=200 took_ms=821 fill=6 t_ms=7941
+2026-11-30T03:46:24.101 | UPL ok seq=2 type=PACKET code=200 took_ms=411 fill=5 t_ms=8352
+2026-11-30T03:46:24.522 | UPL ok seq=3 type=PACKET code=200 took_ms=411 fill=4 t_ms=8764
+2026-11-30T03:46:25.710 | UPL ok seq=4 type=PACKET code=200 took_ms=1192 fill=3 t_ms=9956
+2026-11-30T03:46:25.743 | TX inject 14ffffff600102005ad2030000a8eb755a862ada8d
+2026-11-30T03:46:25.774 | ACC t_ms=10115 t_us=10115567 node=2 ctr=978 state=0 batt=90 flags=0x60 missed=17 prev=WORN now=NOT_WORN
+2026-11-30T03:46:25.774 | MSG msg_type=PACKET vest_id=1 node_id=2 state=NOT_WORN pkt_type=EVENT battery=90 flags=96 counter=978 t_ms=10115 hub_seq=8
+2026-11-30T03:46:25.835 | E 2059184478 0 1
+2026-11-30T03:46:25.897 | MSG msg_type=COMPLIANCE vest_id=1 state=NON_COMPLIANT nodes_not_ok=[2] t_ms=10115 hub_seq=9
+2026-11-30T03:46:25.897 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:26.053 | E 2059485445 0 0
+2026-11-30T03:46:26.241 | UPL ok seq=5 type=PACKET code=200 took_ms=533 fill=4 t_ms=10489
+2026-11-30T03:46:26.738 | UPL ok seq=6 type=PACKET code=200 took_ms=501 fill=3 t_ms=10990
+2026-11-30T03:46:26.818 | E 2060185433 0 1
+2026-11-30T03:46:27.144 | E 2060485428 0 0
+2026-11-30T03:46:27.346 | UPL ok seq=7 type=COMPLIANCE code=200 took_ms=601 fill=2 t_ms=11591
+2026-11-30T03:46:27.564 | UPL ok seq=8 type=PACKET code=200 took_ms=132 fill=1 t_ms=11723
+2026-11-30T03:46:27.564 | UPL ok seq=9 type=COMPLIANCE code=200 took_ms=83 fill=0 t_ms=11806
+2026-11-30T03:46:27.744 | STEP alert pattern running before the nvs-read fault, 3 s left
+2026-11-30T03:46:27.798 | E 2061185417 0 1
+2026-11-30T03:46:28.126 | E 2061485411 0 0
+2026-11-30T03:46:28.779 | E 2062185400 0 1
+2026-11-30T03:46:29.109 | E 2062485395 0 0
+2026-11-30T03:46:29.762 | E 2063185384 0 1
+2026-11-30T03:46:30.088 | E 2063485379 0 0
+2026-11-30T03:46:30.744 | TX fault nvs-read
+2026-11-30T03:46:30.851 | E 2064185368 0 1
+2026-11-30T03:46:30.851 | E 2064196698 0 0
+2026-11-30T03:46:30.869 | PPE_HOOK fault nvs-read: restarting, the next start takes the fault path (one shot) t_ms=15119
+2026-11-30T03:46:30.869 | ESP-ROM:esp32s3-20210327
+2026-11-30T03:46:30.869 | Build:Mar 27 2021
+2026-11-30T03:46:30.869 | rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-11-30T03:46:30.869 | Saved PC:0x40387e0b
+2026-11-30T03:46:30.869 | SPIWP:0xee
+2026-11-30T03:46:30.869 | mode:DIO, clock div:1
+2026-11-30T03:46:30.991 | load:0x3fce2820,len:0x10cc
+2026-11-30T03:46:30.991 | load:0x403c8700,len:0xc2c
+2026-11-30T03:46:30.991 | load:0x403cb700,len:0x30b0
+2026-11-30T03:46:30.991 | entry 0x403c88b8
+2026-11-30T03:46:31.471 | 
+2026-11-30T03:46:31.471 | HUB boot (S3 receive path)
+2026-11-30T03:46:31.471 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T03:46:31.471 | BOOT reset_reason=3
+2026-11-30T03:46:31.471 | BOOT registry_ok=1 accept_enabled=1 vest=0x01
+2026-11-30T03:46:31.471 | BOOT node 1 last_counter=959 state=UNKNOWN
+2026-11-30T03:46:31.471 | BOOT node 2 last_counter=978 state=UNKNOWN
+2026-11-30T03:46:31.536 | BOOT node 3 last_counter=961 state=UNKNOWN
+2026-11-30T03:46:31.536 | BOOT node 4 last_counter=962 state=UNKNOWN
+2026-11-30T03:46:31.536 | BOOT node 5 last_counter=963 state=UNKNOWN
+2026-11-30T03:46:31.536 | MSG msg_type=HUB_BOOT vest_id=1 reset_reason=3 fw=s5-hub-logic t_ms=383 hub_seq=0
+2026-11-30T03:46:31.536 | MSG msg_type=HUB_FAULT vest_id=1 code=NVS_READ t_ms=383 hub_seq=1
+2026-11-30T03:46:31.550 | STEP motor must stay quiet after the nvs-read reboot, 4 s left
+2026-11-30T03:46:31.661 | BOOT scan started=1 interval=100 ms window=100 ms
+2026-11-30T03:46:31.662 | HUB running=1
+2026-11-30T03:46:31.662 | UPLINK start wifi=on ssid=virappan gw=192.168.29.208:8080 token=set t_ms=455
+2026-11-30T03:46:31.662 | WIFI connecting t_ms=458
+2026-11-30T03:46:35.072 | WIFI connected ip=192.168.29.40 rssi=-57 t_ms=3858
+2026-11-30T03:46:35.448 | UPL ok seq=0 type=HUB_BOOT code=200 took_ms=387 fill=1 t_ms=4245
+2026-11-30T03:46:35.550 | STEP rearm 2
+2026-11-30T03:46:35.550 | TX dump
+2026-11-30T03:46:35.580 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T03:46:35.580 | DUMP begin t_ms=4464
+2026-11-30T03:46:35.580 | DUMP hub vest=0x01 accept_enabled=1 registry_ok=1 vest_state=NON_COMPLIANT alert_active=0 heartbeat_s=360 margin_s=60 offline_timeout_s=780 msg_pending=0 msg_dropped=0
+2026-11-30T03:46:35.602 | DUMP global rx_total=51 drop_len=51 drop_ver=0 drop_vest=0 drop_node=0 drop_state=0 scan_quiet_60s=0
+2026-11-30T03:46:35.602 | DUMP queue fill=0 depth=64 max_fill=1 queue_full=0 callbacks_seen=51 (=rx_total+queue_full)
+2026-11-30T03:46:35.625 | DUMP node=1 state=UNKNOWN last_counter=959 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T03:46:35.625 | DUMP node=2 state=UNKNOWN last_counter=978 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T03:46:35.647 | DUMP node=3 state=UNKNOWN last_counter=961 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T03:46:35.647 | DUMP node=4 state=UNKNOWN last_counter=962 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T03:46:35.669 | DUMP node=5 state=UNKNOWN last_counter=963 last_seen_ms=358 accepted=0 dup=0 replay=0 gap=0 hmac_fail=0 battery=0 flags=0x00
+2026-11-30T03:46:35.669 | DUMP persist pending=0 writes=0 write_fails=0 dropped=0 last_us=0 max_us=0 avg_us=0
+2026-11-30T03:46:35.669 | DUMP proc count=51 last_us=114 max_us=138 avg_us=66 over_10ms=0
+2026-11-30T03:46:35.669 | DUMP scan restarts=0 consecutive_fails=0
+2026-11-30T03:46:35.669 | DUMP end
+2026-11-30T03:46:35.702 | TX inject 14ffffff600101015a37040000ee430c876813720e
+2026-11-30T03:46:35.726 | UPLINK fill=1 head_seq=1 next_seq=2 dropped=0 superseded=0 in_flight=1 wifi=CONNECTED retry_backoff_ms=1000 posts=1 post_fails=0 t_ms=4566
+2026-11-30T03:46:35.726 | UPL ok seq=1 type=HUB_FAULT code=200 took_ms=331 fill=0 t_ms=4576
+2026-11-30T03:46:35.947 | ACC t_ms=4620 t_us=4620635 node=1 ctr=1079 state=1 batt=90 flags=0x60 missed=119 prev=UNKNOWN now=WORN
+2026-11-30T03:46:35.947 | MSG msg_type=PACKET vest_id=1 node_id=1 state=WORN pkt_type=EVENT battery=90 flags=96 counter=1079 t_ms=4620 hub_seq=2
+2026-11-30T03:46:35.947 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:35.947 | UPL ok seq=2 type=PACKET code=200 took_ms=118 fill=0 t_ms=4745
+2026-11-30T03:46:36.502 | TX inject 14ffffff600102015a3804000047f1a9deecc90760
+2026-11-30T03:46:36.650 | ACC t_ms=5423 t_us=5423506 node=2 ctr=1080 state=1 batt=90 flags=0x60 missed=101 prev=UNKNOWN now=WORN
+2026-11-30T03:46:36.650 | MSG msg_type=PACKET vest_id=1 node_id=2 state=WORN pkt_type=EVENT battery=90 flags=96 counter=1080 t_ms=5423 hub_seq=3
+2026-11-30T03:46:36.650 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:37.168 | UPL ok seq=3 type=PACKET code=200 took_ms=542 fill=0 t_ms=5967
+2026-11-30T03:46:37.303 | TX inject 14ffffff600103015a39040000cf606230240dec59
+2026-11-30T03:46:37.449 | ACC t_ms=6217 t_us=6217607 node=3 ctr=1081 state=1 batt=90 flags=0x60 missed=119 prev=UNKNOWN now=WORN
+2026-11-30T03:46:37.449 | MSG msg_type=PACKET vest_id=1 node_id=3 state=WORN pkt_type=EVENT battery=90 flags=96 counter=1081 t_ms=6217 hub_seq=4
+2026-11-30T03:46:37.449 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:38.104 | TX inject 14ffffff600104015a3a040000bcae72150e33f868
+2026-11-30T03:46:38.185 | ACC t_ms=7020 t_us=7020552 node=4 ctr=1082 state=1 batt=90 flags=0x60 missed=119 prev=UNKNOWN now=WORN
+2026-11-30T03:46:38.185 | MSG msg_type=PACKET vest_id=1 node_id=4 state=WORN pkt_type=EVENT battery=90 flags=96 counter=1082 t_ms=7020 hub_seq=5
+2026-11-30T03:46:38.185 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:38.290 | UPL ok seq=4 type=PACKET code=200 took_ms=859 fill=1 t_ms=7085
+2026-11-30T03:46:38.743 | UPL ok seq=5 type=PACKET code=200 took_ms=450 fill=0 t_ms=7535
+2026-11-30T03:46:38.905 | TX inject 14ffffff600105015a3b04000001a91f2e5ee7f8a0
+2026-11-30T03:46:38.939 | ACC t_ms=7823 t_us=7823548 node=5 ctr=1083 state=1 batt=90 flags=0x60 missed=119 prev=UNKNOWN now=WORN
+2026-11-30T03:46:38.939 | MSG msg_type=PACKET vest_id=1 node_id=5 state=WORN pkt_type=EVENT battery=90 flags=96 counter=1083 t_ms=7823 hub_seq=6
+2026-11-30T03:46:39.053 | MSG msg_type=COMPLIANCE vest_id=1 state=COMPLIANT nodes_not_ok=[] t_ms=7823 hub_seq=7
+2026-11-30T03:46:39.053 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:39.208 | UPL ok seq=6 type=PACKET code=200 took_ms=168 fill=1 t_ms=8003
+2026-11-30T03:46:39.521 | UPL ok seq=7 type=COMPLIANCE code=200 took_ms=316 fill=0 t_ms=8320
+2026-11-30T03:46:41.206 | TX inject 14ffffff600102005a4a04000031e529cbd14b8e59
+2026-11-30T03:46:41.243 | ACC t_ms=10127 t_us=10127553 node=2 ctr=1098 state=0 batt=90 flags=0x60 missed=17 prev=WORN now=NOT_WORN
+2026-11-30T03:46:41.244 | MSG msg_type=PACKET vest_id=1 node_id=2 state=NOT_WORN pkt_type=EVENT battery=90 flags=96 counter=1098 t_ms=10127 hub_seq=8
+2026-11-30T03:46:41.328 | E 2074653972 0 1
+2026-11-30T03:46:41.359 | MSG msg_type=COMPLIANCE vest_id=1 state=NON_COMPLIANT nodes_not_ok=[2] t_ms=10127 hub_seq=9
+2026-11-30T03:46:41.360 | PPE_HOOK inject len=21 queued
+2026-11-30T03:46:41.545 | E 2074954939 0 0
+2026-11-30T03:46:42.031 | UPL ok seq=8 type=PACKET code=200 took_ms=686 fill=1 t_ms=10826
+2026-11-30T03:46:42.313 | E 2075654928 0 1
+2026-11-30T03:46:42.533 | E 2075954922 0 0
+2026-11-30T03:46:42.533 | UPL ok seq=9 type=COMPLIANCE code=200 took_ms=492 fill=0 t_ms=11318
+2026-11-30T03:46:43.207 | STEP alert pattern running before the stall fault, 3 s left
+2026-11-30T03:46:43.296 | E 2076654911 0 1
+2026-11-30T03:46:43.621 | E 2076954906 0 0
+2026-11-30T03:46:44.276 | E 2077654895 0 1
+2026-11-30T03:46:44.603 | E 2077954890 0 0
+2026-11-30T03:46:45.259 | E 2078654879 0 1
+2026-11-30T03:46:45.586 | E 2078954873 0 0
+2026-11-30T03:46:46.207 | TX stall 3
+2026-11-30T03:46:46.240 | E 2079654862 0 1
+2026-11-30T03:46:46.333 | PPE_HOOK stall 3 t_ms=15120 scan stopped
+2026-11-30T03:46:46.568 | E 2079953902 0 0
+2026-11-30T03:46:47.329 | E 2080654846 0 1
+2026-11-30T03:46:47.546 | E 2080954840 0 0
+2026-11-30T03:46:48.309 | E 2081654829 0 1
+2026-11-30T03:46:48.526 | E 2081954824 0 0
+2026-11-30T03:46:49.289 | E 2082654814 0 1
+2026-11-30T03:46:49.616 | E 2082954814 0 0
+2026-11-30T03:46:50.270 | E 2083654797 0 1
+2026-11-30T03:46:50.595 | E 2083954791 0 0
+2026-11-30T03:46:51.254 | E 2084654780 0 1
+2026-11-30T03:46:51.582 | E 2084954775 0 0
+2026-11-30T03:46:52.238 | E 2085654764 0 1
+2026-11-30T03:46:52.565 | E 2085954759 0 0
+2026-11-30T03:46:53.326 | E 2086654745 0 1
+2026-11-30T03:46:53.545 | E 2086954735 0 0
+2026-11-30T03:46:54.310 | E 2087654731 0 1
+2026-11-30T03:46:54.531 | E 2087954726 0 0
+2026-11-30T03:46:55.296 | E 2088654715 0 1
+2026-11-30T03:46:55.622 | E 2088954704 0 0
+2026-11-30T03:46:56.278 | E 2089654696 0 1
+2026-11-30T03:46:56.606 | E 2089954693 0 0
+2026-11-30T03:46:56.654 | SCAN restart #1 t_ms=25437 synced=1 scanning=0
+2026-11-30T03:46:56.654 | PPE_HOOK stall: restart attempt forced to fail
+2026-11-30T03:46:56.654 | SCAN restart result=failed fails=1
+2026-11-30T03:46:57.262 | E 2090654682 0 1
+2026-11-30T03:46:57.588 | E 2090954671 0 0
+2026-11-30T03:46:57.651 | SCAN restart #2 t_ms=26437 synced=1 scanning=0
+2026-11-30T03:46:57.651 | PPE_HOOK stall: restart attempt forced to fail
+2026-11-30T03:46:57.651 | SCAN restart result=failed fails=2
+2026-11-30T03:46:58.243 | E 2091654663 0 1
+2026-11-30T03:46:58.570 | E 2091954660 0 0
+2026-11-30T03:46:58.649 | SCAN restart #3 t_ms=27437 synced=1 scanning=0
+2026-11-30T03:46:58.649 | PPE_HOOK stall: restart attempt forced to fail
+2026-11-30T03:46:58.649 | SCAN restart result=failed fails=3
+2026-11-30T03:46:59.224 | E 2092654646 0 1
+2026-11-30T03:46:59.551 | E 2092954637 0 0
+2026-11-30T03:46:59.644 | SCAN reboot t_ms=28437 after 3 failed restarts
+2026-11-30T03:46:59.645 | x �ESP-ROM:esp32s3-20210327
+2026-11-30T03:46:59.645 | Build:Mar 27 2021
+2026-11-30T03:46:59.645 | rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-11-30T03:46:59.645 | Saved PC:0x40382595
+2026-11-30T03:46:59.645 | SPIWP:0xee
+2026-11-30T03:46:59.645 | mode:DIO, clock div:1
+2026-11-30T03:46:59.645 | load:0x3fce2820,len:0x10cc
+2026-11-30T03:46:59.754 | load:0x403c8700,len:0xc2c
+2026-11-30T03:46:59.754 | load:0x403cb700,len:0x30b0
+2026-11-30T03:46:59.754 | entry 0x403c88b8
+2026-11-30T03:47:00.236 | 
+2026-11-30T03:47:00.236 | HUB boot (S3 receive path)
+2026-11-30T03:47:00.236 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-30T03:47:00.236 | BOOT previous run ended with fault code 1 (1 = scan stall reboot)
+2026-11-30T03:47:00.236 | BOOT reset_reason=3
+2026-11-30T03:47:00.236 | BOOT registry_ok=1 accept_enabled=1 vest=0x01
+2026-11-30T03:47:00.236 | BOOT node 1 last_counter=1079 state=UNKNOWN
+2026-11-30T03:47:00.258 | BOOT node 2 last_counter=1098 state=UNKNOWN
+2026-11-30T03:47:00.258 | BOOT node 3 last_counter=1081 state=UNKNOWN
+2026-11-30T03:47:00.258 | BOOT node 4 last_counter=1082 state=UNKNOWN
+2026-11-30T03:47:00.258 | BOOT node 5 last_counter=1083 state=UNKNOWN
+2026-11-30T03:47:00.258 | MSG msg_type=HUB_BOOT vest_id=1 reset_reason=3 fw=s5-hub-logic t_ms=383 hub_seq=0
+2026-11-30T03:47:00.441 | MSG msg_type=HUB_FAULT vest_id=1 code=SCAN_STALL t_ms=383 hub_seq=1
+2026-11-30T03:47:00.441 | BOOT scan started=1 interval=100 ms window=100 ms
+2026-11-30T03:47:00.441 | HUB running=1
+2026-11-30T03:47:00.441 | UPLINK start wifi=on ssid=virappan gw=192.168.29.208:8080 token=set t_ms=459
+2026-11-30T03:47:00.441 | WIFI connecting t_ms=461
+2026-11-30T03:47:00.457 | STEP motor must stay quiet after the stall reboot, 4 s left
+2026-11-30T03:47:04.457 | STEP rearm 3
+2026-11-30T03:47:05.033 | VERDICT PASS wdt -> HUB_BOOT then WDT_RESET; nvs-read -> HUB_BOOT then NVS_READ; stall -> HUB_BOOT then SCAN_STALL; longest ON 301.0 ms
+2026-11-30T03:47:25.445 | NOTE S7 re-run: gateway stub log TC-30b_6cc7752.gw.jsonl (token checked, schema on), driver exit 0, S5 verdict PASS
+2026-11-30T03:47:25.445 | ANALYZE {
+2026-11-30T03:47:25.445 | ANALYZE  "boots_in_log": 3,
+2026-11-30T03:47:25.445 | ANALYZE  "epochs": [
+2026-11-30T03:47:25.445 | ANALYZE   0,
+2026-11-30T03:47:25.445 | ANALYZE   1,
+2026-11-30T03:47:25.445 | ANALYZE   2,
+2026-11-30T03:47:25.445 | ANALYZE   3
+2026-11-30T03:47:25.445 | ANALYZE  ],
+2026-11-30T03:47:25.445 | ANALYZE  "stored": 30,
+2026-11-30T03:47:25.445 | ANALYZE  "last_boot_messages": 2,
+2026-11-30T03:47:25.445 | ANALYZE  "expected": {
+2026-11-30T03:47:25.445 | ANALYZE   "HUB_FAULT:code=WDT_RESET": 1,
+2026-11-30T03:47:25.445 | ANALYZE   "HUB_FAULT:code=NVS_READ": 1,
+2026-11-30T03:47:25.445 | ANALYZE   "HUB_FAULT:code=SCAN_STALL": 1
+2026-11-30T03:47:25.445 | ANALYZE  },
+2026-11-30T03:47:25.445 | ANALYZE  "schema_not_ok": 0
+2026-11-30T03:47:25.445 | ANALYZE }
+2026-11-30T03:47:25.445 | ANALYZE VERDICT PASS
+2026-11-30T03:47:25.445 | VERDICT PASS S7 re-run: S5 analyzer PASS, uplink PASS
+# RESULT,PASS,2026-11-30T04:15:30.890,S7 re-run: WDT_RESET, NVS_READ, SCAN_STALL after HUB_BOOT; all 3 HUB_FAULTs stored at the gateway; per-boot counts 10/10/2 = gateway epochs, schema ok

@@ -1,0 +1,128 @@
+# tc=TC-54
+# sha=666de79
+# date=2026-11-29T19:30:55.868
+# tool=s7_bench.py (capture through tools/logger.py, gateway stub in process)
+# mode=evidence
+# equipment: EQ-09 = this PC (gateway stub in the driver process); EQ-06 = spare ESP32-C3 with tools/injector; hub reset by the USB RTS line (A-37)
+# fw_check=ok hub=b495c3f8 common=f17ef75b
+# gateway_log=TC-54_666de79.gw.jsonl
+# stub_port=8080 token=checked schema=on
+# plan: fresh hub boot, then 11 consecutive HUB_STATUS (10 intervals 60 +/- 3 s by gateway arrival)
+2026-11-29T19:30:55.869 | STEP reset the hub by the USB RTS line
+2026-11-29T19:30:56.113 | ESP-ROM:esp32s3-20210327
+2026-11-29T19:30:56.114 | Build:Mar 27 2021
+2026-11-29T19:30:56.114 | rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-11-29T19:30:56.114 | SPIWP:0xee
+2026-11-29T19:30:56.114 | mode:DIO, clock div:1
+2026-11-29T19:30:56.114 | load:0x3fce2820,len:0x10cc
+2026-11-29T19:30:56.114 | load:0x403c8700,len:0xc2c
+2026-11-29T19:30:56.114 | load:0x403cb700,len:0x30b0
+2026-11-29T19:30:56.114 | entry 0x403c88b8
+2026-11-29T19:30:56.582 | 
+2026-11-29T19:30:56.582 | HUB boot (S3 receive path)
+2026-11-29T19:30:56.582 | FW hub=b495c3f8 common=f17ef75b dirty=0 hooks=1
+2026-11-29T19:30:56.582 | BOOT reset_reason=1
+2026-11-29T19:30:56.582 | BOOT registry_ok=1 accept_enabled=1 vest=0x01
+2026-11-29T19:30:56.582 | BOOT node 1 last_counter=1059 state=UNKNOWN
+2026-11-29T19:30:56.582 | BOOT node 2 last_counter=0 state=UNKNOWN
+2026-11-29T19:30:56.642 | BOOT node 3 last_counter=0 state=UNKNOWN
+2026-11-29T19:30:56.642 | BOOT node 4 last_counter=0 state=UNKNOWN
+2026-11-29T19:30:56.642 | BOOT node 5 last_counter=0 state=UNKNOWN
+2026-11-29T19:30:56.642 | MSG msg_type=HUB_BOOT vest_id=1 reset_reason=1 fw=s5-hub-logic t_ms=363 hub_seq=0
+2026-11-29T19:30:56.642 | BOOT scan started=1 interval=100 ms window=100 ms
+2026-11-29T19:30:56.770 | BOOT params heartbeat_s=60 margin_s=30 applied
+2026-11-29T19:30:56.771 | HUB running=1
+2026-11-29T19:30:56.771 | UPLINK start wifi=on ssid=virappan gw=192.168.29.208:8080 token=set t_ms=435
+2026-11-29T19:30:56.771 | WIFI connecting t_ms=437
+2026-11-29T19:31:01.070 | WIFI connected ip=192.168.29.40 rssi=-68 t_ms=4737
+2026-11-29T19:31:03.069 | UPL fail seq=0 type=HUB_BOOT code=-1 took_ms=2004 fill=1 retry_in_ms=1000 t_ms=6741
+2026-11-29T19:31:06.073 | UPL fail seq=0 type=HUB_BOOT code=-1 took_ms=2002 fill=1 retry_in_ms=2000 t_ms=9744
+2026-11-29T19:31:08.335 | STEP boot epoch 1 at the gateway
+2026-11-29T19:31:08.349 | UPL ok seq=0 type=HUB_BOOT code=200 took_ms=279 fill=0 t_ms=12023
+2026-11-29T19:31:56.703 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=60374 hub_seq=1
+2026-11-29T19:31:56.704 | HEAP free=109436 min=97376 t_ms=60374
+2026-11-29T19:31:57.344 | UPL ok seq=1 type=HUB_STATUS code=200 took_ms=631 fill=0 t_ms=61014
+2026-11-29T19:32:56.701 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=120374 hub_seq=2
+2026-11-29T19:32:56.701 | HEAP free=109436 min=97376 t_ms=120374
+2026-11-29T19:32:56.996 | UPL ok seq=2 type=HUB_STATUS code=200 took_ms=291 fill=0 t_ms=120665
+2026-11-29T19:33:26.606 | MSG msg_type=NODE_OFFLINE vest_id=1 node_id=1 state=OFFLINE last_seen_age_s=150 t_ms=150374 hub_seq=3
+2026-11-29T19:33:26.606 | MSG msg_type=NODE_OFFLINE vest_id=1 node_id=2 state=OFFLINE last_seen_age_s=150 t_ms=150374 hub_seq=4
+2026-11-29T19:33:26.628 | MSG msg_type=NODE_OFFLINE vest_id=1 node_id=3 state=OFFLINE last_seen_age_s=150 t_ms=150374 hub_seq=5
+2026-11-29T19:33:26.628 | MSG msg_type=NODE_OFFLINE vest_id=1 node_id=4 state=OFFLINE last_seen_age_s=150 t_ms=150374 hub_seq=6
+2026-11-29T19:33:26.740 | MSG msg_type=NODE_OFFLINE vest_id=1 node_id=5 state=OFFLINE last_seen_age_s=150 t_ms=150374 hub_seq=7
+2026-11-29T19:33:27.406 | UPL ok seq=3 type=NODE_OFFLINE code=200 took_ms=694 fill=4 t_ms=151079
+2026-11-29T19:33:28.017 | UPL ok seq=4 type=NODE_OFFLINE code=200 took_ms=618 fill=3 t_ms=151697
+2026-11-29T19:33:28.640 | UPL ok seq=5 type=NODE_OFFLINE code=200 took_ms=541 fill=2 t_ms=152238
+2026-11-29T19:33:28.640 | UPL ok seq=6 type=NODE_OFFLINE code=200 took_ms=85 fill=1 t_ms=152323
+2026-11-29T19:33:28.748 | UPL ok seq=7 type=NODE_OFFLINE code=200 took_ms=102 fill=0 t_ms=152425
+2026-11-29T19:33:56.692 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=180374 hub_seq=8
+2026-11-29T19:33:56.692 | HEAP free=109328 min=95136 t_ms=180374
+2026-11-29T19:33:57.347 | UPL ok seq=8 type=HUB_STATUS code=200 took_ms=644 fill=0 t_ms=181029
+2026-11-29T19:34:56.703 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=240374 hub_seq=9
+2026-11-29T19:34:56.703 | HEAP free=109468 min=94304 t_ms=240374
+2026-11-29T19:34:57.858 | UPL ok seq=9 type=HUB_STATUS code=200 took_ms=1149 fill=0 t_ms=241538
+2026-11-29T19:35:56.695 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=300374 hub_seq=10
+2026-11-29T19:35:56.695 | HEAP free=109468 min=94304 t_ms=300374
+2026-11-29T19:35:56.945 | UPL ok seq=10 type=HUB_STATUS code=200 took_ms=251 fill=0 t_ms=300629
+2026-11-29T19:36:56.691 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=360374 hub_seq=11
+2026-11-29T19:36:56.691 | HEAP free=109468 min=89352 t_ms=360374
+2026-11-29T19:36:56.832 | UPL ok seq=11 type=HUB_STATUS code=200 took_ms=125 fill=0 t_ms=360514
+2026-11-29T19:37:56.686 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=420374 hub_seq=12
+2026-11-29T19:37:56.687 | HEAP free=109468 min=89352 t_ms=420374
+2026-11-29T19:37:56.874 | UPL ok seq=12 type=HUB_STATUS code=200 took_ms=184 fill=0 t_ms=420558
+2026-11-29T19:38:56.690 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=480374 hub_seq=13
+2026-11-29T19:38:56.690 | HEAP free=109468 min=86840 t_ms=480374
+2026-11-29T19:38:57.156 | UPL ok seq=13 type=HUB_STATUS code=200 took_ms=470 fill=0 t_ms=480848
+2026-11-29T19:39:56.690 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=540374 hub_seq=14
+2026-11-29T19:39:56.690 | HEAP free=109468 min=86840 t_ms=540374
+2026-11-29T19:39:56.877 | UPL ok seq=14 type=HUB_STATUS code=200 took_ms=176 fill=0 t_ms=540564
+2026-11-29T19:40:56.683 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=600374 hub_seq=15
+2026-11-29T19:40:56.683 | HEAP free=109468 min=86840 t_ms=600374
+2026-11-29T19:40:57.492 | UPL ok seq=15 type=HUB_STATUS code=200 took_ms=802 fill=0 t_ms=601186
+2026-11-29T19:41:56.686 | MSG msg_type=HUB_STATUS vest_id=1 t_ms=660374 hub_seq=16
+2026-11-29T19:41:56.686 | HEAP free=109468 min=86840 t_ms=660374
+2026-11-29T19:41:57.154 | UPL ok seq=16 type=HUB_STATUS code=200 took_ms=467 fill=0 t_ms=660853
+2026-11-29T19:41:58.519 | ANALYZE {
+2026-11-29T19:41:58.519 | ANALYZE  "hub_status": 11,
+2026-11-29T19:41:58.519 | ANALYZE  "hub_seq": [
+2026-11-29T19:41:58.519 | ANALYZE   1,
+2026-11-29T19:41:58.519 | ANALYZE   2,
+2026-11-29T19:41:58.519 | ANALYZE   8,
+2026-11-29T19:41:58.519 | ANALYZE   9,
+2026-11-29T19:41:58.519 | ANALYZE   10,
+2026-11-29T19:41:58.519 | ANALYZE   11,
+2026-11-29T19:41:58.519 | ANALYZE   12,
+2026-11-29T19:41:58.519 | ANALYZE   13,
+2026-11-29T19:41:58.519 | ANALYZE   14,
+2026-11-29T19:41:58.519 | ANALYZE   15,
+2026-11-29T19:41:58.519 | ANALYZE   16
+2026-11-29T19:41:58.519 | ANALYZE  ],
+2026-11-29T19:41:58.519 | ANALYZE  "intervals_s": [
+2026-11-29T19:41:58.519 | ANALYZE   59.799,
+2026-11-29T19:41:58.519 | ANALYZE   60.292,
+2026-11-29T19:41:58.519 | ANALYZE   60.574,
+2026-11-29T19:41:58.519 | ANALYZE   59.079,
+2026-11-29T19:41:58.519 | ANALYZE   59.911,
+2026-11-29T19:41:58.519 | ANALYZE   60.042,
+2026-11-29T19:41:58.519 | ANALYZE   60.249,
+2026-11-29T19:41:58.519 | ANALYZE   59.666,
+2026-11-29T19:41:58.519 | ANALYZE   60.628,
+2026-11-29T19:41:58.519 | ANALYZE   59.537
+2026-11-29T19:41:58.519 | ANALYZE  ],
+2026-11-29T19:41:58.519 | ANALYZE  "uptime_s": [
+2026-11-29T19:41:58.519 | ANALYZE   60,
+2026-11-29T19:41:58.519 | ANALYZE   120,
+2026-11-29T19:41:58.519 | ANALYZE   180,
+2026-11-29T19:41:58.519 | ANALYZE   240,
+2026-11-29T19:41:58.519 | ANALYZE   300,
+2026-11-29T19:41:58.519 | ANALYZE   360,
+2026-11-29T19:41:58.519 | ANALYZE   420,
+2026-11-29T19:41:58.519 | ANALYZE   480,
+2026-11-29T19:41:58.519 | ANALYZE   540,
+2026-11-29T19:41:58.519 | ANALYZE   600,
+2026-11-29T19:41:58.519 | ANALYZE   660
+2026-11-29T19:41:58.519 | ANALYZE  ]
+2026-11-29T19:41:58.519 | ANALYZE }
+2026-11-29T19:41:58.519 | ANALYZE VERDICT PASS
+2026-11-29T19:41:58.537 | VERDICT PASS VERDICT PASS
+# RESULT,PASS,2026-11-29T19:42:50.502,11 HUB_STATUS, intervals 59.08-60.63 s (60 +/- 3)
