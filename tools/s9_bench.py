@@ -279,7 +279,23 @@ def cmd_tc70(a):
             nlog = NodeLog(a.node_port, r.path[:-4] + ".node.log")
             r.note("STEP node serial capture on %s -> %s" % (a.node_port, os.path.basename(nlog.path)))
         # hub: fresh boot (all slots UNKNOWN; slots already OFFLINE stay OFFLINE otherwise), long offline timeout, check it
+        m_boot = r.mark()
         r.fresh_boot()
+        # the hub has restarted by itself (POWERON) 2.5-5.6 s after the RTS reset in 3 sessions (A-163, A-169): wait it out
+        extra = 0
+        t_end = time.time() + 10
+        while time.time() < t_end:
+            n_boot = sum(1 for ln in r.cap.lines[m_boot:] if "msg_type=HUB_BOOT" in ln)
+            if n_boot > 1 + extra:
+                extra = n_boot - 1
+                r.note("STEP the hub restarted by itself after the reset (%d extra HUB_BOOT): waiting for Wi-Fi again" % extra)
+                m_w = max(i for i, ln in enumerate(r.cap.lines) if "msg_type=HUB_BOOT" in ln)
+                if r.wait_line(r"^WIFI connected", m_w, 60)[0] is None:
+                    raise s7_bench.Fail("setup: Wi-Fi did not connect after the extra hub restart")
+                t_end = time.time() + 10                     # watch another 10 s after each extra restart
+            time.sleep(0.2)
+        r.note("CHECK hub stable 10 s after the reset (extra restarts: %d)" % extra)
+        boots_before_trials = sum(1 for ln in r.cap.lines if "msg_type=HUB_BOOT" in ln)
         r.cap.send("set heartbeat %d" % HUB_HB_TEST)
         time.sleep(0.5)
         m = r.mark()
@@ -381,6 +397,8 @@ def cmd_tc70(a):
                 x = first_motor_on(rec.lines[k:], sync_us)
                 time.sleep(0.1)
             acc, _ = r.wait_line(r"^ACC .*\bnode=1 .*state=%d\b" % NOT_WORN, m, 0.1)
+            if sum(1 for ln in r.cap.lines if "msg_type=HUB_BOOT" in ln) > boots_before_trials:
+                raise s7_bench.Fail("trial %d: the hub restarted during the trial (POWERON); the trial is not judged" % i)
             lat.append(x)
             r.note("TRIAL %d latency_s=%s (sync_us=%d) hub NOT_WORN ACC %s: %s" % (
                 i, "none" if x is None else "%.3f" % x, sync_us, "seen" if acc else "NOT seen",
