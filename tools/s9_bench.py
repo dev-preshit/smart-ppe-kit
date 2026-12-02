@@ -323,8 +323,11 @@ def cmd_tc70(a):
         ready = max(i for i, l in enumerate(rec.lines) if l.strip() == "READY")
         time.sleep(2.0)
         quiet = [e for e in rec_edges(rec.lines[ready + 1:]) if e[1] == 0 and e[2] == 1]
-        r.note("CHECK motor quiet after the hub boot (all slots UNKNOWN): %d ON edges: %s" % (len(quiet), "ok" if not quiet else "FAIL"))
-        if quiet:
+        n1 = [int(mm.group(1)) for mm in (re.search(r"^ACC .*\bnode=1 .*state=(\d)\b", ln) for ln in r.cap.lines[m_boot:]) if mm]
+        n1_nw = bool(n1) and n1[-1] == NOT_WORN          # e.g. the node's boot event after an owner RESET: a correct alert
+        r.note("CHECK motor quiet after the hub boot (slots 2-5 UNKNOWN): %d ON edges: %s" % (
+            len(quiet), "ok" if not quiet else ("expected: node 1 reported NOT_WORN" if n1_nw else "FAIL")))
+        if quiet and not n1_nw:
             raise s7_bench.Fail("setup: the motor runs after the hub boot with every node UNKNOWN")
         n0 = len(rec.lines)
         m = r.mark()
@@ -343,6 +346,9 @@ def cmd_tc70(a):
             raise s7_bench.Fail("setup: no motor edges on the recorder: check the wire recorder GPIO 4 <- hub GPIO 5 and GND")
         big(r, "SETUP OK. TC-70 %s: %d trials start now. Watch this window." % (label.upper(), a.trials), 1)
         time.sleep(3)
+        n1 = [int(mm.group(1)) for mm in (re.search(r"^ACC .*\bnode=1 .*state=(\d)\b", ln) for ln in r.cap.lines[m_boot:]) if mm]
+        if n1:
+            node1_state = "WORN" if n1[-1] == WORN else "NOT_WORN"
         if node1_state == "WORN":
             # start from NOT_WORN: a WORN left over (pad already empty) would send its NOT_WORN inside trial 1
             m = r.mark()
