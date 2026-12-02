@@ -11,7 +11,7 @@ Rows marked PENDING change when the S9 runs are done. Numbers are measured unles
 | TC-77 24 h soak | BLOCKED (S9 row to write): "deferred by owner, deadline, not run" | Deadline | S7 4 h run PASS at 43e7338 (1 h warm-up + 4 h: 0 resets, heap low-water 79800 flat, 1831 uploads none missing) | DECISIONS 2026-11-30 cut list |
 | TC-13-real battery ADC read | BLOCKED | No resistor divider (only 270 / 220 ohm) | TC-13 PASS by injected battery value + host table | A-26, DECISIONS 2026-11-17 |
 | TC-17 hub half (node fault -> hub OFFLINE + alert) | BLOCKED (S5 3ef6dad) | Deferred in the ease plan | Node half TC-17 PASS (S4 6cf5bdc); OFFLINE + alert path PASS in TC-27/TC-31 | A-38 |
-| TC-70 alert latency | FAIL (helmet), see section 4 BUG-030 | glove PASS 5/5 (max 27.98 s); helmet 34.9-38.9 s; boot/FSR 1 of 2 trials ok, then no removal detected (FSR slow release) | TC-70b PASS 798eb6d; TC-70c FAIL f0a7509, 74860c0; TC-70a log 0d7a08b (no row) | S9 |
+| TC-70 alert latency | FAIL (parent row): boot/FSR FAIL | boot/FSR 1/5 within 28 s (27.9-30.1 s, slow FSR release + 1 s poll); glove PASS 5/5 (max 27.98 s, 0.02 s margin); helmet PASS 5/5 at 2976460 (max 25.15 s) after two late runs (34.9-38.9 s, BUG-030 not reproduced) | TC-70a FAIL 18a8433; TC-70b PASS 798eb6d; TC-70c FAIL f0a7509, 74860c0, PASS 2976460 | S9 report 2 |
 | TC-80 battery (informational) | BLOCKED | Hub current not measured: no working battery supply on the bench (1 Li-ion cell into 5Vin did not run the hub) | S4 node readings, life ESTIMATES (docs/s9_tc80_battery.md) | DECISIONS 2026-12-02 |
 | TC-60..63 dashboard | PENDING merge | S8 PR not merged yet | PASS on feature/s8-dashboard 3bab593 | DECISIONS S8 report 1 |
 | R3 release regression | REDUCED | "All 56 TCs on one tagged commit" not possible by the deadline | Every TC PASS on its own sprint commit; S9 final checks on develop (host, tools, traceability, scans) | test plan 5.5 |
@@ -21,7 +21,7 @@ Rows marked PENDING change when the S9 runs are done. Numbers are measured unles
 | TC | Test plan | Run | Source |
 |---|---|---|---|
 | TC-71 reception | 100 events per node x 5 nodes | 100 events on 1 node: PASS 100/100 at c000665; smoke 100/100 in S7 | cut list |
-| TC-70 alert latency | 30 remove trials per node type (90) | 5 per type (15), by hand | cut list |
+| TC-70 alert latency | FAIL (parent row): boot/FSR FAIL | boot/FSR 1/5 within 28 s (27.9-30.1 s, slow FSR release + 1 s poll); glove PASS 5/5 (max 27.98 s, 0.02 s margin); helmet PASS 5/5 at 2976460 (max 25.15 s) after two late runs (34.9-38.9 s, BUG-030 not reproduced) | TC-70a FAIL 18a8433; TC-70b PASS 798eb6d; TC-70c FAIL f0a7509, 74860c0, PASS 2976460 | S9 report 2 |
 | TC-20 continuous scan | 1 h | 30 min (180 beacons) | A-96 |
 | TC-53b Wi-Fi failing | 1 h | 30 min (180 beacons) | A-96 |
 | TC-52 / TC-52b buffered retry | re-run on the final hub firmware | not re-run; older PASS stands (buffer logic unchanged) | cut list |
@@ -50,7 +50,7 @@ Rows marked PENDING change when the S9 runs are done. Numbers are measured unles
 | BUG-010 single packets lost with Wi-Fi active | P2 | Deferred | 3-6 % of single packets lost (93.33-97.22 % measured); events (5 copies) 280/280 with Wi-Fi connected | DECISIONS S7 report 3, 5 |
 | BUG-007 motor ON across a crash | P1 | Fixed (task watchdog only) | A crash other than the task watchdog leaves the motor pin at its level until the reset: up to about 0.8 s ON once (manager estimate, not measured) | DECISIONS S5 report 2 Q1 |
 | BUG-008 motor HIGH across a scan-stall restart | P1 | Closed by S9 (retest TC-74 1 h PASS at 5abeae2) | none | DECISIONS S9 report 1 P3 |
-| BUG-030 helmet removal detected late | P1 proposed | Open | Helmet alert 34.9-38.9 s after removal (limit 28 s) in 8 of 10 trials; node-side; cause not found | TC-70c |
+| BUG-030 helmet removal detected late | P1 proposed | Not reproduced | Two helmet runs had alerts at 34.9-38.9 s (limit 28 s); the run with the node log was on time (node-side 24.9 s); cause unknown | TC-70c |
 
 ## 5. Other residual risks (no bug record)
 
@@ -59,7 +59,7 @@ Rows marked PENDING change when the S9 runs are done. Numbers are measured unles
 3. Stuck awake and silent node after a wake, seen only with the meter in the supply path. (S4 report 10 Q3)
 4. Observer sees the first copy after a wake less often (37 of 2480 bursts); needs a real sniffer; the hub needs one copy. (S4 report 6)
 5. Node counter above 2^31 after reset-counter is not persisted until the int32 wrap (hook-only reachable). (S6 report 2 P4)
-6. FSR thresholds 1537 / 88: a removal reading above 88 holds WORN; FSR recovers slowly after release (NOT_WORN line 0.07 V). TC-70a: trial 1 26.12 s, trial 2 no NOT_WORN for minutes after the weight came off (owner handling not confirmed). Boot removal can go unalarmed. (A-05, A-159)
+6. FSR thresholds 1537 / 88: a removal reading above 88 holds WORN; FSR recovers slowly after release (NOT_WORN line 0.07 V). TC-70a: trial 1 26.12 s, trial 2 no NOT_WORN for minutes after the weight came off (owner handling not confirmed). Boot removal can go unalarmed. Re-run 18a8433: all 5 removals detected, alert 27.9-30.1 s (1/5 within 28 s). Owner decision 2026-12-02: no threshold change before the demo. (A-05, A-159, A-172)
 14. Hub on battery not shown: a single Li-ion cell into 5Vin did not run the hub; the product needs a proper 5 V boost supply (DECISIONS 2026-12-02; links to BUG-009).
 15. Hub restarted by itself (POWERON) shortly after a reset, at the Wi-Fi start, in TC-70c runs (USB supply suspected, not measured). (A-163)
 16. R3 reduced, deadline: R0 on the release commit + TC-71 and TC-70 end to end; other TCs from their own sprint commits; TC-73/TC-74 S9 re-runs BLOCKED "deferred by owner, deadline, not run". (S9 report 1 Q2 A)
