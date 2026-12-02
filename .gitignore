@@ -76,3 +76,6 @@ firmware/hub/wifi_secrets.h
 !test_logs/S8/*.log
 # S9 bench evidence is committed (as S5/S6/S7)
 !test_logs/S9/*.log
+# S8 demo web app: database, secret key, demo passwords and tokens stay local; frontend build output
+webapp/var/
+webapp/frontend/dist/
