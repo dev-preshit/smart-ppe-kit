@@ -47,26 +47,33 @@ py dashboard\dashboard.py --gateway-log demo.gw.jsonl
 Open **http://127.0.0.1:8090/** in the browser. Leave both windows open. To stop: click the window, press **Ctrl+C**.
 If Windows Firewall asks about Python on the new network: **Allow** (private and public).
 
-### 2b. The website too (optional demo extra; dashboard/ is the tested deliverable)
-The website is not in the release (branch feature/s8-webapp). A ready copy (with the built screens) and a small forwarder
-were set up by Claude in a temporary folder:
-`C:\Users\presh\AppData\Local\Temp\claude\836acfcf1c48023e\126e37ae-a2cf-481f-b124-06d97ed4da38\scratchpad`
-(below: `<TMP>`). A PC restart or Windows clean-up can delete it; if `<TMP>\webapp_wt` is missing, ask Claude to set it up again (about 5 min).
-The hub still posts to the gateway (window 1); the forwarder copies every accepted message to the website, so both screens get the same data.
+### 2b. The website too (demo extra, in the release from v1.1; dashboard/ stays the tested deliverable)
+The website is `webapp\` in the project. `tools\webapp_forward.py` copies every message the gateway accepts to it, so
+both screens get the same data. The hub keeps posting to the gateway (window 1).
+
+Once per copy of the project (the built screens `webapp\frontend\dist` are not stored in git):
+```
+py -m pip install -r webapp\requirements.txt
+cd webapp\frontend
+npm install
+npm run build
+cd ..\..
+```
+`npm install` needs internet once. Instead you can copy an existing `webapp\frontend\dist` folder from another copy.
+The database and the demo users already exist in `%LOCALAPPDATA%\SmartPPE\webapp`.
 
 Window 3, the website:
 ```
-cd <TMP>\webapp_wt\webapp
+cd webapp
 py manage.py runserver 127.0.0.1:8000
 ```
-Window 4, the forwarder (start it in the project folder, after window 1):
+Window 4, the forwarder (in the project folder, after window 1):
 ```
-cd D:\application\S9-smart-ppe-kit
-py <TMP>\forward_to_webapp.py demo.gw.jsonl
+py tools\webapp_forward.py demo.gw.jsonl
 ```
 It prints one line per message (`-> 200` = delivered). Open **http://127.0.0.1:8000/** and log in with a user from
 `C:\Users\presh\AppData\Local\SmartPPE\webapp\demo_users.txt` (open it in Notepad; **manager** or **admin**).
-Stop windows 3 and 4 with **Ctrl+C**. The website keeps its own history (database in `%LOCALAPPDATA%\SmartPPE\webapp`).
+Stop windows 3 and 4 with **Ctrl+C**.
 
 ## 3. Before the audience (2 minutes)
 - Hub on COM3, motor + LED wired (see `docs/s9_residual_risk.md` and the S9 wiring sheet). 5 nodes powered.
