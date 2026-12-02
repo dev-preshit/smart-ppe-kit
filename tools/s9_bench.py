@@ -200,6 +200,56 @@ def big(r, text, n_beep=0):
         beep(n_beep)
 
 
+class NodeLog:
+    """Background node serial capture for TC-70 (DECISIONS 2026-12-02 S9 report 2 Q1): the node's USB port exists only
+    while it is awake, so the port is re-opened (DTR/RTS low, never a reset) whenever it appears; every line is written with
+    the PC time; NODEPORT open/closed lines mark the gaps. The node prints its buffered marks (WAKE, CAND, GRACE_START ...)
+    while awake."""
+
+    def __init__(self, port, path):
+        import threading
+        self.port, self.path, self.stop_flag = port, path, False
+        self.f = open(path, "x", encoding="utf-8", newline="\n")   # never appends (RULES 5)
+        self.f.write("# node capture %s (re-opened whenever the port appears; PC time | line)\n" % port)
+        self.t = threading.Thread(target=self._run, daemon=True)
+        self.t.start()
+
+    def _w(self, text):
+        self.f.write("%s | %s\n" % (s7_bench.logger.now_iso(), text))
+        self.f.flush()
+
+    def _run(self):
+        import serial
+        while not self.stop_flag:
+            ser = serial.Serial()
+            ser.port, ser.baudrate, ser.timeout = self.port, 115200, 0.2
+            ser.dtr = False
+            ser.rts = False
+            try:
+                ser.open()
+            except Exception:
+                time.sleep(0.2)
+                continue
+            self._w("NODEPORT open")
+            try:
+                while not self.stop_flag:
+                    ln = ser.readline().decode("utf-8", errors="replace").strip()
+                    if ln:
+                        self._w(ln)
+            except Exception:
+                pass
+            try:
+                ser.close()
+            except Exception:
+                pass
+            self._w("NODEPORT closed (node asleep or restarting)")
+
+    def close(self):
+        self.stop_flag = True
+        self.t.join(3)
+        self.f.close()
+
+
 def cmd_tc70(a):
     import node_build
     import inject as inj
@@ -222,8 +272,12 @@ def cmd_tc70(a):
         "setup: hub hook 'set heartbeat %d' so the empty slots 2-5 do not go OFFLINE and hold the alert (report 1 P1)" % HUB_HB_TEST,
         "node: " + fw])
     rec = None
+    nlog = None
     lat = []
     try:
+        if a.node_log:
+            nlog = NodeLog(a.node_port, r.path[:-4] + ".node.log")
+            r.note("STEP node serial capture on %s -> %s" % (a.node_port, os.path.basename(nlog.path)))
         # hub: fresh boot (all slots UNKNOWN; slots already OFFLINE stay OFFLINE otherwise), long offline timeout, check it
         r.fresh_boot()
         r.cap.send("set heartbeat %d" % HUB_HB_TEST)
@@ -343,6 +397,8 @@ def cmd_tc70(a):
     finally:
         if rec:
             rec.close()
+        if nlog:
+            nlog.close()
 
 
 def use_s9():
@@ -365,6 +421,7 @@ def main(argv=None):
     p.add_argument("--rec", required=True); p.add_argument("--node-port", required=True)
     p.add_argument("--trials", type=int, default=5); p.add_argument("--hold", type=float, default=8.0, help="s worn before the countdown")
     p.add_argument("--wear-text", default="close the contact"); p.add_argument("--remove-text", default="open the contact")
+    p.add_argument("--node-log", action="store_true", help="capture the node serial (re-opened whenever the port appears)")
     p.add_argument("--port", type=int, default=8080); p.add_argument("--token-file"); p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(fn=cmd_tc70)
     p = sub.add_parser("result")
